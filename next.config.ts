@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages(프로젝트 사이트)는 /<저장소명> 하위 경로로 서비스됩니다.
+// GitHub Pages(?�로?�트 ?�이????/<?�?�소�? ?�위 경로�??�비?�됩?�다.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
