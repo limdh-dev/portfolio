@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "개발자 포트폴리오",
+  title: "임도현 | Java / Spring 백엔드 개발자",
+  description: "보험·커머스·공공 도메인의 웹·앱 서비스를 개발하고 운영해 온 백엔드 개발자 임도현의 포트폴리오",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
