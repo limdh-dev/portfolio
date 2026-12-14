@@ -23,7 +23,6 @@ export const profile = {
 
 export const education = [
   { school: "경상국립대학교", status: "졸업", date: "2016.02" },
-  { school: "진주중앙고등학교", status: "졸업", date: "2010.02" },
 ];
 
 export const skills: Record<string, string[]> = {
