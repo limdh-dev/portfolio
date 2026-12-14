@@ -13,4 +13,4 @@ http://localhost:3000 에서 확인할 수 있습니다.
 
 ## 내용 수정
 
-`src/data/projects.ts`에서 프로필과 프로젝트 목록을 수정하세요.
+`src/data/projects.ts`에서 프로필, 기술 스택, 경력, 프로젝트 목록을 수정하세요.
