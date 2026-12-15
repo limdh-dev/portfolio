@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K·VILLAGE APP 구축 | 포트폴리오</title>
+<meta name="description" content="K2코리아 K·VILLAGE APP 구축 프로젝트 화면 포트폴리오. Java, HTML, FreeMarker, Oracle, Redis, AWS, Git.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../shared/pretendard.css">
+<link rel="stylesheet" href="../shared/device.css">
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+.page { max-width: 1000px; margin: 0 auto; }
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.rows { padding: clamp(44px, 8vw, 76px) clamp(22px, 8vw, 80px) clamp(52px, 9vw, 88px); }
+.row { margin-bottom: clamp(48px, 8vw, 72px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.pair { display: flex; flex-wrap: wrap; gap: 44px; justify-content: center; }
+.card { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.card .device { --w: min(358px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .card .device { --w: 358px; } }
+.caption { margin-top: 20px; font-size: 14px; font-weight: 600; }
+@media (max-width: 760px) { .pair { gap: 36px; } }
+@media print { .device { box-shadow: none; } }
+
+body, .page { background: #F4F3F0; color: #1B1C1F; }
+.cover-wrap { container-type: inline-size; }
+.cover { position: relative; display: grid; grid-template-columns: 46fr 54fr; min-height: 62cqw; overflow: hidden;
+  background: linear-gradient(160deg, #0A0A0A 0%, #16171A 55%, #1E2024 100%); }
+.cover-left { position: relative; padding: 64px 0 64px clamp(22px, 7.2cqw, 72px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #F1F1EE; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.title { margin: 26px 0 0; color: #fff; font-size: clamp(28px, 5.2cqw, 40px); font-weight: 800; line-height: 1.28; letter-spacing: -.02em; }
+.title .accent { color: #FF6B1A; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.tech-tag { padding: 6px 13px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #E4E4E1; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+.cover-right { position: relative; overflow: hidden; background: linear-gradient(155deg, #1B1C1F 0%, #0A0A0A 100%); }
+.cover-right::before { content: ""; position: absolute; bottom: -180px; right: -140px; width: 460px; height: 460px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%); }
+.cover-right .device { --w: 27cqw; position: absolute; right: 5.4cqw; bottom: -9cqw; }
+.row-label .idx { background: #FF6B1A; }
+.row-label .txt { color: #1B1C1F; }
+.row-desc { margin: -16px 0 26px 44px; color: #83858A; font-size: 13.5px; font-weight: 500; }
+.caption { color: #4A4B4E; }
+.device { box-shadow: 0 calc(var(--w) * .07) calc(var(--w) * .14) calc(var(--w) * -.05) rgba(0,0,0,.5); }
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; min-height: 0; }
+  .cover-left { padding: 44px 22px 32px; }
+  .title { font-size: clamp(28px, 8vw, 36px); }
+  .cover-right { height: 105cqw; }
+  .cover-right .device { --w: 56cqw; right: auto; left: 50%; margin-left: calc(var(--w) / -2); bottom: -14cqw; }
+  .row-desc { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cover-wrap">
+    <header class="cover">
+      <div class="cover-left">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · K2코리아</span>
+        <h1 class="title">K<span class="accent">·</span>VILLAGE APP 구축</h1>
+        <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">HTML</li><li class="tech-tag">FreeMarker</li><li class="tech-tag">Oracle</li><li class="tech-tag">Redis</li><li class="tech-tag">AWS</li><li class="tech-tag">Git</li></ul>
+      </div>
+      <div class="cover-right">
+        <div class="device "><div class="bezel"><img src="images/01.jpg" alt="K.VILLAGE 앱 메인 홈 화면" decoding="async"><i class="island"></i></div></div>
+      </div>
+    </header>
+  </div>
+  <main>
+    <div class="rows">
+      <section class="row">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">앱 인트로</span></h3>
+        <p class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</p>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/07.jpg" alt="K.VILLAGE 앱 인트로 배너" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">인트로 배너</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">온보딩 — 레저 소개 &amp; 카테고리</span></h3>
+        <p class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</p>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/02.jpg" alt="K.VILLAGE 앱 온보딩 인트로" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">온보딩 인트로</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/03.jpg" alt="K.VILLAGE 앱 카테고리 소개" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">카테고리 소개</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">온보딩 — 콘텐츠 탐색 &amp; 이벤트 혜택</span></h3>
+        <p class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</p>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/04.jpg" alt="K.VILLAGE 앱 콘텐츠 탐색" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">콘텐츠 탐색</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/05.jpg" alt="K.VILLAGE 앱 이벤트 혜택" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">이벤트 혜택</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">온보딩 완료 &amp; 메인 홈</span></h3>
+        <p class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</p>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/06.jpg" alt="K.VILLAGE 앱 온보딩 완료" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">온보딩 완료</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/01.jpg" alt="K.VILLAGE 앱 메인 홈" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">메인 홈</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">설정 인트로 &amp; PUSH 알림 설정</span></h3>
+        <p class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</p>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/08.jpg" alt="K.VILLAGE 앱 설정 인트로" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">설정 인트로</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/09.jpg" alt="K.VILLAGE 앱 PUSH 알림 설정" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">PUSH 알림 설정</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">06</span><span class="txt">보안 설정 &amp; 생체인증 로그인</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/10.jpg" alt="K.VILLAGE 앱 보안 / 로그인 설정" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">보안 / 로그인 설정</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/11.jpg" alt="K.VILLAGE 앱 생체인증 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">생체인증 확인</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">07</span><span class="txt">Face ID 권한 &amp; 로그인 완료</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/12.jpg" alt="K.VILLAGE 앱 Face ID 권한 요청" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">Face ID 권한 요청</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/13.jpg" alt="K.VILLAGE 앱 로그인 완료" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">로그인 완료</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">08</span><span class="txt">위치 정보 권한</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/14.jpg" alt="K.VILLAGE 앱 위치 권한 요청" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">위치 권한 요청</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

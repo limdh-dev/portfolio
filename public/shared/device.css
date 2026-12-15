@@ -1,0 +1,51 @@
+/* iPhone Pro Max 스타일 폰 프레임 (스타벅스·공영쇼핑·K.VILLAGE 페이지 공용)
+   사용: <div class="device"><div class="bezel"><img ...><i class="island"></i></div></div>
+   크기: --w 로 조절 */
+.device {
+  --w: 358px;
+  position: relative;
+  width: var(--w);
+  border-radius: calc(var(--w) * .155);
+  padding: calc(var(--w) * .0045);
+  background: linear-gradient(145deg, #d8d5ce 0%, #8c8983 32%, #c8c4bc 58%, #77746e 100%);
+  box-shadow: 0 calc(var(--w) * .07) calc(var(--w) * .14) calc(var(--w) * -.05) rgba(0,0,0,.42);
+}
+.device::before, .device::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--w) * .011);
+  border-radius: calc(var(--w) * .006);
+}
+.device::before { /* left: action + volume */
+  left: calc(var(--w) * -.0085);
+  top: 10%; height: 23.5%;
+  background: linear-gradient(to bottom, #8f8c86 0 17%, transparent 17% 30%, #8f8c86 30% 62%, transparent 62% 66%, #8f8c86 66% 100%);
+}
+.device::after { /* right: power + camera control */
+  right: calc(var(--w) * -.0085);
+  top: 21.5%; height: 45%;
+  background: linear-gradient(to bottom, #8f8c86 0 23%, transparent 23% 85%, #8f8c86 85% 100%);
+}
+.bezel {
+  position: relative;
+  border-radius: calc(var(--w) * .1505);
+  background: #08080a;
+  padding: calc(var(--w) * .0165);
+}
+.device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--w) * .134);
+  background: #fff;
+}
+.island {
+  position: absolute;
+  top: calc(var(--w) * .0683);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--w) * .27);
+  height: calc(var(--w) * .08);
+  border-radius: 999px;
+  background: #000;
+}

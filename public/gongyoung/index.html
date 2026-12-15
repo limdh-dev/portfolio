@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공영쇼핑 리뉴얼 | 포트폴리오</title>
+<meta name="description" content="공영쇼핑 리뉴얼 프로젝트 화면 포트폴리오. Java, JSP, jQuery, Oracle.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../shared/pretendard.css">
+<link rel="stylesheet" href="../shared/device.css">
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+.page { max-width: 1000px; margin: 0 auto; }
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.rows { padding: clamp(44px, 8vw, 76px) clamp(22px, 8vw, 80px) clamp(52px, 9vw, 88px); }
+.row { margin-bottom: clamp(48px, 8vw, 72px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.pair { display: flex; flex-wrap: wrap; gap: 44px; justify-content: center; }
+.card { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.card .device { --w: min(358px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .card .device { --w: 358px; } }
+.caption { margin-top: 20px; font-size: 14px; font-weight: 600; }
+@media (max-width: 760px) { .pair { gap: 36px; } }
+@media print { .device { box-shadow: none; } }
+
+body, .page { background: #FAF7F3; color: #2A1B15; }
+.cover { position: relative; padding: clamp(36px, 6vw, 60px) clamp(22px, 5vw, 40px) 0; text-align: center; overflow: hidden;
+  background: linear-gradient(180deg, #FFF6F1 0%, #FDEBE3 55%, #FBDFD3 100%); }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: #fff; border: 1px solid #F3D6C9; color: #B23A2E; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.title { margin: 24px 0 0; color: #2A1B15; font-size: clamp(30px, 5.6vw, 42px); font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+.title .accent { color: #ED2A35; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; justify-content: center; }
+.tech-tag { padding: 6px 13px; border-radius: 8px; background: #fff; border: 1px solid #F3D6C9; color: #8A4B3B; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+.fan { container-type: inline-size; margin: clamp(26px, 5vw, 46px) calc(-1 * clamp(22px, 5vw, 40px)) 0; }
+.fan-stage { position: relative; height: 47cqw; clip-path: inset(-300px 0 0 0); }
+.fan .device { position: absolute; bottom: -6cqw; }
+.fan .side { --w: 23.2cqw; z-index: 1; }
+.fan .mid { --w: 24.8cqw; left: 50%; margin-left: calc(var(--w) / -2); z-index: 2; }
+.fan .left { left: 16.4%; transform: rotate(-11deg); }
+.fan .right { right: 16.4%; transform: rotate(11deg); }
+.row-label .idx { background: #ED2A35; }
+.row-label .txt { color: #2A1B15; }
+.caption { color: #6B4A3E; }
+.device { box-shadow: 0 calc(var(--w) * .07) calc(var(--w) * .14) calc(var(--w) * -.05) rgba(60,20,10,.34); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · 공영쇼핑</span>
+    <h1 class="title">공영쇼핑 <span class="accent">리뉴얼</span></h1>
+    <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">JSP</li><li class="tech-tag">jQuery</li><li class="tech-tag">Oracle</li></ul>
+    <div class="fan">
+      <div class="fan-stage">
+        <div class="device side left"><div class="bezel"><img src="images/02.jpg" alt="공영쇼핑 BEST 랭킹 화면" decoding="async"><i class="island"></i></div></div>
+        <div class="device side right"><div class="bezel"><img src="images/03.jpg" alt="공영쇼핑 테마기획전 화면" decoding="async"><i class="island"></i></div></div>
+        <div class="device mid"><div class="bezel"><img src="images/01.jpg" alt="공영쇼핑 홈 화면" decoding="async"><i class="island"></i></div></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="rows">
+      <section class="row">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">로그인 &amp; Apple 로그인 권한</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/04.jpg" alt="공영쇼핑 로그인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">로그인</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/05.jpg" alt="공영쇼핑 Apple 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">Apple 로그인 권한</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">Facebook 로그인 권한 &amp; 회원가입</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/06.jpg" alt="공영쇼핑 Facebook 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">Facebook 로그인 권한</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/07.jpg" alt="공영쇼핑 회원가입" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">회원가입</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">설정 &amp; 로그인 연동 관리</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/08.jpg" alt="공영쇼핑 설정" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">설정</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/09.jpg" alt="공영쇼핑 로그인 연동 관리" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">로그인 연동 관리</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 연동 &amp; 비회원 인증</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/10.jpg" alt="공영쇼핑 생체인증 연동 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">생체인증 연동 확인</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/11.jpg" alt="공영쇼핑 비회원 인증 (PASS)" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">비회원 인증 (PASS)</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">비회원 본인인증 (아이핀)</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/12.jpg" alt="공영쇼핑 아이핀 인증" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">아이핀 인증</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

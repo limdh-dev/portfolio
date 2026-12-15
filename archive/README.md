@@ -8,4 +8,4 @@
 | `source/<프로젝트>/` | 위 HTML 안에서 꺼낸 편집 원본: `Main.dc.html`(문구·스타일), `canvas.json`, `images/`(블러 처리된 화면 이미지) |
 | `screenshots-raw/` | 캡처 원본 PNG (K.Village 15장, 스타벅스 주문취소 20장, 스타벅스 추가 5장). **개인정보가 있어 Git에서 제외(.gitignore)** |
 
-스타벅스는 `public/starbucks/`에 이미지가 아닌 HTML 페이지로 다시 만들었습니다(배포 주소 `/starbucks/`).
+세 프로젝트는 이미지가 아닌 HTML 페이지로 다시 만들어 `public/`에 있습니다: `starbucks/`, `gongyoung/`, `kvillage/` (배포 주소 `/starbucks/` 등). 폰 프레임과 폰트는 `public/shared/`를 함께 씁니다.

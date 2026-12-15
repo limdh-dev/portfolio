@@ -98,6 +98,7 @@ export const projects: Project[] = [
       "App에서 호출하는 Spring Boot 기반 RESTful API 개발, JSON 스펙·인증·공통 예외 응답 포맷 표준화",
     ],
     stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis"],
+    demo: `${base}/kvillage/`,
   },
   {
     title: "삼성화재 디지털 플랫폼 세일즈 운영",
@@ -168,6 +169,7 @@ export const projects: Project[] = [
       "Controller의 인증 비즈니스 로직을 Service 계층으로 분리해 단위 테스트 가능한 구조로 전환",
     ],
     stack: ["Java", "JSP", "eGovFramework", "Redis", "Oracle"],
+    demo: `${base}/gongyoung/`,
   },
   {
     title: "스타벅스 온라인스토어 고도화",
