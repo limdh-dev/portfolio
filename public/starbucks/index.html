@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스타벅스 온라인스토어 고도화 | 포트폴리오</title>
+<meta name="description" content="스타벅스 코리아 온라인스토어 고도화 프로젝트: 주문, 결제, 클레임 업무 담당. Thymeleaf, jQuery, Java, Oracle.">
+<meta name="robots" content="noindex">
+<style>
+@font-face {
+  font-family: "Pretendard";
+  src: url("fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-display: swap;
+}
+:root {
+  --green: #00704A;
+  --green-dark: #0B5C43;
+  --ink: #17301F;
+  --cream: #F3F1EC;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.page { max-width: 1000px; margin: 0 auto; background: var(--cream); }
+
+/* ---------- iPhone Pro Max style device ---------- */
+.device {
+  --w: 358px;
+  position: relative;
+  width: var(--w);
+  border-radius: calc(var(--w) * .155);
+  padding: calc(var(--w) * .0045);
+  background: linear-gradient(145deg, #d8d5ce 0%, #8c8983 32%, #c8c4bc 58%, #77746e 100%);
+  box-shadow: 0 calc(var(--w) * .07) calc(var(--w) * .14) calc(var(--w) * -.05) rgba(0,0,0,.42);
+}
+.device::before, .device::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--w) * .011);
+  border-radius: calc(var(--w) * .006);
+}
+.device::before { /* left: action + volume */
+  left: calc(var(--w) * -.0085);
+  top: 10%; height: 23.5%;
+  background: linear-gradient(to bottom, #8f8c86 0 17%, transparent 17% 30%, #8f8c86 30% 62%, transparent 62% 66%, #8f8c86 66% 100%);
+}
+.device::after { /* right: power + camera control */
+  right: calc(var(--w) * -.0085);
+  top: 21.5%; height: 45%;
+  background: linear-gradient(to bottom, #8f8c86 0 23%, transparent 23% 85%, #8f8c86 85% 100%);
+}
+.bezel {
+  position: relative;
+  border-radius: calc(var(--w) * .1505);
+  background: #08080a;
+  padding: calc(var(--w) * .0165);
+}
+.device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--w) * .134);
+  background: #fff;
+}
+.island {
+  position: absolute;
+  top: calc(var(--w) * .0683);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--w) * .27);
+  height: calc(var(--w) * .08);
+  border-radius: 999px;
+  background: #000;
+}
+
+/* ---------- cover ---------- */
+.cover {
+  position: relative;
+  padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) 0;
+  background: linear-gradient(150deg, #0C3B2E 0%, #0F4A38 38%, #00704A 72%, #0B5C43 100%);
+  overflow: hidden;
+}
+.cover::before {
+  content: ""; position: absolute; top: -180px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%);
+}
+.cover::after {
+  content: ""; position: absolute; bottom: -220px; left: -140px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%);
+}
+.badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+  color: #EAF3EE; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #BFE3D3; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.tech-tag {
+  padding: 6px 13px; border-radius: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+  color: #D8EBE2; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.hero { position: relative; margin-top: clamp(24px, 5vw, 44px); container-type: inline-size; }
+.hero-stage { position: relative; height: 56cqw; clip-path: inset(-300px -300px 0 -300px); }
+.hero .device { position: absolute; }
+.hero .side { --w: 27cqw; }
+.hero .mid  { --w: 29cqw; left: 50%; top: 0; margin-left: calc(var(--w) / -2); z-index: 2; }
+.hero .left  { left: 2%;  top: 9cqw; transform: rotate(-6deg); }
+.hero .right { right: 2%; top: 4cqw; transform: rotate(6deg); }
+
+/* ---------- core tasks ---------- */
+.tasks-section { padding: clamp(40px, 7vw, 68px) clamp(22px, 8vw, 80px) 8px; }
+.section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.tasks { border-top: 1px solid #DCE5DE; }
+.task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid #DCE5DE; }
+.task-title { width: 190px; flex-shrink: 0; margin: 0; color: var(--green); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.task-desc { margin: 0; color: #435A4C; font-size: 14.5px; line-height: 1.75; }
+
+/* ---------- screen rows ---------- */
+.rows { padding: clamp(44px, 8vw, 76px) clamp(22px, 8vw, 80px) clamp(52px, 9vw, 88px); }
+.row { margin-bottom: clamp(48px, 8vw, 72px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; }
+.row-label .idx {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 700;
+}
+.row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.pair { display: flex; flex-wrap: wrap; gap: 44px; justify-content: center; }
+.card { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.card .device { --w: min(358px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .card .device { --w: 358px; } }
+.caption { margin-top: 20px; color: #3E5A48; font-size: 14px; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .task { flex-direction: column; gap: 8px; }
+  .task-title { width: auto; }
+  .pair { gap: 36px; }
+}
+@media print {
+  body, .page { background: #fff; }
+  .device { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · 스타벅스 코리아</span>
+    <p class="subtitle">주문, 결제, 클레임 업무 담당</p>
+    <h1 class="title">스타벅스 온라인스토어 고도화</h1>
+    <ul class="tech-tags"><li class="tech-tag">Thymeleaf</li><li class="tech-tag">jQuery</li><li class="tech-tag">Java</li><li class="tech-tag">Oracle</li></ul>
+    <div class="hero">
+      <div class="hero-stage">
+        <div class="device side left"><div class="bezel"><img src="images/01.jpg" alt="스타벅스 온라인스토어 메인 화면" decoding="async"><i class="island"></i></div></div>
+        <div class="device mid"><div class="bezel"><img src="images/hero-best.jpg" alt="스타벅스 온라인스토어 베스트 탭" decoding="async"><i class="island"></i></div></div>
+        <div class="device side right"><div class="bezel"><img src="images/04.jpg" alt="스타벅스 온라인스토어 결제하기 화면" decoding="async"><i class="island"></i></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tasks-section">
+      <h2 class="section-head">핵심 업무</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3 class="task-title">주문서</h3>
+          <p class="task-desc">상품할인·임직원할인·쿠폰할인 동시 적용 로직, 모바일상품권 가격상승분 할인 처리, 상품옵션·추가구매상품 구성 및 결제정보(상품금액/배송비/할인금액/결제금액) 산출</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">결제</h3>
+          <p class="task-desc">SR카드·신용카드·모바일상품권·외부제휴사쿠폰 복합결제(다중 결제수단 병합) 처리, 정책 변경에 따른 재고 차감 로직 수정, 정산용 인벤토리 데이터 처리, 카카오 알림톡 API 연동으로 선물하기 알림 발송</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">취소 · 교환 · 반품 (클레임 처리)</h3>
+          <p class="task-desc">상태값(State) 기반 진행 상태 관리, 취소·교환·반품 단계별 재고 차감/원복 처리, 구매자귀책 교환배송비·부분환불예상금액 등 클레임별 재결제 금액 산정 로직</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">하위호환 처리</h3>
+          <p class="task-desc">부분취소 기능 도입 이전 오픈된 주문건은 기존(AS-IS) 재결제·전체취소 방식으로 분기 처리</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">교환 · 반품 철회</h3>
+          <p class="task-desc">재결제금액 취소, 상태 롤백, 재고 재변동 처리</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rows">
+      <section class="row">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">메인 &amp; 상품 탐색</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/01.jpg" alt="스타벅스 온라인스토어 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">메인 화면</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/02.jpg" alt="스타벅스 온라인스토어 상품 목록" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">상품 목록</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">상품 상세 &amp; 결제</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/03.jpg" alt="스타벅스 온라인스토어 상품 상세" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">상품 상세</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/04.jpg" alt="스타벅스 온라인스토어 결제하기" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">결제하기</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">주문 완료 &amp; 주문 상세</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/05.jpg" alt="스타벅스 온라인스토어 주문 완료" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">주문 완료</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/06.jpg" alt="스타벅스 온라인스토어 주문 상세" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">주문 상세</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">주문 취소 — 상품 확인 &amp; 사유 선택</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/07.jpg" alt="스타벅스 온라인스토어 취소 상품 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">취소 상품 확인</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/08.jpg" alt="스타벅스 온라인스토어 취소 사유 선택" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">취소 사유 선택</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">주문 취소 — 정보 확인 &amp; 취소 요청</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/09.jpg" alt="스타벅스 온라인스토어 취소 정보 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">취소 정보 확인</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/10.jpg" alt="스타벅스 온라인스토어 취소 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">취소 확인</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">06</span><span class="txt">주문 취소 — 취소 완료 &amp; 취소 상세</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/11.jpg" alt="스타벅스 온라인스토어 주문 취소 완료" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">주문 취소 완료</figcaption>
+          </figure>
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/12.jpg" alt="스타벅스 온라인스토어 취소 상세 정보" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">취소 상세 정보</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="row">
+        <h3 class="row-label"><span class="idx">07</span><span class="txt">마이페이지</span></h3>
+        <div class="pair">
+          <figure class="card">
+            <div class="device "><div class="bezel"><img src="images/13.jpg" alt="스타벅스 온라인스토어 주문 · 배송현황" loading="lazy" decoding="async"><i class="island"></i></div></div>
+            <figcaption class="caption">주문 · 배송현황</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

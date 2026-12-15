@@ -7,3 +7,6 @@ out/
 *.tsbuildinfo
 npm-debug.log*
 .vercel
+
+# 원본 스크린샷(주소·전화번호·주문번호 등 개인정보 포함) - 공개 저장소에 올리지 않음
+/archive/screenshots-raw/

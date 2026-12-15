@@ -1,0 +1,295 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif; background: #F4F3F0; }
+  .page { width: 1000px; margin: 0 auto; background: #F4F3F0; }
+
+  /* ---- cover : split layout (differs from starbucks stacked layout) ---- */
+  .cover {
+    position: relative;
+    width: 1000px;
+    height: 620px;
+    display: flex;
+    background: linear-gradient(160deg, #0A0A0A 0%, #16171A 55%, #1E2024 100%);
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -160px; left: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(255,111,26,0.16), rgba(255,111,26,0) 70%);
+  }
+  .cover-left {
+    position: relative;
+    width: 46%;
+    padding: 64px 0 64px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #F1F1EE;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    width: fit-content;
+  }
+  .badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .title {
+    margin: 26px 0 0;
+    color: #FFFFFF;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+  .title .accent { color: #FF6B1A; }
+  .subtitle {
+    margin: 18px 0 0;
+    color: #B7B8BC;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .tech-tag {
+    padding: 6px 13px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #E4E4E1;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .cover-right {
+    position: relative;
+    width: 54%;
+    background: linear-gradient(155deg, #1B1C1F 0%, #0A0A0A 100%);
+  }
+  .cover-right::before {
+    content: "";
+    position: absolute;
+    bottom: -180px; right: -140px;
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.05), rgba(255,255,255,0) 70%);
+  }
+  .hero-phone {
+    position: absolute;
+    width: 250px;
+    right: 54px;
+    bottom: -34px;
+    border-radius: 34px;
+    background: #0A0A0A;
+    padding: 10px;
+    box-shadow: 0 40px 70px -20px rgba(0,0,0,0.6);
+  }
+  .hero-phone img { display: block; width: 100%; border-radius: 26px; }
+  .hero-phone .notch {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 74px; height: 18px;
+    background: #0A0A0A;
+    border-radius: 0 0 14px 14px;
+    z-index: 2;
+  }
+
+  /* ---- screen rows ---- */
+  .rows { padding: 76px 80px 88px; }
+  .row { margin-bottom: 72px; }
+  .row:last-child { margin-bottom: 0; }
+  .row-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .row-label .idx {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #FF6B1A;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .row-label .txt {
+    color: #1B1C1F;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .row-desc {
+    margin: -16px 0 26px 44px;
+    color: #83858A;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .pair { display: flex; gap: 44px; justify-content: center; }
+  .card { width: 358px; display: flex; flex-direction: column; align-items: center; }
+  .frame {
+    position: relative;
+    width: 100%;
+    border-radius: 28px;
+    background: #111;
+    padding: 8px;
+    box-shadow: 0 24px 48px -20px rgba(23,24,25,0.28);
+  }
+  .frame img { display: block; width: 100%; border-radius: 21px; }
+  .frame .notch2 {
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 55px; height: 14px;
+    background: #111;
+    border-radius: 0 0 11px 11px;
+    z-index: 2;
+  }
+  .caption {
+    margin-top: 16px;
+    color: #4A4B4E;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+    a { color: #FF6B1A; } a:hover { color: #E85D0F; }
+  </style>
+</helmet>
+<div class="page">
+  <div class="cover">
+    <div class="cover-left">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · K2코리아</span>
+      <h1 class="title">K<span class="accent">·</span>VILLAGE APP 구축</h1>
+      <div class="tech-tags"><span class="tech-tag">Java</span>
+<span class="tech-tag">HTML</span>
+<span class="tech-tag">FreeMarker</span>
+<span class="tech-tag">Redis</span>
+<span class="tech-tag">AWS</span>
+<span class="tech-tag">Git</span></div>
+    </div>
+    <div class="cover-right">
+      <div class="hero-phone"><div class="notch"></div><img src="01.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div class="row-label"><span class="idx">01</span><span class="txt">앱 인트로</span></div>
+      <div class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</div>
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="07.jpg" alt=""></div>
+      <div class="caption">인트로 배너</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">02</span><span class="txt">온보딩 — 레저 소개 & 카테고리</span></div>
+      <div class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</div>
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="02.jpg" alt=""></div>
+      <div class="caption">온보딩 인트로</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="03.jpg" alt=""></div>
+      <div class="caption">카테고리 소개</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">03</span><span class="txt">온보딩 — 콘텐츠 탐색 & 이벤트 혜택</span></div>
+      <div class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</div>
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="04.jpg" alt=""></div>
+      <div class="caption">콘텐츠 탐색</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="05.jpg" alt=""></div>
+      <div class="caption">이벤트 혜택</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">04</span><span class="txt">온보딩 완료 & 메인 홈</span></div>
+      <div class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</div>
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="06.jpg" alt=""></div>
+      <div class="caption">온보딩 완료</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="01.jpg" alt=""></div>
+      <div class="caption">메인 홈</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">05</span><span class="txt">설정 인트로 & PUSH 알림 설정</span></div>
+      <div class="row-desc">App-Web RESTful API 호출로 데이터 연동 처리</div>
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="08.jpg" alt=""></div>
+      <div class="caption">설정 인트로</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="09.jpg" alt=""></div>
+      <div class="caption">PUSH 알림 설정</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">06</span><span class="txt">보안 설정 & 생체인증 로그인</span></div>
+      
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="10.jpg" alt=""></div>
+      <div class="caption">보안 / 로그인 설정</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="11.jpg" alt=""></div>
+      <div class="caption">생체인증 확인</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">07</span><span class="txt">Face ID 권한 & 로그인 완료</span></div>
+      
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="12.jpg" alt=""></div>
+      <div class="caption">Face ID 권한 요청</div>
+    </div>
+<div class="card">
+      <div class="frame"><div class="notch2"></div><img src="13.jpg" alt=""></div>
+      <div class="caption">로그인 완료</div>
+    </div></div>
+    </div>
+<div class="row">
+      <div class="row-label"><span class="idx">08</span><span class="txt">위치 정보 권한</span></div>
+      
+      <div class="pair"><div class="card">
+      <div class="frame"><div class="notch2"></div><img src="14.jpg" alt=""></div>
+      <div class="caption">위치 권한 요청</div>
+    </div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
