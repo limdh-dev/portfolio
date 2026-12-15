@@ -76,7 +76,7 @@ export default function Home() {
                 {(p.github || p.demo) && (
                   <div className="mt-3 flex gap-4 text-sm">
                     {p.github && <a className="underline" href={p.github}>GitHub</a>}
-                    {p.demo && <a className="underline" href={p.demo}>Demo</a>}
+                    {p.demo && <a className="underline" href={p.demo}>상세 보기</a>}
                   </div>
                 )}
               </article>

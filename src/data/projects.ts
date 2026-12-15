@@ -1,3 +1,6 @@
+// GitHub Pages 하위 경로(/<저장소명>)에서도 정적 페이지 링크가 맞도록 basePath를 붙입니다.
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export type Project = {
   title: string;
   period: string;
@@ -181,6 +184,7 @@ export const projects: Project[] = [
       "부분취소 도입 이전 주문건 하위호환 분기 처리",
     ],
     stack: ["Java", "Spring Boot", "Thymeleaf", "Oracle"],
+    demo: `${base}/starbucks/`,
   },
   {
     title: "B-Lifecare 개발",
