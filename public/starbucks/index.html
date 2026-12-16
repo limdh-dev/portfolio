@@ -99,6 +99,34 @@ body {
   body, .page { background: #fff; }
   .device { box-shadow: none; }
 }
+
+/* ---------- process diagrams ---------- */
+.process-section { padding: clamp(36px, 6vw, 56px) clamp(22px, 8vw, 80px) 0; }
+.process-lead { margin: -8px 0 22px; color: #435A4C; font-size: 14px; line-height: 1.7; }
+.tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-list label { padding: 9px 20px; border-radius: 999px; border: 1px solid #C9D8CE; background: #fff; color: #3E5A48; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.tab-panels { margin-inline: calc(-1 * min(4vw, 48px)); }
+.tab-panel { display: none; }
+.proc-summary { margin: 0 min(4vw, 48px) 18px; padding: 0 0 0 18px; color: #435A4C; font-size: 14.5px; line-height: 1.75; }
+.proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid #DCE5DE; border-radius: 14px; overflow-x: auto; }
+.proc-fig figcaption { margin: 0 0 12px; color: var(--green-dark); font-size: 14.5px; font-weight: 700; }
+.proc-fig a { display: block; }
+.proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
+@media (max-width: 760px) { .proc-fig img { width: max(100%, min(var(--w), 720px)); } }
+@media print { .tab-panel { display: block; } .tab-list { display: none; } }
+#tab-pay:checked ~ .tab-panels #panel-pay { display: block; }
+#tab-pay:checked ~ .tab-list label[for="tab-pay"] { background: var(--green); border-color: var(--green); color: #fff; }
+#tab-pay:focus-visible ~ .tab-list label[for="tab-pay"] { outline: 3px solid #8CC7AE; outline-offset: 2px; }
+#tab-cancel:checked ~ .tab-panels #panel-cancel { display: block; }
+#tab-cancel:checked ~ .tab-list label[for="tab-cancel"] { background: var(--green); border-color: var(--green); color: #fff; }
+#tab-cancel:focus-visible ~ .tab-list label[for="tab-cancel"] { outline: 3px solid #8CC7AE; outline-offset: 2px; }
+#tab-exchange:checked ~ .tab-panels #panel-exchange { display: block; }
+#tab-exchange:checked ~ .tab-list label[for="tab-exchange"] { background: var(--green); border-color: var(--green); color: #fff; }
+#tab-exchange:focus-visible ~ .tab-list label[for="tab-exchange"] { outline: 3px solid #8CC7AE; outline-offset: 2px; }
+#tab-return:checked ~ .tab-panels #panel-return { display: block; }
+#tab-return:checked ~ .tab-list label[for="tab-return"] { background: var(--green); border-color: var(--green); color: #fff; }
+#tab-return:focus-visible ~ .tab-list label[for="tab-return"] { outline: 3px solid #8CC7AE; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -140,6 +168,42 @@ body {
         <div class="task">
           <h3 class="task-title">교환 · 반품 철회</h3>
           <p class="task-desc">재결제금액 취소, 상태 롤백, 재고 재변동 처리</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <h2 class="section-head">업무 프로세스</h2>
+      <p class="process-lead">직접 정리한 결제 · 취소 · 교환 · 반품 처리 흐름입니다. 이미지를 누르면 원본 크기로 열립니다.</p>
+      <div class="tabs">
+        <input type="radio" name="proc" id="tab-pay" checked>
+        <input type="radio" name="proc" id="tab-cancel">
+        <input type="radio" name="proc" id="tab-exchange">
+        <input type="radio" name="proc" id="tab-return">
+        <div class="tab-list"><label for="tab-pay">결제</label><label for="tab-cancel">취소</label><label for="tab-exchange">교환</label><label for="tab-return">반품</label></div>
+        <div class="tab-panels">
+          <div class="tab-panel" id="panel-pay">
+            <ul class="proc-summary"><li>주문서에서 결제 완료까지의 흐름과 금액 계산 규칙</li><li>결제 전 처리(@Transactional)는 DB 작업만 하고, 외부 결제 호출은 그 뒤에 분리</li><li>스타벅스 카드 · 신용카드 · 모바일상품권 · 외부제휴사쿠폰 복합결제</li><li>결제 실패 시 쿠폰 복구 → 재고 원복 → 주문실패 보상 처리</li></ul>
+            <figure class="proc-fig"><figcaption>전체 흐름</figcaption><a href="images/process/pay-flow.webp" target="_blank" rel="noopener"><img src="images/process/pay-flow.webp" style="--w:717px" alt="결제 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>배송비 계산</figcaption><a href="images/process/pay-shipping.webp" target="_blank" rel="noopener"><img src="images/process/pay-shipping.webp" style="--w:645px" alt="결제 배송비 계산 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>결제수단 적용 순서</figcaption><a href="images/process/pay-order.webp" target="_blank" rel="noopener"><img src="images/process/pay-order.webp" style="--w:1502px" alt="결제 결제수단 적용 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>결제 처리 순서</figcaption><a href="images/process/pay-seq.webp" target="_blank" rel="noopener"><img src="images/process/pay-seq.webp" style="--w:1019px" alt="결제 결제 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+          </div>
+          <div class="tab-panel" id="panel-cancel">
+            <ul class="proc-summary"><li>구매자 · 관리자(품절) · 시스템(선물 거절, 7일 미입력) 세 가지 취소</li><li>상품 · 수량을 골라 부분 취소하면 남은 상품 기준으로 배송비 · 쿠폰을 다시 계산해 부분환불예상금액 안내</li><li>부분취소 도입 이전 주문은 AS-IS 방식(남은 상품 재결제 → 최초 결제 전체 취소)</li><li>원래 결제수단으로 되돌릴 수 없으면 스타벅스 카드 충전으로 대체 환불</li></ul>
+            <figure class="proc-fig"><figcaption>전체 흐름</figcaption><a href="images/process/cancel-flow.webp" target="_blank" rel="noopener"><img src="images/process/cancel-flow.webp" style="--w:1166px" alt="취소 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>취소 처리 순서</figcaption><a href="images/process/cancel-seq.webp" target="_blank" rel="noopener"><img src="images/process/cancel-seq.webp" style="--w:1037px" alt="취소 취소 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+          </div>
+          <div class="tab-panel" id="panel-exchange">
+            <ul class="proc-summary"><li>상태: 교환접수 → 교환회수중 → 교환회수완료 → 교환상품 배송중 → 교환완료</li><li>구매자 귀책 교환배송비 6,000원은 신청할 때 결제, 교환 상품 재고도 신청할 때 차감</li><li>교환접수 상태에서는 구매자(앱) · 관리자(어드민) 모두 철회 가능: 재결제 취소 → 상태 롤백 → 재고 원복</li></ul>
+            <figure class="proc-fig"><figcaption>전체 흐름</figcaption><a href="images/process/exchange-flow.webp" target="_blank" rel="noopener"><img src="images/process/exchange-flow.webp" style="--w:746px" alt="교환 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>교환 처리 순서</figcaption><a href="images/process/exchange-seq.webp" target="_blank" rel="noopener"><img src="images/process/exchange-seq.webp" style="--w:1118px" alt="교환 교환 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+          </div>
+          <div class="tab-panel" id="panel-return">
+            <ul class="proc-summary"><li>상태: 반품접수 → 반품회수중 → 반품회수완료 → 반품완료</li><li>귀책 사유별 반품 배송비 · 최초 배송비를 계산해 환불 금액에서 차감, 부분환불예상금액 안내</li><li>AS-IS 주문은 신청 때 남은 상품을 재결제, 철회 시 재결제 금액 취소 · 상태 롤백 · 재고 재변동</li><li>검수 통과 후 어드민 반품완료 처리 때 환불 · 쿠폰 복구 · 재고 원복</li></ul>
+            <figure class="proc-fig"><figcaption>전체 흐름</figcaption><a href="images/process/return-flow.webp" target="_blank" rel="noopener"><img src="images/process/return-flow.webp" style="--w:864px" alt="반품 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig"><figcaption>반품 처리 순서</figcaption><a href="images/process/return-seq.webp" target="_blank" rel="noopener"><img src="images/process/return-seq.webp" style="--w:1213px" alt="반품 반품 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+          </div>
         </div>
       </div>
     </section>
