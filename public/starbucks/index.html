@@ -241,7 +241,7 @@ body {
           <h3>교환·반품 철회 시 상태와 재고 되돌리기</h3>
           <dl>
             <dt>상황</dt><dd>교환·반품은 신청 시점에 재결제와 재고 변동이 일어나기 때문에, 철회하면 이를 모두 되돌려야 합니다.</dd>
-            <dt>처리</dt><dd>철회 시 재결제 금액 취소 → 상태 롤백 → 재고 재변동 순서로 처리하고, 구매자(앱)와 관리자(어드민) 모두 교환접수 상태에서 철회할 수 있게 했습니다.</dd>
+            <dt>처리</dt><dd>철회 시 재결제 금액 취소 → 상태 롤백 → 재고 재변동 순서로 처리합니다. 어드민(관리자)에는 철회 기능이 원래 있었고, 구매자(앱)에서도 교환접수 상태에서 철회할 수 있도록 앱 철회 기능을 새로 추가했습니다.</dd>
           </dl>
         </article>
       </div>
@@ -270,7 +270,7 @@ body {
             <figure class="proc-fig" id="fig-cancel-seq" data-toc="취소 · 취소 처리 순서" data-tab="tab-cancel"><figcaption>취소 처리 순서</figcaption><a href="images/process/cancel-seq.webp" target="_blank" rel="noopener"><img src="images/process/cancel-seq.webp" style="--w:1037px" alt="취소 취소 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
           </div>
           <div class="tab-panel" id="panel-exchange">
-            <ul class="proc-summary"><li>상태: 교환접수 → 교환회수중 → 교환회수완료 → 교환상품 배송중 → 교환완료</li><li>구매자 귀책 교환배송비 6,000원은 신청할 때 결제, 교환 상품 재고도 신청할 때 차감</li><li>교환접수 상태에서는 구매자(앱) · 관리자(어드민) 모두 철회 가능: 재결제 취소 → 상태 롤백 → 재고 원복</li></ul>
+            <ul class="proc-summary"><li>상태: 교환접수 → 교환회수중 → 교환회수완료 → 교환상품 배송중 → 교환완료</li><li>구매자 귀책 교환배송비 6,000원은 신청할 때 결제, 교환 상품 재고도 신청할 때 차감</li><li>교환접수 상태에서 철회 가능(어드민은 기존 기능, 구매자 앱 철회는 신규 추가): 재결제 취소 → 상태 롤백 → 재고 원복</li></ul>
             <figure class="proc-fig" id="fig-exchange-flow" data-toc="교환 · 전체 흐름" data-tab="tab-exchange"><figcaption>전체 흐름</figcaption><a href="images/process/exchange-flow.webp" target="_blank" rel="noopener"><img src="images/process/exchange-flow.webp" style="--w:772px" alt="교환 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
             <figure class="proc-fig" id="fig-exchange-seq" data-toc="교환 · 교환 처리 순서" data-tab="tab-exchange"><figcaption>교환 처리 순서</figcaption><a href="images/process/exchange-seq.webp" target="_blank" rel="noopener"><img src="images/process/exchange-seq.webp" style="--w:1118px" alt="교환 교환 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
           </div>
