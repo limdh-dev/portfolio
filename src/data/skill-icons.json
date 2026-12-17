@@ -45,8 +45,10 @@
   "file": "docker.svg"
  },
  "intellij": {
-  "file": "intellij.svg",
-  "dk": true
+  "file": "intellij.png"
+ },
+ "emroframework": {
+  "file": "emroframework.png"
  },
  "eclipse": {
   "file": "eclipse.svg",
