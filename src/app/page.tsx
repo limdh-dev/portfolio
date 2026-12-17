@@ -81,7 +81,6 @@ export default function Home() {
 
             <aside className="profile-card band" aria-label="프로필 요약">
               <div className="profile-head">
-                <div className="avatar" aria-hidden>임</div>
                 <div>
                   <b>{profile.name}</b>
                   <span>{profile.role}</span>
