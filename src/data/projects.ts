@@ -102,7 +102,7 @@ export const projects: Project[] = [
     stack: ["Java 6", "Spring 3.2", "emro Framework", "MyBatis", "Polymer 1.x", "Oracle", "AWS EC2"],
   },
   {
-    title: "케이투 공식몰 K·VILLAGE APP 구축",
+    title: "K2 공식몰 K·VILLAGE APP 구축",
     period: "2026.03 ~ 2026.07",
     client: "K2코리아",
     company: "다온링크",
