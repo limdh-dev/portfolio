@@ -132,10 +132,13 @@ export default function Home() {
               title="대표 프로젝트"
             />
             <div className="features">
-              {featured.map((p) => (
-                <article key={p.title} className="feature">
+              {featured.map((p) => {
+                const lead = p.demo?.includes("/starbucks/");
+                return (
+                <article key={p.title} className={`feature${lead ? " lead" : ""}`}>
                   <ProjectCarousel images={p.preview!} label={p.title} />
                   <div className="feature-body">
+                    {lead && <span className="lead-pill">핵심 프로젝트</span>}
                     <div className="feature-top">
                       <span className="tag">{p.company}</span>
                       <span>{fmtPeriod(p.period)}</span>
@@ -160,7 +163,8 @@ export default function Home() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
