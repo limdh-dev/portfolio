@@ -61,13 +61,6 @@ export default function Home() {
             </figure>
             <div className="hero-text">
               <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ · {current.company} 재직 중</span>
-              <h1>
-                결제·인증·보장분석 같은
-                <br />
-                핵심 로직을 설계하고
-                <br />
-                고도화합니다.
-              </h1>
               <ul className="strengths">
                 {profile.strengths.map((s) => (
                   <li key={s}>{s}</li>
