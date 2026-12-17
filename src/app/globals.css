@@ -81,6 +81,7 @@ a { color: inherit; text-decoration: none; }
 .chip.skill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; }
 .skill-ic { width: 14px; height: 14px; flex: none; object-fit: contain; }
 .skill-ic.wide { width: 30px; }
+.skill-ic[src*="emroframework"] { border-radius: 3px; }
 /* 어두운 단색 로고는 다크 모드에서 밝게, 어두운 글자가 든 로고(AWS 등)는 흰 바탕을 깔아 줌 */
 :root[data-theme="dark"] .skill-ic.dk { filter: brightness(0) invert(0.88); }
 :root[data-theme="dark"] .skill-ic.bg { background: #fff; border-radius: 3px; padding: 1px; box-sizing: content-box; }
