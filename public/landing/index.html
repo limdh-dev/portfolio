@@ -164,7 +164,7 @@ body {
         </div>
         <div class="task">
           <h3 class="task-title">개인정보 예약 전송</h3>
-          <p class="task-desc">미신청 고객 개인정보를 AES-256-GCM으로 암호화해 24시간 보관한 뒤 전송하는 예약 작업 설계, 단계별 재시도 적용</p>
+          <p class="task-desc">미신청 고객 개인정보를 AES-256-GCM으로 암호화해 24시간 보관한 뒤 Spring @Scheduled 스케줄러로 전송하는 예약 작업 설계, 단계별 재시도 적용</p>
         </div>
         <div class="task">
           <h3 class="task-title">상담원 열람 주소</h3>
@@ -195,7 +195,7 @@ body {
           <h3>개인정보를 보관하는 동안의 보호</h3>
           <dl>
             <dt>문제</dt><dd>상담을 신청하지 않은 고객의 개인정보를 바로 보내지 않고 24시간 보관해야 했습니다.</dd>
-            <dt>해결</dt><dd>보관하는 동안 AES-256-GCM으로 암호화해 두었다가, 24시간 뒤 예약 작업이 전송하도록 설계했습니다.</dd>
+            <dt>해결</dt><dd>보관하는 동안 AES-256-GCM으로 암호화해 두었다가, 24시간 뒤 Spring의 @Scheduled 스케줄러가 전송하도록 설계했습니다.</dd>
           </dl>
         </article>
         <article class="case">
