@@ -51,21 +51,39 @@
   var btn = nav.querySelector(".toc-btn");
   function setOpen(v) { nav.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); }
   btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
-  function goSub(sub, instant) {
-    if (sub.tab) {
-      var r = document.getElementById(sub.tab);
-      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
-    }
-    function scrollTo(behavior) { sub.el.scrollIntoView({ behavior: behavior, block: "start" }); }
-    requestAnimationFrame(function () {
-      scrollTo(instant ? "auto" : "smooth");
-      if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
-      // 지연 로딩 이미지로 높이가 바뀌어 위치가 어긋나면 한 번 더 맞춥니다.
-      setTimeout(function () {
-        if (Math.abs(sub.el.getBoundingClientRect().top - 24) > 40) scrollTo("auto");
-        update();
-      }, instant ? 400 : 900);
+  // 지연 로딩 이미지가 뒤늦게 로드되면 높이가 바뀌어 위치가 두 번 움직입니다.
+  // 이동하기 전에 대상 탭의 이미지를 먼저 모두 불러옵니다.
+  function loadImages(root) {
+    var imgs = [].slice.call(root.querySelectorAll("img"));
+    imgs.forEach(function (im) { if (im.loading === "lazy") im.loading = "eager"; });
+    var waits = imgs.filter(function (im) { return !im.complete; }).map(function (im) {
+      return new Promise(function (res) { im.addEventListener("load", res, { once: true }); im.addEventListener("error", res, { once: true }); });
     });
+    if (!waits.length) return Promise.resolve();
+    return Promise.race([Promise.all(waits), new Promise(function (res) { setTimeout(res, 2500); })]);
+  }
+  function goSub(sub, instant) {
+    loadImages(sub.el.parentNode).then(function () {
+      if (sub.tab) {
+        var r = document.getElementById(sub.tab);
+        if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      function scrollTo(behavior) { sub.el.scrollIntoView({ behavior: behavior, block: "start" }); }
+      requestAnimationFrame(function () {
+        scrollTo(instant ? "auto" : "smooth");
+        if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
+        setTimeout(function () {
+          if (Math.abs(sub.el.getBoundingClientRect().top - 24) > 40) scrollTo("auto");
+          update();
+        }, instant ? 400 : 900);
+      });
+    });
+  }
+  // 페이지가 한가할 때 하위 항목의 이미지를 미리 받아 둡니다.
+  if (subLinks.length) {
+    var warm = function () { subLinks.forEach(function (o) { loadImages(o.sub.el.parentNode); }); };
+    if ("requestIdleCallback" in window) window.addEventListener("load", function () { requestIdleCallback(warm, { timeout: 4000 }); });
+    else window.addEventListener("load", function () { setTimeout(warm, 1500); });
   }
   subLinks.forEach(function (o) {
     o.a.addEventListener("click", function (e) { e.preventDefault(); goSub(o.sub); setOpen(false); });
