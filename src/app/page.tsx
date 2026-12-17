@@ -130,7 +130,6 @@ export default function Home() {
               no="01"
               label="Selected highlights"
               title="대표 프로젝트"
-              desc="화면 미리보기는 자동으로 넘어가며, 이미지를 누르면 크게 볼 수 있습니다. 상세 보기에서 담당 업무와 해결한 문제를 확인하세요."
             />
             <div className="features">
               {featured.map((p) => (
@@ -169,7 +168,7 @@ export default function Home() {
         {/* 전체 프로젝트 */}
         <section id="all" className="section">
           <div className="wrap">
-            <Head no="02" label="Project index" title={`그 밖의 프로젝트 (${others.length})`} desc="보험·커머스·기업 업무 시스템 도메인에서 수행한 프로젝트 목록입니다." />
+            <Head no="02" label="Project index" title={`그 밖의 프로젝트 (${others.length})`} />
             <div className="repo-grid">
               {others.slice(0, PREVIEW_COUNT).map((p) => (
                 <RepoCard key={p.title} p={p} />
@@ -193,7 +192,7 @@ export default function Home() {
 
         <section id="skills" className="section">
           <div className="wrap">
-            <Head no="03" label="Tech stack" title="사용 기술" desc="파란 테두리로 표시한 칩이 주력 기술입니다." />
+            <Head no="03" label="Tech stack" title="사용 기술" />
             <div className="skill-grid">
               {skillColumns.map((col, i) => (
                 <div key={i} className="skill-col">
