@@ -1,0 +1,26 @@
+/* 상세 페이지 목차 (왼쪽 고정 목록 / 좁은 화면에서는 '목차' 버튼) */
+html { scroll-behavior: smooth; }
+.toc-target { scroll-margin-top: 24px; }
+.toc { --c: #333; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif; z-index: 60; }
+.toc-title { margin: 0 0 10px; padding-left: 12px; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #8a8f94; text-transform: uppercase; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; gap: 8px; align-items: baseline; padding: 7px 12px; border-left: 2px solid transparent; border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.4; color: #55595d; text-decoration: none; word-break: keep-all; transition: background .15s, color .15s; }
+.toc a:hover { background: rgba(0, 0, 0, .05); color: #1f1f1f; }
+.toc a i { font-style: normal; font-size: 11px; font-weight: 700; color: #9aa0a6; min-width: 16px; }
+.toc a.on { border-left-color: var(--c); color: #111; font-weight: 700; background: rgba(0, 0, 0, .04); }
+.toc a.on i { color: var(--c); }
+.toc-btn { display: none; }
+
+/* 넓은 화면: 왼쪽에 항상 표시 */
+@media (min-width: 1240px) {
+  .toc { position: fixed; top: 96px; left: 14px; width: 190px; max-height: calc(100vh - 140px); overflow-y: auto; }
+}
+/* 좁은 화면: 왼쪽 아래 '목차' 버튼 → 누르면 목록 */
+@media (max-width: 1239px) {
+  .toc { position: fixed; left: 14px; bottom: 14px; }
+  .toc-btn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--c); color: #fff; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); cursor: pointer; }
+  .toc-panel { display: none; position: absolute; left: 0; bottom: 52px; width: min(300px, calc(100vw - 28px)); max-height: 60vh; overflow-y: auto; padding: 14px 8px; background: #fff; border: 1px solid #e0e2e0; border-radius: 16px; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
+  .toc.open .toc-panel { display: block; }
+}
+@media print { .toc { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
