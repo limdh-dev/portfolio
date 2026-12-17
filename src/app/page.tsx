@@ -4,7 +4,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { careers, education, profile, projects, skills } from "@/data/projects";
 
 // 대표 프로젝트 노출 순서 (상세 페이지 폴더명 기준)
-const featuredOrder = ["starbucks", "gongyoung", "kvillage", "blifecare"];
+const featuredOrder = ["starbucks", "gongyoung", "kvillage", "blifecare", "landing"];
 const rank = (p: { demo?: string }) => {
   const i = featuredOrder.findIndex((k) => p.demo?.includes(`/${k}/`));
   return i === -1 ? featuredOrder.length : i;

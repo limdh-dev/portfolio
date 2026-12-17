@@ -78,6 +78,13 @@ export const projects: Project[] = [
       "GitHub Actions 기반 dev·운영 배포 및 운영 절차 수행",
     ],
     stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions"],
+    demo: `${base}/landing/`,
+    preview: [
+      `${base}/landing/showcase/01.webp`,
+      `${base}/landing/showcase/02.webp`,
+      `${base}/landing/showcase/03.webp`,
+      `${base}/landing/showcase/04.webp`,
+    ],
   },
   {
     title: "농심엔지니어링 전자계약시스템 고도화",

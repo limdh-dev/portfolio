@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보험 상담 랜딩 · 어드민 구축 | 포트폴리오</title>
+<meta name="description" content="보험 보장분석 · 법률비용보험 상담 랜딩 8개 사이트와 어드민 신규 구축. Java 17, Spring Boot, Thymeleaf, MariaDB, Flyway, GitHub Actions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../shared/pretendard.css">
+<link rel="stylesheet" href="../shared/toc.css">
+<link rel="stylesheet" href="../shared/device.css">
+<style>
+:root {
+  --accent: #2563EB;
+  --accent-dark: #1D4ED8;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #DCE3EE;
+  --bg: #F3F6FB;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.page { max-width: 1000px; margin: 0 auto; background: var(--bg); }
+
+/* ---------- cover ---------- */
+.cover {
+  position: relative;
+  padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
+  background: linear-gradient(150deg, #0B1220 0%, #0F1F3D 42%, #1A3A7A 78%, #2453B8 100%);
+  overflow: hidden;
+}
+.cover::before {
+  content: ""; position: absolute; top: -180px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(120,160,255,.20), rgba(120,160,255,0) 70%);
+}
+.cover::after {
+  content: ""; position: absolute; bottom: -220px; left: -140px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%);
+}
+.badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+  color: #E6EDFF; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #A9C4FF; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #D3DEF7; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
+.tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tech-tag {
+  padding: 6px 13px; border-radius: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+  color: #E1E9FB; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #BFD0F2; font-size: 13.5px; }
+.meta b { margin-right: 8px; color: #fff; font-weight: 700; }
+
+/* ---------- sections ---------- */
+.section { padding: clamp(40px, 7vw, 64px) clamp(22px, 8vw, 80px) 0; }
+.section:last-of-type { padding-bottom: clamp(52px, 9vw, 88px); }
+.section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.section-lead a { color: var(--accent-dark); font-weight: 600; }
+
+/* feature cards */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.chip.off { background: #E3E8F0; color: #5B6577; }
+
+/* task rows */
+.tasks { border-top: 1px solid var(--line); }
+.task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.task-title { width: 190px; flex-shrink: 0; margin: 0; color: var(--accent-dark); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.task-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+/* cases */
+.cases { display: grid; gap: 14px; }
+.case { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.case h3 { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.7; }
+.case dt { color: var(--accent-dark); font-weight: 700; }
+.case dd { margin: 0; color: var(--muted); }
+
+/* diagrams */
+.proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.proc-fig figcaption { margin: 0 0 12px; color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
+.proc-fig a { display: block; }
+.proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
+
+/* screen rows */
+.row { margin-bottom: clamp(48px, 8vw, 68px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
+.pair:last-child { margin-bottom: 0; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.shot .device { --w: min(300px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .shot .device { --w: 300px; } }
+.shot a { display: block; }
+.wide { margin: 0 0 30px; }
+.wide:last-child { margin-bottom: 0; }
+.wide a { display: block; }
+.wide img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 36px -22px rgba(17,24,39,.45); }
+.wide figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.features { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.notice { margin: 36px 0 0; padding: 14px 18px; background: #E4EAF4; border-radius: 10px; color: #4B5563; font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .task { flex-direction: column; gap: 8px; }
+  .task-title { width: auto; }
+  .case dl { grid-template-columns: 1fr; gap: 2px; }
+  .case dd { margin-bottom: 10px; }
+}
+@media print { body, .page { background: #fff; } .device, .wide img { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>고객사 · 메가데이터 · 밀리패스 · 더캠프 · 아파트아이</span>
+    <p class="subtitle">랜딩 8개 사이트 · 어드민 신규 구축</p>
+    <h1 class="title">보험 상담 랜딩 · 어드민 구축</h1>
+    <p class="lead">보험 보장분석과 법률비용보험 상담을 받는 랜딩 웹사이트 8개와, 이를 운영하는 어드민을 새로 만들었습니다. 고객이 보험을 조회하고 상담을 신청하기까지의 흐름과, 그 데이터를 안전하게 보관 · 전송하고 통계로 보는 부분을 맡았습니다.</p>
+    <ul class="tech-tags"><li class="tech-tag">Java 17</li><li class="tech-tag">Spring Boot 4.1</li><li class="tech-tag">Thymeleaf</li><li class="tech-tag">MariaDB 11.4</li><li class="tech-tag">Flyway</li><li class="tech-tag">GitHub Actions</li></ul>
+    <ul class="meta"><li><b>기간</b>2026.11 ~ 진행중</li><li><b>소속</b>광화문데이터</li><li><b>유형</b>신규 구축</li></ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2 class="section-head">프로젝트 소개</h2>
+      <p class="section-lead">제휴사마다 다른 주제와 디자인의 랜딩 사이트를 두고, 보험 조회 · 본인인증 · 상담 신청 흐름과 개인정보 처리, 통계 수집은 하나의 구조로 운영합니다.</p>
+      <div class="features">
+        <div class="feature mine"><span class="chip">담당</span><h3>보험 보장분석 랜딩 5종</h3><p>보험 조회 → 휴대폰 본인인증 → 보장분석 결과 · 상담 신청까지의 고객 흐름</p></div><div class="feature mine"><span class="chip">담당</span><h3>법률비용보험 상담 랜딩 2종</h3><p>밀리패스 · 더캠프 사용자 대상 법률비용보험 무료 가입 상담 신청</p></div><div class="feature mine"><span class="chip">담당</span><h3>지역 무료보험 상담 랜딩</h3><p>아파트아이 사용자의 거주 지역 무료보험 확인과 보험 상담 신청</p></div><div class="feature mine"><span class="chip">담당</span><h3>운영 어드민</h3><p>사이트별 통계, 로그인(자동로그인 · 계정 잠금), 계정 · 사이트별 권한, 수집 토큰 관리</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">핵심 업무</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3 class="task-title">보장분석 고객 흐름</h3>
+          <p class="task-desc">보험 분석 엔진 API 연동, 휴대폰 본인인증, 보장분석 결과 조회까지의 고객 흐름 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">개인정보 예약 전송</h3>
+          <p class="task-desc">미신청 고객 개인정보를 AES-256-GCM으로 암호화해 24시간 보관한 뒤 전송하는 예약 작업 설계, 단계별 재시도 적용</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">상담원 열람 주소</h3>
+          <p class="task-desc">상담원용 읽기 전용 열람 주소를 암호화 토큰 기반 10자리 짧은 코드로 설계 · 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">통계 · 어드민</h3>
+          <p class="task-desc">퍼널 이벤트 적재, 어드민 통계 · 로그인(자동로그인, 계정 잠금) · 사이트별 권한 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">DB · 배포</h3>
+          <p class="task-desc">Flyway 마이그레이션, GitHub Actions 기반 dev · 운영 배포와 운영 절차 수행</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">구현하면서 풀어낸 문제</h2>
+      <div class="cases">
+        <article class="case">
+          <h3>배포 중에도 개인정보를 한 번만 전송하기</h3>
+          <dl>
+            <dt>문제</dt><dd>미신청 고객 정보를 일정 시간 뒤 전송하는 예약 작업은, 배포로 서버가 바뀌는 사이에 같은 건이 두 번 처리될 수 있습니다.</dd>
+            <dt>해결</dt><dd>전송 대상의 상태를 DB에서 단계별로 바꾸는 상태 전이로 관리해, 이미 처리 중이거나 끝난 건은 다시 처리하지 않도록 했습니다. 실패한 건은 단계별로 다시 시도합니다.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <h3>개인정보를 보관하는 동안의 보호</h3>
+          <dl>
+            <dt>문제</dt><dd>상담을 신청하지 않은 고객의 개인정보를 바로 보내지 않고 24시간 보관해야 했습니다.</dd>
+            <dt>해결</dt><dd>보관하는 동안 AES-256-GCM으로 암호화해 두었다가, 24시간 뒤 예약 작업이 전송하도록 설계했습니다.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <h3>상담원이 쓰기 쉬운 열람 주소</h3>
+          <dl>
+            <dt>문제</dt><dd>상담원이 고객 결과를 읽기 전용으로 열어 봐야 하는데, 암호화 토큰을 그대로 주소에 넣으면 주소가 길어집니다.</dd>
+            <dt>해결</dt><dd>암호화 토큰을 10자리 짧은 코드로 바꿔 열람 주소를 만들었습니다.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">랜딩 화면</h2>
+      <p class="section-lead">입력값은 모두 테스트용 더미 데이터입니다. 화면을 누르면 크게 볼 수 있습니다.</p>
+
+      <div class="row" id="row-01" data-toc="보장분석 랜딩 · 약관 동의">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">보장분석 랜딩 · 약관 동의</span></h3>
+        <ul class="points"><li>가입한 보험을 한 번에 불러와 보험 점수와 빠진 보장을 보여 주는 첫 화면</li><li>서비스 이용 약관을 전체 동의 또는 항목별로 동의하는 시트</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+          <figure class="shot"><a href="images/mg-terms.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-terms.webp" alt="약관 동의 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>약관 동의</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-02" data-toc="본인 정보 입력 · 휴대폰 본인인증">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">본인 정보 입력 · 휴대폰 본인인증</span></h3>
+        <ul class="points"><li>보험 조회를 위한 계약자 이름 · 주민번호 앞자리 · 거주 지역 입력</li><li>통신사 선택 → 인증번호 발송 → 입력, 남은 인증 시간 표시</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-apply.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-apply.webp" alt="본인 정보 입력 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>본인 정보 입력</figcaption></figure>
+          <figure class="shot"><a href="images/mg-verify.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-verify.webp" alt="휴대폰 본인인증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>휴대폰 본인인증</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-03" data-toc="보험 조회 · 보장분석 결과">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">보험 조회 · 보장분석 결과</span></h3>
+        <ul class="points"><li>보험사별 가입 정보를 조회하는 동안의 진행 화면</li><li>보험 점수와 상위 %, 충분 · 보완 필요 · 미가입 보장 개수, 보완이 시급한 보장</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-loading.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-loading.webp" alt="보험 조회 중 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험 조회 중</figcaption></figure>
+          <figure class="shot"><a href="images/mg-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-result.webp" alt="보장분석 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장분석 결과</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-04" data-toc="보장 상세 · 계약 상세">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">보장 상세 · 계약 상세</span></h3>
+        <ul class="points"><li>보장 항목별 권장금액 대비 가입금액과 부족 금액</li><li>계약별 월 보험료 · 납입률 · 계약 정보</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-analysis.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-analysis.webp" alt="보장 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 상세</figcaption></figure>
+          <figure class="shot"><a href="images/mg-contract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-contract.webp" alt="계약 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>계약 상세</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-05" data-toc="실손 세대별 특징 · 보장 충분">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">실손 세대별 특징 · 보장 충분</span></h3>
+        <ul class="points"><li>실손보험 세대(1~5세대)별 보장 · 자기부담 비교</li><li>보장이 모두 충분한 경우의 결과 화면</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-indemnity.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-indemnity.webp" alt="실손 세대별 특징 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>실손 세대별 특징</figcaption></figure>
+          <figure class="shot"><a href="images/mg-sufficient.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-sufficient.webp" alt="결과 · 보장 충분 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>결과 · 보장 충분</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-06" data-toc="예외 상태">
+        <h3 class="row-label"><span class="idx">06</span><span class="txt">예외 상태</span></h3>
+        <ul class="points"><li>가입한 보험이 없을 때 보험 추천으로 안내</li><li>조회에 실패하면 다시 불러오기 안내</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mg-nocontract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-nocontract.webp" alt="가입 보험 없음 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>가입 보험 없음</figcaption></figure>
+          <figure class="shot"><a href="images/mg-error.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-error.webp" alt="조회 실패 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>조회 실패</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-07" data-toc="사이트별 메인 화면">
+        <h3 class="row-label"><span class="idx">07</span><span class="txt">사이트별 메인 화면</span></h3>
+        <ul class="points"><li>보장분석 랜딩 5개 사이트는 같은 조회 · 인증 흐름 위에 사이트마다 다른 주제의 메인 화면을 둠</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/v-report.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-report.webp" alt="빈 보장 찾기 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>빈 보장 찾기</figcaption></figure>
+          <figure class="shot"><a href="images/v-save.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-save.webp" alt="보험료 절감 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험료 절감</figcaption></figure>
+        </div>
+        <div class="pair">
+          <figure class="shot"><a href="images/v-scope.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-scope.webp" alt="보장 범위 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 범위</figcaption></figure>
+          <figure class="shot"><a href="images/v-term.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-term.webp" alt="보장 기간 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 기간</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-08" data-toc="법률비용보험 랜딩 (밀리패스)">
+        <h3 class="row-label"><span class="idx">08</span><span class="txt">법률비용보험 랜딩 (밀리패스)</span></h3>
+        <ul class="points"><li>장병 가족 · 간부 중 대상을 고른 뒤 법률비용보험 무료 가입 안내</li><li>대상에 따라 안내 문구와 신청 정보가 달라짐</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mp-gate.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-gate.webp" alt="대상 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>대상 선택</figcaption></figure>
+          <figure class="shot"><a href="images/mp-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-09" data-toc="상담 신청 · 입력 검증">
+        <h3 class="row-label"><span class="idx">09</span><span class="txt">상담 신청 · 입력 검증</span></h3>
+        <ul class="points"><li>이름 · 휴대폰 번호 · 생년월일 · 성별 · 거주 지역 입력과 항목별 오류 안내</li><li>필수 동의 후 신청이 끝나면 완료 안내</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/mp-validation.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-validation.webp" alt="입력 검증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>입력 검증</figcaption></figure>
+          <figure class="shot"><a href="images/mp-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-10" data-toc="법률비용보험 랜딩 (더캠프)">
+        <h3 class="row-label"><span class="idx">10</span><span class="txt">법률비용보험 랜딩 (더캠프)</span></h3>
+        <ul class="points"><li>같은 상담 신청 흐름을 사이트 디자인에 맞춰 적용</li><li>필수 · 선택 동의 항목을 나눠 받음</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/tc-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/tc-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+          <figure class="shot"><a href="images/tc-consent.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/tc-consent.webp" alt="동의 · 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>동의 · 신청</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-11" data-toc="지역 무료보험 확인 (아파트아이)">
+        <h3 class="row-label"><span class="idx">11</span><span class="txt">지역 무료보험 확인 (아파트아이)</span></h3>
+        <ul class="points"><li>거주 지역(시 · 도, 시 · 군 · 구)을 고르면 해당 지역의 무료보험 안내</li><li>조회 결과와 보장 내용 확인</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/ap-region.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-region.webp" alt="거주 지역 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>거주 지역 선택</figcaption></figure>
+          <figure class="shot"><a href="images/ap-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-result.webp" alt="지역 무료보험 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>지역 무료보험 결과</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-12" data-toc="보험 상담 신청 (아파트아이)">
+        <h3 class="row-label"><span class="idx">12</span><span class="txt">보험 상담 신청 (아파트아이)</span></h3>
+        <ul class="points"><li>이름 · 생년월일 · 성별 · 연락처 · 통화 가능 시간 입력</li><li>신청 완료 후 담당 설계사 연락 안내</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/ap-form.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-form.webp" alt="상담 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>상담 신청</figcaption></figure>
+          <figure class="shot"><a href="images/ap-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">어드민 화면</h2>
+      <p class="section-lead">대시보드의 운영 수치는 가렸습니다.</p>
+
+      <div class="row" id="row-13" data-toc="로그인 · 대시보드">
+        <h3 class="row-label"><span class="idx">13</span><span class="txt">로그인 · 대시보드</span></h3>
+        <ul class="points"><li>관리자 로그인</li><li>사이트별 조회수 · 보험조회수 · 상담버튼 클릭수 · 상담신청수와 조회 대비 상담 신청 비율, 일간 · 주간 · 월간 전환</li></ul>
+        <figure class="wide"><a href="images/admin-login.webp" target="_blank" rel="noopener"><img src="images/admin-login.webp" alt="어드민 로그인 화면" loading="lazy" decoding="async"></a><figcaption>로그인</figcaption></figure>
+        <figure class="wide"><a href="images/admin-main.webp" target="_blank" rel="noopener"><img src="images/admin-main.webp" alt="어드민 대시보드 (운영 수치는 가림) 화면" loading="lazy" decoding="async"></a><figcaption>대시보드 (운영 수치는 가림)</figcaption></figure>
+      </div>
+
+      <div class="row" id="row-14" data-toc="계정 · 사이트별 권한">
+        <h3 class="row-label"><span class="idx">14</span><span class="txt">계정 · 사이트별 권한</span></h3>
+        <ul class="points"><li>계정별 역할 · 상태 관리</li><li>전체 사이트 또는 선택한 사이트만 볼 수 있도록 권한 지정</li></ul>
+        <figure class="wide"><a href="images/admin-account.webp" target="_blank" rel="noopener"><img src="images/admin-account.webp" alt="어드민 계정 편집 · 볼 수 있는 사이트 화면" loading="lazy" decoding="async"></a><figcaption>계정 편집 · 볼 수 있는 사이트</figcaption></figure>
+      </div>
+
+      <div class="row" id="row-15" data-toc="수집 토큰 관리">
+        <h3 class="row-label"><span class="idx">15</span><span class="txt">수집 토큰 관리</span></h3>
+        <ul class="points"><li>사이트 · 환경별 수집 토큰 발급, 만료 기한 지정</li><li>목록에서 토큰 교체 · 폐기</li></ul>
+        <figure class="wide"><a href="images/admin-token.webp" target="_blank" rel="noopener"><img src="images/admin-token.webp" alt="어드민 새 토큰 발급 화면" loading="lazy" decoding="async"></a><figcaption>새 토큰 발급</figcaption></figure>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/toc.js" data-sel=".section-head" data-accent="#2563EB" defer></script>
+</body>
+</html>
