@@ -114,6 +114,8 @@ body {
 .shot .device { --w: min(300px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
 @media (min-width: 761px) { .shot .device { --w: 300px; } }
 .shot a { display: block; }
+.shot .bezel { padding-top: calc(var(--w) * .158); }
+.shot .device img { border-radius: calc(var(--w) * .03) calc(var(--w) * .03) calc(var(--w) * .134) calc(var(--w) * .134); }
 .wide { margin: 0 0 30px; }
 .wide:last-child { margin-bottom: 0; }
 .wide a { display: block; }
