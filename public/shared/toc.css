@@ -12,6 +12,13 @@ html { scroll-behavior: smooth; }
 .toc .toc-sub { display: grid; gap: 0; margin: 2px 0 8px 30px; padding: 0; border-left: 1px solid #d3d7d3; }
 .toc .toc-sub a { padding: 5px 10px 5px 14px; font-size: 12.5px; border-left: 0; border-radius: 6px; color: #6a6f73; }
 .toc .toc-sub a.on { background: rgba(0, 0, 0, .06); color: var(--c); font-weight: 700; border-left: 0; }
+.toc .toc-home { display: inline-flex; margin: 0 0 14px 4px; padding: 7px 14px; border: 1px solid #d3d7d3; border-radius: 999px; background: #fff; color: #333; font-size: 13px; font-weight: 700; }
+.toc .toc-home:hover { border-color: var(--c); color: var(--c); background: #fff; }
+/* 좁은 화면: 페이지 맨 위에 '메인으로' 알약 (넓은 화면은 왼쪽 목차 안의 버튼 사용) */
+.home-pill { display: block; width: max-content; margin: 12px 14px; padding: 8px 16px; border: 1px solid #d3d7d3; border-radius: 999px; background: #fff; color: #1f1f1f; font: 700 13.5px/1 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-decoration: none; }
+.home-pill:hover { border-color: var(--toc-accent, #111); }
+@media (min-width: 1240px) { .home-pill { display: none; } }
+@media print { .home-pill { display: none; } }
 .toc-btn { display: none; }
 
 /* 넓은 화면: 왼쪽에 항상 표시 */

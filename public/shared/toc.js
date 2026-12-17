@@ -23,7 +23,7 @@
   if (accent) nav.style.setProperty("--c", accent);
   nav.innerHTML =
     '<button type="button" class="toc-btn" aria-expanded="false">☰ 목차</button>' +
-    '<div class="toc-panel"><p class="toc-title">목차</p><ol>' +
+    '<div class="toc-panel"><a class="toc-home" href="../">← 메인으로</a><p class="toc-title">목차</p><ol>' +
     items.map(function (it, i) {
       var n = i < 9 ? "0" + (i + 1) : String(i + 1);
       var t = it.text.replace(/^\d+\s*/, "");
@@ -41,6 +41,12 @@
     ls.forEach(function (a, j) { a.lastChild.textContent = it.subs[j].text; subLinks.push({ a: a, sub: it.subs[j], parent: i }); });
   });
   document.body.appendChild(nav);
+
+  var home = document.createElement("a");
+  home.className = "home-pill";
+  home.href = "../";
+  home.textContent = "← 메인으로";
+  document.body.insertBefore(home, document.body.firstChild);
 
   var btn = nav.querySelector(".toc-btn");
   function setOpen(v) { nav.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); }
