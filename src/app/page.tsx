@@ -71,7 +71,7 @@ export default function Home() {
           </a>
           <nav className="nav-links" aria-label="주요 메뉴">
             <a href="#projects">대표 프로젝트</a>
-            <a href="#all">전체 프로젝트</a>
+            <a href="#all">그 밖의 프로젝트</a>
             <a href="#skills">기술</a>
           </nav>
           <div className="nav-right">
@@ -90,7 +90,8 @@ export default function Home() {
               <img src={`${base}/profile/hero.webp`} alt="노트북 앞에서 아이디어를 떠올리는 개발자 일러스트" width={1536} height={1024} />
             </figure>
             <div className="hero-text">
-              <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ · {current.company} 재직 중</span>
+              <p className="hero-id"><b>{profile.name}</b><span>{profile.role}</span></p>
+              <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ 현재 · {current.company} 재직 중</span>
               <ul className="strengths">
                 {profile.strengths.map((s) => (
                   <li key={s}>{s}</li>
@@ -213,9 +214,9 @@ export default function Home() {
 
         <section id="contact" className="section">
           <div className="wrap">
+            <Head no="04" label="Contact" title="연락처" />
             <div className="contact-box">
               <div>
-                <div className="eyebrow">04 · Contact</div>
                 <dl className="contact-list">
                   <div><dt>E-mail</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
                   <div><dt>Phone</dt><dd><a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a></dd></div>
