@@ -149,6 +149,16 @@ body {
 .fn-group p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
 .fn-group em { color: #6A4B3A; font-size: 12.5px; font-style: normal; }
 .fn-group em::before { content: "사용 화면 · "; }
+.api-wrap { margin: 0 0 20px; padding: 6px 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.api-wrap:last-child { margin-bottom: 0; }
+.api-table { width: 100%; border-collapse: collapse; }
+.api-table caption { padding: 12px 0 4px; color: var(--accent-dark); font-size: 15px; font-weight: 800; text-align: left; }
+.api-table caption small { margin-left: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.api-table th, .api-table td { padding: 10px 12px 10px 0; border-top: 1px solid #EFEDE9; text-align: left; vertical-align: top; font-size: 14px; line-height: 1.6; }
+.api-table thead th { border-top: 0; color: #6A4B3A; font-size: 12.5px; font-weight: 700; }
+.api-table tbody th { width: 30%; color: var(--ink); font-weight: 700; }
+.api-table td { color: var(--muted); }
+@media (max-width: 760px) { .api-table thead { display: none; } .api-table tr { display: block; padding: 10px 0; border-top: 1px solid #EFEDE9; } .api-table th, .api-table td { display: block; width: auto !important; padding: 0; border: 0; } .api-table tbody th { margin-bottom: 2px; } }
 .viewer { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: rgba(27, 28, 31, .92); }
 .viewer.on { display: flex; }
 .viewer-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #fff; font-size: 14px; font-weight: 700; }
@@ -240,6 +250,12 @@ body {
         <h3 class="row-label"><span class="idx">06</span><span class="txt">기기 정보 · 푸시 동의 동기화</span></h3>
         <ul class="points"><li>네이티브가 앱 전용 REST API로 기기 정보와 푸시 토큰을 저장합니다. 일반 · SNS 로그인과 회원가입에 성공하면 서버가 UA의 기기 ID에 회원번호를 연결하고 기기 정보와 이력을 갱신합니다.</li><li>푸시 동의는 웹이 서버에서 조회한 값을 브릿지로 앱에 저장합니다. 브릿지가 응답하지 않아도 화면이 멈추지 않도록 500ms 타임아웃을 두었습니다.</li><li>앱 전용 REST API는 기기 정보 저장 · 업데이트 판단(강제 / 최신 버전 기준 스토어 안내) · 인트로 · 온보딩 · 풀스크린 팝업 조회입니다.</li></ul>
         <figure class="proc-fig" id="fig-br-sync"><figcaption>기기 정보 저장과 푸시 동의 동기화</figcaption><a href="images/bridge/br-sync.webp" target="_blank" rel="noopener"><img src="images/bridge/br-sync.webp" width="1790" height="820" style="--w:1790px" alt="네이티브의 기기 정보 저장, 로그인 시 회원 연결과 이력 저장, 웹의 푸시 동의 전달을 나타낸 시퀀스 다이어그램" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="row" id="br-api" data-toc="REST API 목록">
+        <h3 class="row-label"><span class="idx">07</span><span class="txt">REST API 목록</span></h3>
+        <ul class="points"><li>앱 전용 API 5종과 생체인증 API 6종입니다. 로그인 · 가입 성공 시에는 서버가 기기 정보와 회원번호를 연결하는 동기화도 함께 처리합니다.</li></ul>
+        <div class="api-wrap"><table class="api-table"><caption>앱 전용 API<small>네이티브가 직접 호출</small></caption><thead><tr><th scope="col">기능</th><th scope="col">내용</th></tr></thead><tbody><tr><th scope="row">기기 정보 저장</th><td>기기 ID · OS · 앱 버전 · 푸시 토큰을 있으면 수정하고 없으면 등록</td></tr><tr><th scope="row">업데이트 판단</th><td>설치한 빌드보다 높은 버전 중 강제 업데이트 대상이 있으면 강제, 없으면 최신 버전 기준으로 스토어 이동 정보와 안내 문구를 전달. 플랫폼 코드는 서버 기준 값으로 정규화</td></tr><tr><th scope="row">인트로 조회</th><td>노출 가중치로 1건을 골라 전달</td></tr><tr><th scope="row">온보딩 조회</th><td>온보딩 목록 전달</td></tr><tr><th scope="row">풀스크린 팝업 조회</th><td>상대경로 링크를 절대경로로 바꿔 전달</td></tr></tbody></table></div>
+        <div class="api-wrap"><table class="api-table"><caption>생체인증 API<small>웹 화면이 AJAX로 호출</small></caption><thead><tr><th scope="col">기능</th><th scope="col">내용</th></tr></thead><tbody><tr><th scope="row">challenge 발급</th><td>난수 32바이트(Base64)를 만들어 세션에 저장하고 전달. 유효시간 있음</td></tr><tr><th scope="row">공개키 저장 (등록)</th><td>공개키와 서명을 받아 서명 검증 후 기기 ID 기준으로 저장</td></tr><tr><th scope="row">기기 등록 여부 확인</th><td>이 기기에 등록된 공개키가 있는지 확인</td></tr><tr><th scope="row">생체 로그인</th><td>서명을 받아 challenge를 1회 소비한 뒤 ECDSA 검증, 통과하면 로그인 세션 생성</td></tr><tr><th scope="row">해제</th><td>서버에 저장된 공개키 삭제</td></tr><tr><th scope="row">다른 기기 등록 확인</th><td>다른 기기에 등록돼 있는지 확인해 정리</td></tr></tbody></table></div>
       </div>
     </section>
 
