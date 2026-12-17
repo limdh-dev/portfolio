@@ -109,7 +109,7 @@ export default function Home() {
                   <ProjectCarousel images={p.preview!} label={p.title} />
                   <div>
                     <div className="feature-top">
-                      <span className="tag">{p.company.toUpperCase()}</span>
+                      <span className="tag">{p.company}</span>
                       <span>{p.period}</span>
                     </div>
                     <h3>{p.title}</h3>
@@ -145,7 +145,7 @@ export default function Home() {
               {others.map((p) => (
                 <article key={p.title} className="repo">
                   <div className="repo-top">
-                    <span className="tag">{p.company.toUpperCase()}</span>
+                    <span className="tag">{p.company}</span>
                     <span>{p.period}</span>
                   </div>
                   <h3>{p.title}</h3>

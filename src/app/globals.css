@@ -18,7 +18,7 @@
   --green-soft: #e6f4ea;
   --nav-bg: rgba(255, 255, 255, 0.88);
   --font-sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono-face), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-mono: var(--font-mono-face), "JetBrains Mono", "Pretendard", ui-monospace, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -116,7 +116,8 @@ a { color: inherit; text-decoration: none; }
 .features { display: grid; gap: 24px; }
 .feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 28px; border: 1px solid var(--border); border-radius: 24px; background: var(--card); }
 .feature-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
-.feature-top .tag { color: var(--blue); letter-spacing: .06em; }
+.feature-top .tag { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
+.feature-top > span:last-child { font-size: 13px; }
 .feature h3 { margin-top: 14px; font-size: 24px; line-height: 1.35; font-weight: 400; letter-spacing: -0.01em; }
 .feature .meta { margin-top: 6px; font-size: 13px; color: var(--text-3); }
 .feature .summary { margin-top: 16px; font-size: 15px; color: var(--text-2); line-height: 1.7; }
@@ -132,7 +133,7 @@ a { color: inherit; text-decoration: none; }
 .repo { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); transition: border-color .2s, box-shadow .2s; }
 .repo:hover { border-color: var(--blue); }
 .repo-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); }
-.repo-top .tag { color: var(--blue); letter-spacing: .04em; }
+.repo-top .tag { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
 .repo h3 { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.4; }
 .repo p { margin-top: 8px; font-size: 14px; line-height: 1.65; color: var(--text-2); flex: 1; }
 .repo .chips { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
