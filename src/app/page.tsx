@@ -19,6 +19,10 @@ const careerYears = (() => {
   return Math.floor((now.getFullYear() * 12 + now.getMonth() + 1 - (y * 12 + m)) / 12);
 })();
 const PREVIEW_COUNT = 4;
+// 기술 카드: 앞뒤 절반씩 두 열로 쌓아, 옆 카드 높이에 맞춰 늘어나며 아래가 비는 일이 없게 함 (모바일에서는 원래 순서대로 한 열)
+const skillGroups = Object.keys(skills);
+const half = Math.ceil(skillGroups.length / 2);
+const skillColumns = [skillGroups.slice(0, half), skillGroups.slice(half)];
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const mainStack = ["Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker"];
 
@@ -198,14 +202,18 @@ export default function Home() {
           <div className="wrap">
             <Head no="03" label="Tech stack" title="사용 기술" />
             <div className="skill-grid">
-              {Object.entries(skills).map(([group, items]) => (
-                <div key={group} className="skill">
-                  <h3>{group}</h3>
-                  <div className="chips">
-                    {items.map((s) => (
-                      <SkillChip key={s} name={s} />
-                    ))}
-                  </div>
+              {skillColumns.map((col, i) => (
+                <div key={i} className="skill-col">
+                  {col.map((group) => (
+                    <div key={group} className="skill">
+                      <h3>{group}</h3>
+                      <div className="chips">
+                        {skills[group].map((s) => (
+                          <SkillChip key={s} name={s} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>

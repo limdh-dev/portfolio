@@ -1,6 +1,7 @@
 {
  "java": {
-  "file": "java.svg"
+  "file": "java.svg",
+  "boost": true
  },
  "springboot": {
   "file": "springboot.svg"
@@ -19,10 +20,12 @@
   "file": "javascript.svg"
  },
  "jquery": {
-  "file": "jquery.svg"
+  "file": "jquery.svg",
+  "boost": true
  },
  "postgresql": {
-  "file": "postgresql.svg"
+  "file": "postgresql.svg",
+  "boost": true
  },
  "mariadb": {
   "file": "mariadb.svg",
@@ -39,7 +42,8 @@
   "dk": true
  },
  "githubactions": {
-  "file": "githubactions.svg"
+  "file": "githubactions.svg",
+  "boost": true
  },
  "docker": {
   "file": "docker.svg"
@@ -87,7 +91,8 @@
   "file": "azure.svg"
  },
  "mssql": {
-  "file": "mssql.svg"
+  "file": "mssql.svg",
+  "boost": true
  },
  "db2": {
   "file": "db2.svg",

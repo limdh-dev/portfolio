@@ -18,15 +18,15 @@ const sets = { logos: iconSet("logos"), devicon: iconSet("devicon"), vscode: ico
 
 // 정규화된 기술명 → 원본
 const map = {
-  java: ["devicon", "java"],
+  java: ["devicon", "java", { boost: true }],
   springboot: ["si", "springboot"], spring: ["si", "spring"], redis: ["si", "redis"], thymeleaf: ["si", "thymeleaf"],
-  javascript: ["si", "javascript"], jquery: ["si", "jquery"], postgresql: ["si", "postgresql"], mariadb: ["si", "mariadb"],
-  git: ["si", "git"], svn: ["si", "subversion"], jira: ["si", "jira"], githubactions: ["si", "githubactions"],
+  javascript: ["si", "javascript"], jquery: ["si", "jquery", { boost: true }], postgresql: ["si", "postgresql", { boost: true }], mariadb: ["si", "mariadb"],
+  git: ["si", "git"], svn: ["si", "subversion", { fill: "3F6EA6" }], jira: ["si", "jira"], githubactions: ["si", "githubactions", { boost: true }],
   docker: ["si", "docker"], intellij: ["file", "intellij.png"], emroframework: ["file", "emro.png"], eclipse: ["si", "eclipseide"], claudecode: ["si", "claude"],
   react: ["si", "react"], vue: ["si", "vuedotjs"], polymer: ["file", "polymer.png"],
   html: ["si", "html5"], freemarker: ["si", "apachefreemarker"], flyway: ["si", "flyway"],
   oracle: ["devicon", "oracle"], aws: ["logos", "aws", { bg: true }], azure: ["logos", "microsoft-azure"],
-  mssql: ["devicon", "microsoftsqlserver"], db2: ["logos", "ibm", { wide: true, fill: "0F62FE" }], jsp: ["vscode", "file-type-jsp"],
+  mssql: ["devicon", "microsoftsqlserver", { boost: true }], db2: ["logos", "ibm", { wide: true, fill: "0F62FE" }], jsp: ["vscode", "file-type-jsp"],
   mybatis: ["file", "mybatis.png", { bg: true }], egovframework: ["file", "egovframework.png"], nexacro: ["file", "nexacro.png", { bg: true }], websquare: ["file", "websquare.svg", { bg: true }], ncloud: ["file", "ncloud.png"],
 };
 
@@ -42,9 +42,11 @@ for (const [key, [src, id, opt = {}]] of Object.entries(map)) {
   if (src === "si") {
     const icon = si["si" + id[0].toUpperCase() + id.slice(1)];
     if (!icon) { missing.push(key); continue; }
-    writeFileSync(join(OUT, `${key}.svg`), svg("0 0 24 24", `<path d="${icon.path}"/>`, icon.hex));
+    const { fill: siFill, ...siRest } = opt;
+    const hex = siFill ?? icon.hex;
+    writeFileSync(join(OUT, `${key}.svg`), svg("0 0 24 24", `<path d="${icon.path}"/>`, hex));
     // 어두운 단색 로고는 다크 모드에서 밝게 바꿔 보여 줌
-    out[key] = { file: `${key}.svg`, ...(lum(icon.hex) < 0.3 ? { dk: true } : {}) };
+    out[key] = { file: `${key}.svg`, ...(lum(hex) < 0.3 ? { dk: true } : {}), ...siRest };
   } else if (src === "file") {
     const f = join("scripts", "skill-logos", id);
     if (!existsSync(f)) { missing.push(key); continue; }

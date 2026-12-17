@@ -79,8 +79,12 @@ a { color: inherit; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .chip { display: inline-block; padding: 3px 10px; font-size: 12px; font-family: var(--font-mono); background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-2); border-radius: 999px; }
 .chip.skill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; }
-.skill-ic { width: 14px; height: 14px; flex: none; object-fit: contain; }
-.skill-ic.wide { width: 30px; }
+.skill-ic { width: 16px; height: 16px; flex: none; object-fit: contain; }
+.skill-ic.wide { width: 34px; }
+/* 선이 가늘거나 옅은 로고는 채도·대비를 올려 다른 아이콘과 무게를 맞춤 */
+.skill-ic.boost { filter: saturate(1.5) contrast(1.25); }
+:root[data-theme="dark"] .skill-ic.boost { filter: saturate(1.5) contrast(1.25) brightness(1.3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .skill-ic.boost { filter: saturate(1.5) contrast(1.25) brightness(1.3); } }
 .skill-ic[src*="emroframework"] { border-radius: 3px; }
 /* 어두운 단색 로고는 다크 모드에서 밝게, 어두운 글자가 든 로고(AWS 등)는 흰 바탕을 깔아 줌 */
 :root[data-theme="dark"] .skill-ic.dk { filter: brightness(0) invert(0.88); }
@@ -148,7 +152,7 @@ a { color: inherit; text-decoration: none; }
 /* ---- 대표 프로젝트 카드 ---- */
 .features { display: grid; gap: 24px; }
 .feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 28px; border: 1px solid var(--border); border-radius: 24px; background: var(--card); }
-.feature-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.feature-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
 .feature-top .tag { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
 .feature-top > span:last-child { font-size: 13px; }
 .feature h3 { margin-top: 14px; font-size: 24px; line-height: 1.35; font-weight: 400; letter-spacing: -0.01em; }
@@ -170,7 +174,7 @@ a { color: inherit; text-decoration: none; }
 .repo-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
 .repo { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); transition: border-color .2s, box-shadow .2s; }
 .repo:hover { border-color: var(--blue); }
-.repo-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); }
+.repo-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-2); }
 .repo-top .tag { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
 .repo h3 { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.4; }
 .repo p { margin-top: 8px; font-size: 14px; line-height: 1.65; color: var(--text-2); flex: 1; }
@@ -179,9 +183,10 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- 스킬 ---- */
 .skill-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.skill-col { display: grid; gap: 16px; align-content: start; }
 .skill { padding: 22px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
 .skill h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; font-weight: 500; }
-@media (max-width: 760px) { .skill-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .skill-grid { grid-template-columns: 1fr; } .skill-col { gap: 16px; } }
 
 /* ---- 경력 ---- */
 .timeline { display: grid; }

@@ -1,6 +1,6 @@
 import icons from "@/data/skill-icons.json";
 
-type Icon = { file: string; dk?: boolean; bg?: boolean; wide?: boolean };
+type Icon = { file: string; dk?: boolean; bg?: boolean; wide?: boolean; boost?: boolean };
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const iconMap = icons as Record<string, Icon>;
 
@@ -29,9 +29,9 @@ export function SkillIcon({ name }: { name: string }) {
   const key = normalize(name);
   const icon = iconMap[key];
   if (icon) {
-    const cls = `skill-ic${icon.dk ? " dk" : ""}${icon.bg ? " bg" : ""}${icon.wide ? " wide" : ""}`;
+    const cls = `skill-ic${icon.dk ? " dk" : ""}${icon.bg ? " bg" : ""}${icon.wide ? " wide" : ""}${icon.boost ? " boost" : ""}`;
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={cls} src={`${base}/skills/${icon.file}`} alt="" aria-hidden="true" width={icon.wide ? 30 : 14} height={14} decoding="async" />;
+    return <img className={cls} src={`${base}/skills/${icon.file}`} alt="" aria-hidden="true" width={icon.wide ? 34 : 16} height={16} decoding="async" />;
   }
   const [label, color] = badges[key] ?? [name.replace(/[^A-Za-z0-9가-힣]/g, "").slice(0, 2), "#6B7280"];
   return (
