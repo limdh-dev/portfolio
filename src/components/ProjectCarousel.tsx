@@ -12,6 +12,7 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false); // 사용자가 일시정지 버튼으로 멈춘 상태
   const [reduceMotion, setReduceMotion] = useState(false);
   const [zoom, setZoom] = useState<number | null>(null);
   const count = slides.length;
@@ -27,10 +28,10 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
   }, []);
 
   useEffect(() => {
-    if (paused || zoom !== null || reduceMotion || count < 2) return;
+    if (paused || stopped || zoom !== null || reduceMotion || count < 2) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % count), INTERVAL);
     return () => clearInterval(t);
-  }, [paused, zoom, reduceMotion, count]);
+  }, [paused, stopped, zoom, reduceMotion, count]);
 
   const total = images.length;
   useEffect(() => {
@@ -99,6 +100,17 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
                 onClick={() => go(i)}
               />
             ))}
+            {!reduceMotion && (
+              <button
+                type="button"
+                className="pause"
+                aria-label={stopped ? "자동 넘김 재생" : "자동 넘김 일시정지"}
+                aria-pressed={stopped}
+                onClick={() => setStopped((v) => !v)}
+              >
+                {stopped ? "▶" : "❚❚"}
+              </button>
+            )}
           </div>
         </>
       )}

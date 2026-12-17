@@ -42,9 +42,9 @@ export function SkillIcon({ name }: { name: string }) {
 }
 
 /** 아이콘 + 기술명 칩 */
-export default function SkillChip({ name }: { name: string }) {
+export default function SkillChip({ name, core }: { name: string; core?: boolean }) {
   return (
-    <span className="chip skill">
+    <span className={`chip skill${core ? " core" : ""}`}>
       <SkillIcon name={name} />
       {name}
     </span>

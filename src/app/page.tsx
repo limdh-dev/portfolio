@@ -1,3 +1,5 @@
+import BackToTop from "@/components/BackToTop";
+import NavLinks from "@/components/NavLinks";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import SkillChip from "@/components/SkillChip";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -24,7 +26,10 @@ const skillGroups = Object.keys(skills);
 const half = Math.ceil(skillGroups.length / 2);
 const skillColumns = [skillGroups.slice(0, half), skillGroups.slice(half)];
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const mainStack = ["Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker"];
+// 주력 기술(기술 섹션에서 강조)
+const coreSkills = new Set(["Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker"]);
+// 진행 중인 기간은 "현재"로 통일해 표기
+const fmtPeriod = (s: string) => s.replace("진행중", "현재");
 
 function Arrow() {
   return (
@@ -51,7 +56,7 @@ function RepoCard({ p }: { p: (typeof projects)[number] }) {
     <article className="repo">
       <div className="repo-top">
         <span className="tag">{p.company}</span>
-        <span>{p.period}</span>
+        <span>{fmtPeriod(p.period)}</span>
       </div>
       <h3>{p.title}</h3>
       <p>{p.summary}</p>
@@ -73,11 +78,7 @@ export default function Home() {
             <i aria-hidden><b /><b /><b /><b /></i>
             limdh.dev
           </a>
-          <nav className="nav-links" aria-label="주요 메뉴">
-            <a href="#projects">대표 프로젝트</a>
-            <a href="#all">그 밖의 프로젝트</a>
-            <a href="#skills">기술</a>
-          </nav>
+          <NavLinks />
           <div className="nav-right">
             <ThemeToggle />
             <a className="btn primary sm" href="#contact">연락하기</a>
@@ -94,7 +95,7 @@ export default function Home() {
               <img src={`${base}/profile/hero.webp`} alt="노트북 앞에서 아이디어를 떠올리는 개발자 일러스트" width={1536} height={1024} />
             </figure>
             <div className="hero-text">
-              <p className="hero-id"><b>{profile.name}</b><span>{profile.role}</span></p>
+              <div className="hero-id"><h1>{profile.name}</h1><span>{profile.role}</span></div>
               <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ 현재 · {current.company} 재직 중</span>
               <ul className="strengths">
                 {profile.strengths.map((s) => (
@@ -110,9 +111,7 @@ export default function Home() {
 
             <aside className="profile-card band" aria-label="프로필 요약">
               <dl className="profile-rows">
-                <div><dt>현재 소속</dt><dd>{current.company}</dd></div>
                 <div><dt>주요 도메인</dt><dd>보험 · 커머스 · 기업 업무 시스템</dd></div>
-                <div><dt>주력 스택</dt><dd>{mainStack.join(" · ")}</dd></div>
                 <div><dt>학력</dt><dd>{education[0].school} {education[0].status}</dd></div>
               </dl>
               <div className="stats">
@@ -140,7 +139,7 @@ export default function Home() {
                   <div className="feature-body">
                     <div className="feature-top">
                       <span className="tag">{p.company}</span>
-                      <span>{p.period}</span>
+                      <span>{fmtPeriod(p.period)}</span>
                     </div>
                     <h3>{p.title}</h3>
                     <p className="meta">{p.role}</p>
@@ -194,7 +193,7 @@ export default function Home() {
 
         <section id="skills" className="section">
           <div className="wrap">
-            <Head no="03" label="Tech stack" title="사용 기술" />
+            <Head no="03" label="Tech stack" title="사용 기술" desc="파란 테두리로 표시한 칩이 주력 기술입니다." />
             <div className="skill-grid">
               {skillColumns.map((col, i) => (
                 <div key={i} className="skill-col">
@@ -203,7 +202,7 @@ export default function Home() {
                       <h3>{group}</h3>
                       <div className="chips">
                         {skills[group].map((s) => (
-                          <SkillChip key={s} name={s} />
+                          <SkillChip key={s} name={s} core={coreSkills.has(s)} />
                         ))}
                       </div>
                     </div>
@@ -230,8 +229,18 @@ export default function Home() {
         </section>
       </main>
       <footer className="footer">
-        <div className="wrap">© {profile.name} · Portfolio</div>
+        <div className="wrap footer-row">
+          <span>© {profile.name} · Portfolio</span>
+          <nav className="footer-links" aria-label="바로가기">
+            <a href="#projects">대표 프로젝트</a>
+            <a href="#all">그 밖의 프로젝트</a>
+            <a href="#skills">기술</a>
+            <a href="#contact">연락처</a>
+            <a href="#top">맨 위로 ↑</a>
+          </nav>
+        </div>
       </footer>
+      <BackToTop />
     </>
   );
 }
