@@ -180,8 +180,49 @@ body {
     </section>
 
     <section class="section process-section">
-      <h2 class="section-head">인증 프로세스</h2>
-      <p class="section-lead">직접 정리한 소셜 로그인 · 본인인증 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
+      <h2 class="section-head">로그인 · 세션 프로세스</h2>
+      <p class="section-lead">직접 정리한 로그인과 세션 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
+
+      <div class="row" id="proc-overview" data-toc="전체 구성">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">전체 구성</span></h3>
+        <p class="points">PC · 모바일 웹과 하이브리드 앱이 같은 서버 로직을 쓰고, 접근 제어 → Controller → Service 순서로 처리합니다. 세션은 Redis, 회원 데이터는 Oracle, 가입과 휴면 조회는 기간계 회원 API, 소셜 · 본인인증은 외부 업체와 연동합니다.</p>
+        <figure class="proc-fig" id="fig-overview"><figcaption>구성도</figcaption><a href="images/process/auth-overview.webp" target="_blank" rel="noopener"><img src="images/process/auth-overview.webp" width="1180" height="575" style="--w:1180px" alt="로그인 · 인증 영역 전체 구성도" loading="lazy" decoding="async"></a></figure>
+      </div>
+
+      <div class="row" id="proc-session" data-toc="Redis 토큰 로그인 세션">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">Redis 토큰 로그인 세션</span></h3>
+        <p class="points">로그인 세션을 DB가 아니라 Redis에 토큰 단위로 저장하고, 요청마다 쿠키의 암호화된 토큰으로 조회합니다. 짧은 시간 안의 반복 요청은 WAS 로컬 보관값을 써서 Redis 조회도 줄이고, 30분 동안 요청이 없으면 자동 로그아웃됩니다.</p>
+        <figure class="proc-fig" id="fig-session-check"><figcaption>요청마다 세션 확인</figcaption><a href="images/process/auth-session-check.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-check.webp" width="1278" height="1110" style="--w:1278px" alt="요청마다 로그인 세션을 확인하는 처리 순서" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-session-save"><figcaption>로그인 저장 · 로그아웃</figcaption><a href="images/process/auth-session-save.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-save.webp" width="1028" height="801" style="--w:1028px" alt="로그인 성공 시 세션 저장과 로그아웃 처리 순서" loading="lazy" decoding="async"></a></figure>
+      </div>
+
+      <div class="row" id="proc-login" data-toc="로그인 인증 처리">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">로그인 인증 처리</span></h3>
+        <p class="points">일반 · 자동 · 생체 · 소셜 로그인이 모두 같은 인증 로직을 탑니다. 입력값에 따라 비밀번호 검사를 생략할지만 달라지고, 활성 회원이 없으면 기간계 휴면 조회로 이어집니다.</p>
+        <figure class="proc-fig" id="fig-login-core"><figcaption>처리 순서</figcaption><a href="images/process/auth-login-core.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-core.webp" width="1024" height="2027" style="--w:1024px" alt="로그인 인증 처리 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-login-active"><figcaption>활성회원 로그인</figcaption><a href="images/process/auth-login-active.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-active.webp" width="981" height="1110" style="--w:981px" alt="활성회원 로그인 처리 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-login-dormant"><figcaption>휴면회원</figcaption><a href="images/process/auth-login-dormant.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-dormant.webp" width="1088" height="906" style="--w:1088px" alt="휴면회원 처리 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-login-after"><figcaption>로그인 화면 후처리</figcaption><a href="images/process/auth-login-after.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-after.webp" width="942" height="855" style="--w:942px" alt="로그인 응답 후 화면 처리 흐름도" loading="lazy" decoding="async"></a></figure>
+      </div>
+
+      <div class="row" id="proc-autologin" data-toc="자동로그인 (앱)">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">자동로그인 (앱)</span></h3>
+        <p class="points">앱에 저장한 값을 서버가 2중 복호화해 회원과 일치하는지 확인한 뒤 비밀번호 검사 없이 로그인합니다. 구버전 앱이 저장한 값은 새 형식으로 바꿔 줍니다.</p>
+        <figure class="proc-fig" id="fig-autologin"><figcaption>설정과 검증</figcaption><a href="images/process/auth-autologin.webp" target="_blank" rel="noopener"><img src="images/process/auth-autologin.webp" width="1278" height="1398" style="--w:1278px" alt="자동로그인 설정과 검증 순서" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-autologin-convert"><figcaption>구버전 앱 값 전환</figcaption><a href="images/process/auth-autologin-convert.webp" target="_blank" rel="noopener"><img src="images/process/auth-autologin-convert.webp" width="757" height="728" style="--w:757px" alt="구버전 앱 자동로그인 값 전환 흐름도" loading="lazy" decoding="async"></a></figure>
+      </div>
+
+      <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID · 지문)">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
+        <p class="points">생체 정보는 서버로 보내지 않습니다. 앱이 기기에 저장해 둔 회원 식별값을 생체인증으로 꺼내 발급 시각과 함께 암호화해 보내고, 서버는 짧은 유효시간 안에서만 받아 비밀번호 검사만 생략한 채 일반 로그인과 같은 인증을 합니다.</p>
+        <figure class="proc-fig" id="fig-bio-register"><figcaption>등록 순서</figcaption><a href="images/process/auth-bio-register.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-register.webp" width="1028" height="1035" style="--w:1028px" alt="생체인증 로그인 등록 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-bio-login"><figcaption>로그인 순서</figcaption><a href="images/process/auth-bio-login.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-login.webp" width="1039" height="1001" style="--w:1039px" alt="생체인증 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <h2 class="section-head">소셜 로그인 · 가입 프로세스</h2>
+      <p class="section-lead">Facebook · Apple 로그인과 회원가입 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
       <div class="row" id="proc-social" data-toc="소셜 로그인 · 간편가입 공통 흐름">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">소셜 로그인 · 간편가입 공통 흐름</span></h3>
@@ -199,30 +240,43 @@ body {
         <h3 class="row-label"><span class="idx">03</span><span class="txt">Apple 로그인</span></h3>
         <p class="points">서버에서 id_token의 서명을 검증하고, 인증 코드로 토큰을 발급받습니다. 발급받은 refresh_token은 서버 세션에 보관해 비밀번호 확인 같은 재인증에 씁니다.</p>
         <figure class="proc-fig" id="fig-apple"><figcaption>처리 순서</figcaption><a href="images/process/auth-apple.webp" target="_blank" rel="noopener"><img src="images/process/auth-apple.webp" width="1038" height="1299" style="--w:1038px" alt="Apple 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-apple-reauth"><figcaption>재인증 (refresh token)</figcaption><a href="images/process/auth-apple-reauth.webp" target="_blank" rel="noopener"><img src="images/process/auth-apple-reauth.webp" width="925" height="828" style="--w:925px" alt="Apple 재인증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
 
-      <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID · 지문)">
-        <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
-        <p class="points">생체 정보는 서버로 보내지 않습니다. 앱이 기기에 저장해 둔 회원 식별값을 생체인증으로 꺼내 발급 시각과 함께 암호화해 보내고, 서버는 짧은 유효시간 안에서만 받아 비밀번호 검사만 생략한 채 일반 로그인과 같은 인증을 합니다.</p>
-        <figure class="proc-fig" id="fig-bio-register"><figcaption>등록 순서</figcaption><a href="images/process/auth-bio-register.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-register.webp" width="1028" height="1035" style="--w:1028px" alt="생체인증 로그인 등록 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
-        <figure class="proc-fig" id="fig-bio-login"><figcaption>로그인 순서</figcaption><a href="images/process/auth-bio-login.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-login.webp" width="1039" height="1001" style="--w:1039px" alt="생체인증 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+      <div class="row" id="proc-link" data-toc="로그인 연동 관리">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">로그인 연동 관리</span></h3>
+        <p class="points">설정 화면에서 Facebook · Apple 연동을 켜고 끕니다. 비밀번호 확인이 필요한 화면에서는 비밀번호 대신 소셜 재인증을 쓸 수 있습니다.</p>
+        <figure class="proc-fig" id="fig-link-manage"><figcaption>연동 추가 · 해제</figcaption><a href="images/process/auth-link-manage.webp" target="_blank" rel="noopener"><img src="images/process/auth-link-manage.webp" width="1005" height="1052" style="--w:1005px" alt="로그인 연동 추가 · 해제 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-link-pwcheck"><figcaption>비밀번호 확인을 소셜 재인증으로 대신하기</figcaption><a href="images/process/auth-link-pwcheck.webp" target="_blank" rel="noopener"><img src="images/process/auth-link-pwcheck.webp" width="612" height="770" style="--w:612px" alt="소셜 재인증으로 비밀번호 확인을 대신하는 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
+
+      <div class="row" id="proc-join" data-toc="회원가입 · 간편가입">
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">회원가입 · 간편가입</span></h3>
+        <p class="points">이메일 가입과 소셜 간편가입이 한 흐름으로 합쳐지고, 같은 이메일 · 휴대폰의 기존 회원이 있으면 기존 계정에 소셜을 연동합니다. 가입은 기간계 회원 API로 처리합니다.</p>
+        <figure class="proc-fig" id="fig-join-flow"><figcaption>전체 흐름</figcaption><a href="images/process/auth-join-flow.webp" target="_blank" rel="noopener"><img src="images/process/auth-join-flow.webp" width="1051" height="1515" style="--w:1051px" alt="회원가입 · 간편가입 전체 흐름도" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-join-process"><figcaption>가입 처리</figcaption><a href="images/process/auth-join-process.webp" target="_blank" rel="noopener"><img src="images/process/auth-join-process.webp" width="739" height="1195" style="--w:739px" alt="회원가입 처리 흐름도" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <h2 class="section-head">본인인증 프로세스</h2>
+      <p class="section-lead">휴대폰 · 아이핀 본인인증과 비회원 인증 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
       <div class="row" id="proc-phone" data-toc="휴대폰 본인인증 (다날 · PASS)">
-        <h3 class="row-label"><span class="idx">05</span><span class="txt">휴대폰 본인인증 (다날 · PASS)</span></h3>
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">휴대폰 본인인증 (다날 · PASS)</span></h3>
         <p class="points">다날 휴대폰 본인확인으로, PASS 인증도 여기에 포함됩니다. 성인인증 · e쿠폰 · 휴대폰 변경 · 비회원 구매 같은 요청 구분에 따라 결과 검증이 달라집니다.</p>
         <figure class="proc-fig" id="fig-phone"><figcaption>처리 순서</figcaption><a href="images/process/auth-phone.webp" target="_blank" rel="noopener"><img src="images/process/auth-phone.webp" width="1281" height="950" style="--w:1281px" alt="휴대폰 본인인증 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-verify"><figcaption>결과 검증</figcaption><a href="images/process/auth-verify.webp" target="_blank" rel="noopener"><img src="images/process/auth-verify.webp" width="1072" height="1279" style="--w:1072px" alt="본인인증 결과 검증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-ipin" data-toc="아이핀 본인인증 (서울신용평가)">
-        <h3 class="row-label"><span class="idx">06</span><span class="txt">아이핀 본인인증 (서울신용평가)</span></h3>
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">아이핀 본인인증 (서울신용평가)</span></h3>
         <p class="points">1회용 요청키를 서버 세션에 저장해 두었다가 인증업체가 돌려준 결과와 대조합니다. 결과 검증은 휴대폰 인증과 같은 로직을 씁니다.</p>
         <figure class="proc-fig" id="fig-ipin"><figcaption>처리 순서</figcaption><a href="images/process/auth-ipin.webp" target="_blank" rel="noopener"><img src="images/process/auth-ipin.webp" width="1281" height="849" style="--w:1281px" alt="아이핀 본인인증 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-nonmember" data-toc="비회원 인증">
-        <h3 class="row-label"><span class="idx">07</span><span class="txt">비회원 인증</span></h3>
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">비회원 인증</span></h3>
         <p class="points">비회원 구매 · 주문조회 때 휴대폰 또는 아이핀으로 인증하면 비회원 세션이 만들어지고, 그 세션으로 비회원 주문과 주문조회가 열립니다.</p>
         <figure class="proc-fig" id="fig-nonmember"><figcaption>처리 흐름</figcaption><a href="images/process/auth-nonmember.webp" target="_blank" rel="noopener"><img src="images/process/auth-nonmember.webp" width="857" height="1006" style="--w:857px" alt="비회원 인증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
