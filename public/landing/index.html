@@ -115,7 +115,8 @@ body {
 @media (min-width: 761px) { .shot .device { --w: 300px; } }
 .shot a { display: block; }
 .shot .bezel { padding-top: calc(var(--w) * .158); }
-.shot .device img { border-radius: calc(var(--w) * .03) calc(var(--w) * .03) calc(var(--w) * .134) calc(var(--w) * .134); }
+.shot .device img { border-radius: 0 0 calc(var(--w) * .134) calc(var(--w) * .134); }
+.shot .statusbar { position: absolute; left: calc(var(--w) * .0165); right: calc(var(--w) * .0165); top: calc(var(--w) * .0165); height: calc(var(--w) * .1425); border-radius: calc(var(--w) * .134) calc(var(--w) * .134) 0 0; }
 .wide { margin: 0 0 30px; }
 .wide:last-child { margin-bottom: 0; }
 .wide a { display: block; }
@@ -215,8 +216,8 @@ body {
         <h3 class="row-label"><span class="idx">01</span><span class="txt">보장분석 랜딩 · 약관 동의</span></h3>
         <ul class="points"><li>가입한 보험을 한 번에 불러와 보험 점수와 빠진 보장을 보여 주는 첫 화면</li><li>서비스 이용 약관을 전체 동의 또는 항목별로 동의하는 시트</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
-          <figure class="shot"><a href="images/mg-terms.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-terms.webp" alt="약관 동의 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>약관 동의</figcaption></figure>
+          <figure class="shot"><a href="images/mg-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+          <figure class="shot"><a href="images/mg-terms.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#666666"></i><img src="images/mg-terms.webp" alt="약관 동의 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>약관 동의</figcaption></figure>
         </div>
       </div>
 
@@ -224,8 +225,8 @@ body {
         <h3 class="row-label"><span class="idx">02</span><span class="txt">본인 정보 입력 · 휴대폰 본인인증</span></h3>
         <ul class="points"><li>보험 조회를 위한 계약자 이름 · 주민번호 앞자리 · 거주 지역 입력</li><li>통신사 선택 → 인증번호 발송 → 입력, 남은 인증 시간 표시</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-apply.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-apply.webp" alt="본인 정보 입력 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>본인 정보 입력</figcaption></figure>
-          <figure class="shot"><a href="images/mg-verify.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-verify.webp" alt="휴대폰 본인인증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>휴대폰 본인인증</figcaption></figure>
+          <figure class="shot"><a href="images/mg-apply.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-apply.webp" alt="본인 정보 입력 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>본인 정보 입력</figcaption></figure>
+          <figure class="shot"><a href="images/mg-verify.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-verify.webp" alt="휴대폰 본인인증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>휴대폰 본인인증</figcaption></figure>
         </div>
       </div>
 
@@ -233,8 +234,8 @@ body {
         <h3 class="row-label"><span class="idx">03</span><span class="txt">보험 조회 · 보장분석 결과</span></h3>
         <ul class="points"><li>보험사별 가입 정보를 조회하는 동안의 진행 화면</li><li>보험 점수와 상위 %, 충분 · 보완 필요 · 미가입 보장 개수, 보완이 시급한 보장</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-loading.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-loading.webp" alt="보험 조회 중 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험 조회 중</figcaption></figure>
-          <figure class="shot"><a href="images/mg-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-result.webp" alt="보장분석 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장분석 결과</figcaption></figure>
+          <figure class="shot"><a href="images/mg-loading.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#e2e8fd"></i><img src="images/mg-loading.webp" alt="보험 조회 중 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험 조회 중</figcaption></figure>
+          <figure class="shot"><a href="images/mg-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/mg-result.webp" alt="보장분석 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장분석 결과</figcaption></figure>
         </div>
       </div>
 
@@ -242,8 +243,8 @@ body {
         <h3 class="row-label"><span class="idx">04</span><span class="txt">보장 상세 · 계약 상세</span></h3>
         <ul class="points"><li>보장 항목별 권장금액 대비 가입금액과 부족 금액</li><li>계약별 월 보험료 · 납입률 · 계약 정보</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-analysis.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-analysis.webp" alt="보장 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 상세</figcaption></figure>
-          <figure class="shot"><a href="images/mg-contract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-contract.webp" alt="계약 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>계약 상세</figcaption></figure>
+          <figure class="shot"><a href="images/mg-analysis.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-analysis.webp" alt="보장 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 상세</figcaption></figure>
+          <figure class="shot"><a href="images/mg-contract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-contract.webp" alt="계약 상세 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>계약 상세</figcaption></figure>
         </div>
       </div>
 
@@ -251,8 +252,8 @@ body {
         <h3 class="row-label"><span class="idx">05</span><span class="txt">실손 세대별 특징 · 보장 충분</span></h3>
         <ul class="points"><li>실손보험 세대(1~5세대)별 보장 · 자기부담 비교</li><li>보장이 모두 충분한 경우의 결과 화면</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-indemnity.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-indemnity.webp" alt="실손 세대별 특징 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>실손 세대별 특징</figcaption></figure>
-          <figure class="shot"><a href="images/mg-sufficient.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-sufficient.webp" alt="결과 · 보장 충분 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>결과 · 보장 충분</figcaption></figure>
+          <figure class="shot"><a href="images/mg-indemnity.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mg-indemnity.webp" alt="실손 세대별 특징 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>실손 세대별 특징</figcaption></figure>
+          <figure class="shot"><a href="images/mg-sufficient.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/mg-sufficient.webp" alt="결과 · 보장 충분 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>결과 · 보장 충분</figcaption></figure>
         </div>
       </div>
 
@@ -260,8 +261,8 @@ body {
         <h3 class="row-label"><span class="idx">06</span><span class="txt">예외 상태</span></h3>
         <ul class="points"><li>가입한 보험이 없을 때 보험 추천으로 안내</li><li>조회에 실패하면 다시 불러오기 안내</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mg-nocontract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-nocontract.webp" alt="가입 보험 없음 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>가입 보험 없음</figcaption></figure>
-          <figure class="shot"><a href="images/mg-error.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mg-error.webp" alt="조회 실패 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>조회 실패</figcaption></figure>
+          <figure class="shot"><a href="images/mg-nocontract.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/mg-nocontract.webp" alt="가입 보험 없음 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>가입 보험 없음</figcaption></figure>
+          <figure class="shot"><a href="images/mg-error.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/mg-error.webp" alt="조회 실패 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>조회 실패</figcaption></figure>
         </div>
       </div>
 
@@ -269,12 +270,12 @@ body {
         <h3 class="row-label"><span class="idx">07</span><span class="txt">사이트별 메인 화면</span></h3>
         <ul class="points"><li>보장분석 랜딩 5개 사이트는 같은 조회 · 인증 흐름 위에 사이트마다 다른 주제의 메인 화면을 둠</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/v-report.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-report.webp" alt="빈 보장 찾기 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>빈 보장 찾기</figcaption></figure>
-          <figure class="shot"><a href="images/v-save.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-save.webp" alt="보험료 절감 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험료 절감</figcaption></figure>
+          <figure class="shot"><a href="images/v-report.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f4f6fa"></i><img src="images/v-report.webp" alt="빈 보장 찾기 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>빈 보장 찾기</figcaption></figure>
+          <figure class="shot"><a href="images/v-save.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/v-save.webp" alt="보험료 절감 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험료 절감</figcaption></figure>
         </div>
         <div class="pair">
-          <figure class="shot"><a href="images/v-scope.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-scope.webp" alt="보장 범위 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 범위</figcaption></figure>
-          <figure class="shot"><a href="images/v-term.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/v-term.webp" alt="보장 기간 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 기간</figcaption></figure>
+          <figure class="shot"><a href="images/v-scope.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/v-scope.webp" alt="보장 범위 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 범위</figcaption></figure>
+          <figure class="shot"><a href="images/v-term.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/v-term.webp" alt="보장 기간 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장 기간</figcaption></figure>
         </div>
       </div>
 
@@ -282,8 +283,8 @@ body {
         <h3 class="row-label"><span class="idx">08</span><span class="txt">법률비용보험 랜딩 (밀리패스)</span></h3>
         <ul class="points"><li>장병 가족 · 간부 중 대상을 고른 뒤 법률비용보험 무료 가입 안내</li><li>대상에 따라 안내 문구와 신청 정보가 달라짐</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mp-gate.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-gate.webp" alt="대상 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>대상 선택</figcaption></figure>
-          <figure class="shot"><a href="images/mp-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+          <figure class="shot"><a href="images/mp-gate.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#0d422c"></i><img src="images/mp-gate.webp" alt="대상 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>대상 선택</figcaption></figure>
+          <figure class="shot"><a href="images/mp-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#0b4229"></i><img src="images/mp-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
         </div>
       </div>
 
@@ -291,8 +292,8 @@ body {
         <h3 class="row-label"><span class="idx">09</span><span class="txt">상담 신청 · 입력 검증</span></h3>
         <ul class="points"><li>이름 · 휴대폰 번호 · 생년월일 · 성별 · 거주 지역 입력과 항목별 오류 안내</li><li>필수 동의 후 신청이 끝나면 완료 안내</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/mp-validation.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-validation.webp" alt="입력 검증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>입력 검증</figcaption></figure>
-          <figure class="shot"><a href="images/mp-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/mp-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
+          <figure class="shot"><a href="images/mp-validation.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/mp-validation.webp" alt="입력 검증 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>입력 검증</figcaption></figure>
+          <figure class="shot"><a href="images/mp-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#0b2b1b"></i><img src="images/mp-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
         </div>
       </div>
 
@@ -300,8 +301,8 @@ body {
         <h3 class="row-label"><span class="idx">10</span><span class="txt">법률비용보험 랜딩 (더캠프)</span></h3>
         <ul class="points"><li>같은 상담 신청 흐름을 사이트 디자인에 맞춰 적용</li><li>필수 · 선택 동의 항목을 나눠 받음</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/tc-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/tc-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
-          <figure class="shot"><a href="images/tc-consent.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/tc-consent.webp" alt="동의 · 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>동의 · 신청</figcaption></figure>
+          <figure class="shot"><a href="images/tc-main.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#693ee5"></i><img src="images/tc-main.webp" alt="랜딩 메인 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>랜딩 메인</figcaption></figure>
+          <figure class="shot"><a href="images/tc-consent.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/tc-consent.webp" alt="동의 · 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>동의 · 신청</figcaption></figure>
         </div>
       </div>
 
@@ -309,8 +310,8 @@ body {
         <h3 class="row-label"><span class="idx">11</span><span class="txt">지역 무료보험 확인 (아파트아이)</span></h3>
         <ul class="points"><li>거주 지역(시 · 도, 시 · 군 · 구)을 고르면 해당 지역의 무료보험 안내</li><li>조회 결과와 보장 내용 확인</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/ap-region.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-region.webp" alt="거주 지역 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>거주 지역 선택</figcaption></figure>
-          <figure class="shot"><a href="images/ap-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-result.webp" alt="지역 무료보험 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>지역 무료보험 결과</figcaption></figure>
+          <figure class="shot"><a href="images/ap-region.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#e5ecf9"></i><img src="images/ap-region.webp" alt="거주 지역 선택 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>거주 지역 선택</figcaption></figure>
+          <figure class="shot"><a href="images/ap-result.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/ap-result.webp" alt="지역 무료보험 결과 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>지역 무료보험 결과</figcaption></figure>
         </div>
       </div>
 
@@ -318,8 +319,8 @@ body {
         <h3 class="row-label"><span class="idx">12</span><span class="txt">보험 상담 신청 (아파트아이)</span></h3>
         <ul class="points"><li>이름 · 생년월일 · 성별 · 연락처 · 통화 가능 시간 입력</li><li>신청 완료 후 담당 설계사 연락 안내</li></ul>
         <div class="pair">
-          <figure class="shot"><a href="images/ap-form.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-form.webp" alt="상담 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>상담 신청</figcaption></figure>
-          <figure class="shot"><a href="images/ap-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/ap-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
+          <figure class="shot"><a href="images/ap-form.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#f5f7fb"></i><img src="images/ap-form.webp" alt="상담 신청 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>상담 신청</figcaption></figure>
+          <figure class="shot"><a href="images/ap-done.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#7c828b"></i><img src="images/ap-done.webp" alt="신청 완료 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>신청 완료</figcaption></figure>
         </div>
       </div>
     </section>

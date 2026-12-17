@@ -62,7 +62,10 @@
     if (!waits.length) return Promise.resolve();
     return Promise.race([Promise.all(waits), new Promise(function (res) { setTimeout(res, 2500); })]);
   }
+  // 페이지 끝 근처 항목은 맨 위까지 올라오지 못해, 직접 누른 항목을 사용자가 스크롤하기 전까지 선택 상태로 고정합니다.
+  var pinned = null;
   function goSub(sub, instant) {
+    pinned = sub;
     loadImages(sub.el.parentNode).then(function () {
       if (sub.tab) {
         var r = document.getElementById(sub.tab);
@@ -104,13 +107,20 @@
     var cur = 0;
     for (var i = 0; i < items.length; i++) { if (items[i].el.getBoundingClientRect().top <= 140) cur = i; }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items.length - 1;
+    if (pinned) { for (var j = 0; j < subLinks.length; j++) { if (subLinks[j].sub === pinned) cur = subLinks[j].parent; } }
     links.forEach(function (a, i) { a.classList.toggle("on", i === cur); a.parentNode.classList.toggle("open-sub", i === cur); });
     var curSub = null;
     subLinks.forEach(function (o) {
       if (o.parent === cur && o.sub.el.offsetParent !== null && o.sub.el.getBoundingClientRect().top <= 140) curSub = o;
     });
+    if (pinned) curSub = subLinks.filter(function (o) { return o.sub === pinned; })[0] || curSub;
     subLinks.forEach(function (o) { o.a.classList.toggle("on", o === curSub); });
   }
+  // 사용자가 직접 스크롤하면 고정을 풀고 위치에 맞춰 다시 표시합니다.
+  function unpin() { if (pinned) { pinned = null; update(); } }
+  window.addEventListener("wheel", unpin, { passive: true });
+  window.addEventListener("touchmove", unpin, { passive: true });
+  window.addEventListener("keydown", function (e) { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) unpin(); });
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", update);
   update();
