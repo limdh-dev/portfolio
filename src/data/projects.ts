@@ -30,7 +30,6 @@ export const profile = {
     "Secure Coding 기준을 준수해 보안 취약점을 예방하고, 성능을 고려한 SQL을 작성합니다.",
   ],
   email: "limdh7122@daum.net", // 공개하고 싶지 않다면 바꾸거나 지우세요
-  github: "https://github.com/limdh-dev",
 };
 
 export const education = [

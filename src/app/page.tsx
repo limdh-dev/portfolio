@@ -68,9 +68,6 @@ export default function Home() {
               </ul>
               <div className="actions">
                 <a className="btn primary" href="#projects">대표 프로젝트 보기 →</a>
-                <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">
-                  GitHub <Arrow />
-                </a>
               </div>
             </div>
 
