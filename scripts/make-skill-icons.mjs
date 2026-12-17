@@ -1,25 +1,64 @@
-// 기술 아이콘 데이터 생성기: simple-icons(CC0)에서 필요한 아이콘만 뽑아 src/data/skill-icons.json 으로 저장합니다.
-// 사용: (임시 폴더에서) npm i simple-icons --no-save 후  node scripts/make-skill-icons.mjs
-// 공식 로고가 simple-icons에서 빠진 기술(Oracle, AWS, Azure, MSSQL, DB2 등)은 페이지에서 글자 배지로 표시합니다.
+// 기술 아이콘 생성기 → public/skills/<기술>.svg|png + 목록 src/data/skill-icons.json
+// 원본:
+//  - simple-icons (CC0)            : 단색 로고
+//  - @iconify-json/logos, devicon, vscode-icons (MIT/CC0 계열) : 다색 로고
+//  - scripts/skill-logos/*         : 공식 사이트에서 받은 로고(정사각형으로 잘라 둔 것)
+//      mybatis.png: mybatis.github.io 로고의 새 심볼 / egovframework.png: 표준프레임워크 포털 아이콘
+//      websquare.svg: 제조사 인스웨이브 공식 로고의 W 심볼 / nexacro.png: 투비소프트 공식 사이트
+// 사용 (임시 폴더에서 패키지 준비 후):
+//   SI_FROM=<simple-icons가 설치된 폴더>/package.json ICONIFY_DIR=<@iconify-json 패키지를 푼 폴더> node scripts/make-skill-icons.mjs
 import { createRequire } from "node:module";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
+import { join } from "node:path";
 const require = createRequire(process.env.SI_FROM ?? import.meta.url);
 const si = require("simple-icons");
+const ICONIFY = process.env.ICONIFY_DIR;
+const iconSet = (name) => JSON.parse(readFileSync(join(ICONIFY, name, "package", "icons.json"), "utf8"));
+const sets = { logos: iconSet("logos"), devicon: iconSet("devicon"), vscode: iconSet("vscode-icons") };
 
-// 정규화된 기술명 → simple-icons slug
+// 정규화된 기술명 → 원본
 const map = {
-  java: "openjdk", springboot: "springboot", spring: "spring", redis: "redis", thymeleaf: "thymeleaf",
-  javascript: "javascript", jquery: "jquery", postgresql: "postgresql", mariadb: "mariadb", git: "git",
-  svn: "subversion", jira: "jira", githubactions: "githubactions", docker: "docker", intellij: "intellijidea",
-  eclipse: "eclipseide", claudecode: "claude", html: "html5", freemarker: "apachefreemarker",
-  polymer: "polymer", flyway: "flyway",
+  java: ["devicon", "java"],
+  springboot: ["si", "springboot"], spring: ["si", "spring"], redis: ["si", "redis"], thymeleaf: ["si", "thymeleaf"],
+  javascript: ["si", "javascript"], jquery: ["si", "jquery"], postgresql: ["si", "postgresql"], mariadb: ["si", "mariadb"],
+  git: ["si", "git"], svn: ["si", "subversion"], jira: ["si", "jira"], githubactions: ["si", "githubactions"],
+  docker: ["si", "docker"], intellij: ["si", "intellijidea"], eclipse: ["si", "eclipseide"], claudecode: ["si", "claude"],
+  html: ["si", "html5"], freemarker: ["si", "apachefreemarker"], flyway: ["si", "flyway"],
+  oracle: ["devicon", "oracle"], aws: ["logos", "aws", { bg: true }], azure: ["logos", "microsoft-azure"],
+  mssql: ["devicon", "microsoftsqlserver"], db2: ["logos", "ibm", { wide: true, fill: "0F62FE" }], jsp: ["vscode", "file-type-jsp"],
+  mybatis: ["file", "mybatis.png", { bg: true }], egovframework: ["file", "egovframework.png"], nexacro: ["file", "nexacro.png", { bg: true }], websquare: ["file", "websquare.svg", { bg: true }],
 };
+
+const OUT = join("public", "skills");
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+const lum = (hex) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const svg = (vb, body, fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${fill ? ` fill="#${fill}"` : ""}>${body}</svg>`;
+
 const out = {};
 const missing = [];
-for (const [key, slug] of Object.entries(map)) {
-  const icon = si["si" + slug[0].toUpperCase() + slug.slice(1)];
-  if (!icon) { missing.push(key); continue; }
-  out[key] = { path: icon.path, hex: icon.hex };
+for (const [key, [src, id, opt = {}]] of Object.entries(map)) {
+  if (src === "si") {
+    const icon = si["si" + id[0].toUpperCase() + id.slice(1)];
+    if (!icon) { missing.push(key); continue; }
+    writeFileSync(join(OUT, `${key}.svg`), svg("0 0 24 24", `<path d="${icon.path}"/>`, icon.hex));
+    // 어두운 단색 로고는 다크 모드에서 밝게 바꿔 보여 줌
+    out[key] = { file: `${key}.svg`, ...(lum(icon.hex) < 0.3 ? { dk: true } : {}) };
+  } else if (src === "file") {
+    const f = join("scripts", "skill-logos", id);
+    if (!existsSync(f)) { missing.push(key); continue; }
+    const file = key + id.slice(id.lastIndexOf("."));
+    copyFileSync(f, join(OUT, file));
+    out[key] = { file, ...opt };
+  } else {
+    const set = sets[src];
+    const icon = set.icons[id];
+    if (!icon) { missing.push(key); continue; }
+    const w = icon.width ?? set.width ?? 16, h = icon.height ?? set.height ?? 16;
+    const { fill, ...rest } = opt;
+    writeFileSync(join(OUT, `${key}.svg`), svg(`0 0 ${w} ${h}`, icon.body, fill));
+    out[key] = { file: `${key}.svg`, ...rest };
+  }
 }
-writeFileSync("src/data/skill-icons.json", JSON.stringify(out));
+writeFileSync("src/data/skill-icons.json", JSON.stringify(out, null, 1) + "\n");
 console.log("saved", Object.keys(out).length, "missing:", missing.join(",") || "-");

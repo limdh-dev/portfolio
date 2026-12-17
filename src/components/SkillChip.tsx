@@ -1,6 +1,7 @@
 import icons from "@/data/skill-icons.json";
 
-type Icon = { path: string; hex: string };
+type Icon = { file: string; dk?: boolean; bg?: boolean; wide?: boolean };
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const iconMap = icons as Record<string, Icon>;
 
 // 공식 로고를 쓸 수 없는 기술은 글자 배지로 표시: 정규화된 이름 → [표시 글자, 색]
@@ -24,21 +25,13 @@ function normalize(name: string): string {
   return alias[n] ?? n;
 }
 
-function luminance(hex: string) {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
 export function SkillIcon({ name }: { name: string }) {
   const key = normalize(name);
   const icon = iconMap[key];
   if (icon) {
-    const dark = luminance(icon.hex) < 0.3; // 너무 어두운 로고는 다크 모드에서 안 보이므로 글자색을 따라가게 함
-    return (
-      <svg className={`skill-ic${dark ? " dk" : ""}`} viewBox="0 0 24 24" aria-hidden="true" style={dark ? undefined : { fill: `#${icon.hex}` }}>
-        <path d={icon.path} />
-      </svg>
-    );
+    const cls = `skill-ic${icon.dk ? " dk" : ""}${icon.bg ? " bg" : ""}${icon.wide ? " wide" : ""}`;
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className={cls} src={`${base}/skills/${icon.file}`} alt="" aria-hidden="true" width={icon.wide ? 30 : 14} height={14} decoding="async" />;
   }
   const [label, color] = badges[key] ?? [name.replace(/[^A-Za-z0-9가-힣]/g, "").slice(0, 2), "#6B7280"];
   return (
