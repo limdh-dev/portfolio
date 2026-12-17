@@ -9,9 +9,9 @@ html { scroll-behavior: smooth; }
 .toc a i { font-style: normal; font-size: 11px; font-weight: 700; color: #9aa0a6; min-width: 16px; }
 .toc a.on { border-left-color: var(--c); color: #111; font-weight: 700; background: rgba(0, 0, 0, .04); }
 .toc a.on i { color: var(--c); }
-.toc-sub { display: grid; margin: 2px 0 6px 26px; padding-left: 0; border-left: 1px solid #d9dcd9; }
-.toc-sub a { padding: 5px 10px; font-size: 12.5px; border-left: 0; border-radius: 6px; color: #6a6f73; }
-.toc-sub a.on { background: rgba(0, 0, 0, .06); color: var(--c); font-weight: 700; border-left: 0; }
+.toc .toc-sub { display: grid; gap: 0; margin: 2px 0 8px 30px; padding: 0; border-left: 1px solid #d3d7d3; }
+.toc .toc-sub a { padding: 5px 10px 5px 14px; font-size: 12.5px; border-left: 0; border-radius: 6px; color: #6a6f73; }
+.toc .toc-sub a.on { background: rgba(0, 0, 0, .06); color: var(--c); font-weight: 700; border-left: 0; }
 .toc-btn { display: none; }
 
 /* 넓은 화면: 왼쪽에 항상 표시 */
