@@ -9,7 +9,11 @@
     var target = h.closest("section") || h;
     if (!target.id) target.id = "sec-" + (i + 1);
     target.classList.add("toc-target");
-    return { id: target.id, el: target, text: h.textContent.replace(/\s+/g, " ").trim() };
+    var subs = [].slice.call(target.querySelectorAll("[data-toc]")).map(function (e) {
+      e.classList.add("toc-target");
+      return { el: e, id: e.id, tab: e.getAttribute("data-tab"), text: e.getAttribute("data-toc") };
+    });
+    return { id: target.id, el: target, text: h.textContent.replace(/\s+/g, " ").trim(), subs: subs };
   });
 
   var nav = document.createElement("nav");
@@ -23,17 +27,50 @@
     items.map(function (it, i) {
       var n = i < 9 ? "0" + (i + 1) : String(i + 1);
       var t = it.text.replace(/^\d+\s*/, "");
-      return '<li><a href="#' + it.id + '"><i>' + n + "</i><span></span></a></li>";
+      var sub = it.subs.length
+        ? '<ol class="toc-sub">' + it.subs.map(function (x) { return '<li><a href="#' + x.id + '" class="toc-sublink"><span></span></a></li>'; }).join("") + "</ol>"
+        : "";
+      return "<li" + (sub ? ' class="has-sub"' : "") + '><a href="#' + it.id + '" class="toc-main"><i>' + n + "</i><span></span></a>" + sub + "</li>";
     }).join("") +
     "</ol></div>";
-  var links = [].slice.call(nav.querySelectorAll("a"));
+  var links = [].slice.call(nav.querySelectorAll("a.toc-main"));
   links.forEach(function (a, i) { a.lastChild.textContent = items[i].text.replace(/^\d+\s*/, ""); });
+  var subLinks = [];
+  items.forEach(function (it, i) {
+    var ls = [].slice.call(links[i].parentNode.querySelectorAll("a.toc-sublink"));
+    ls.forEach(function (a, j) { a.lastChild.textContent = it.subs[j].text; subLinks.push({ a: a, sub: it.subs[j], parent: i }); });
+  });
   document.body.appendChild(nav);
 
   var btn = nav.querySelector(".toc-btn");
   function setOpen(v) { nav.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); }
   btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+  function goSub(sub, instant) {
+    if (sub.tab) {
+      var r = document.getElementById(sub.tab);
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    }
+    function scrollTo(behavior) { sub.el.scrollIntoView({ behavior: behavior, block: "start" }); }
+    requestAnimationFrame(function () {
+      scrollTo(instant ? "auto" : "smooth");
+      if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
+      // 지연 로딩 이미지로 높이가 바뀌어 위치가 어긋나면 한 번 더 맞춥니다.
+      setTimeout(function () {
+        if (Math.abs(sub.el.getBoundingClientRect().top - 24) > 40) scrollTo("auto");
+        update();
+      }, instant ? 400 : 900);
+    });
+  }
+  subLinks.forEach(function (o) {
+    o.a.addEventListener("click", function (e) { e.preventDefault(); goSub(o.sub); setOpen(false); });
+  });
   nav.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) setOpen(false); });
+  // 주소에 #fig-… 가 있으면 해당 탭을 열고 이동
+  var hashSub = subLinks.filter(function (o) { return "#" + o.sub.id === location.hash; })[0];
+  if (hashSub) {
+    var jump = function () { goSub(hashSub.sub, true); };
+    if (document.readyState === "complete") jump(); else window.addEventListener("load", jump);
+  }
   document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
@@ -43,7 +80,12 @@
     var cur = 0;
     for (var i = 0; i < items.length; i++) { if (items[i].el.getBoundingClientRect().top <= 140) cur = i; }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items.length - 1;
-    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); a.parentNode.classList.toggle("open-sub", i === cur); });
+    var curSub = null;
+    subLinks.forEach(function (o) {
+      if (o.parent === cur && o.sub.el.offsetParent !== null && o.sub.el.getBoundingClientRect().top <= 140) curSub = o;
+    });
+    subLinks.forEach(function (o) { o.a.classList.toggle("on", o === curSub); });
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", update);
