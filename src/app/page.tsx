@@ -6,6 +6,7 @@ import { careers, education, profile, projects, skills } from "@/data/projects";
 const featured = projects.filter((p) => p.preview && p.demo);
 const others = projects.filter((p) => !(p.preview && p.demo));
 const current = careers[0];
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const mainStack = ["Java", "Spring Boot", "eGovFramework", "MyBatis"];
 
 function Arrow() {
@@ -54,7 +55,11 @@ export default function Home() {
         <div className="wrap">
           {/* 상단: 간략 정보 */}
           <section className="hero">
-            <div>
+            <figure className="hero-art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${base}/profile/hero.webp`} alt="노트북 앞에서 아이디어를 떠올리는 개발자 일러스트" width={1536} height={1024} />
+            </figure>
+            <div className="hero-text">
               <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ · {current.company} 재직 중</span>
               <h1>
                 결제·인증·보장분석 같은
@@ -72,7 +77,9 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className="profile-card" aria-label="프로필 요약">
+          </section>
+
+            <aside className="profile-card band" aria-label="프로필 요약">
               <div className="profile-head">
                 <div className="avatar" aria-hidden>임</div>
                 <div>
@@ -92,7 +99,7 @@ export default function Home() {
                 <div><b className="g">{featured.length}</b><span>상세 사례</span></div>
               </div>
             </aside>
-          </section>
+
         </div>
 
         {/* 대표 프로젝트 */}
