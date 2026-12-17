@@ -7,7 +7,7 @@ const featured = projects.filter((p) => p.preview && p.demo);
 const others = projects.filter((p) => !(p.preview && p.demo));
 const current = careers[0];
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const mainStack = ["Java", "Spring Boot", "eGovFramework", "MyBatis"];
+const mainStack = ["Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker"];
 
 function Arrow() {
   return (

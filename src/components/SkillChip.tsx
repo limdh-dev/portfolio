@@ -16,8 +16,9 @@ const badges: Record<string, [string, string]> = {
   egovframework: ["eG", "#2E7D32"],
   nexacro: ["NX", "#0B5FA5"],
   websquare: ["WS", "#00897B"],
+  emroframework: ["EM", "#1F4E8C"],
 };
-const alias: Record<string, string> = { awsec2: "aws", polymer: "polymer" };
+const alias: Record<string, string> = { awsec2: "aws", reactjs: "react", vuejs: "vue" };
 
 /** "Spring Boot 2.5" → "springboot", "AWS EC2" → "aws" */
 function normalize(name: string): string {

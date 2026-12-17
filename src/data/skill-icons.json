@@ -55,6 +55,15 @@
  "claudecode": {
   "file": "claudecode.svg"
  },
+ "react": {
+  "file": "react.svg"
+ },
+ "vue": {
+  "file": "vue.svg"
+ },
+ "polymer": {
+  "file": "polymer.svg"
+ },
  "html": {
   "file": "html.svg"
  },

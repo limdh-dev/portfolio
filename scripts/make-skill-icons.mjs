@@ -23,6 +23,7 @@ const map = {
   javascript: ["si", "javascript"], jquery: ["si", "jquery"], postgresql: ["si", "postgresql"], mariadb: ["si", "mariadb"],
   git: ["si", "git"], svn: ["si", "subversion"], jira: ["si", "jira"], githubactions: ["si", "githubactions"],
   docker: ["si", "docker"], intellij: ["si", "intellijidea"], eclipse: ["si", "eclipseide"], claudecode: ["si", "claude"],
+  react: ["si", "react"], vue: ["si", "vuedotjs"], polymer: ["si", "polymerproject"],
   html: ["si", "html5"], freemarker: ["si", "apachefreemarker"], flyway: ["si", "flyway"],
   oracle: ["devicon", "oracle"], aws: ["logos", "aws", { bg: true }], azure: ["logos", "microsoft-azure"],
   mssql: ["devicon", "microsoftsqlserver"], db2: ["logos", "ibm", { wide: true, fill: "0F62FE" }], jsp: ["vscode", "file-type-jsp"],
