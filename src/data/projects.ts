@@ -99,7 +99,7 @@ export const projects: Project[] = [
       "전자서명 합본 처리 시 데이터 정합성 로직 설계·적용",
       "계약일자 자동 확정, 만료 건 서명 차단, 계약종료일 재지정 로직 개선",
     ],
-    stack: ["Java 6", "Spring 3.2", "MyBatis", "Polymer 1.x", "Oracle", "AWS EC2"],
+    stack: ["Java 6", "Spring 3.2", "emro Framework", "MyBatis", "Polymer 1.x", "Oracle", "AWS EC2"],
   },
   {
     title: "케이투 공식몰 K·VILLAGE APP 구축",
