@@ -202,6 +202,7 @@ export const projects: Project[] = [
       "주행가능거리 계산을 고객사 외부 API 호출로 전환, 공지·FAQ·1:1문의 개발",
     ],
     stack: ["Java", "Spring Boot", "JSP", "PostgreSQL"],
+    demo: `${base}/blifecare/`,
   },
   {
     title: "롯데홈쇼핑 고도화",

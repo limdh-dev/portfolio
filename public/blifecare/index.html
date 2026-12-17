@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-Lifecare 개발 | 포트폴리오</title>
+<meta name="description" content="LG에너지솔루션 전기차 배터리 관리 서비스 B-Lifecare 개발: 주행정보, 배터리케어, 고객지원 담당. Java, Spring Boot, JSP, PostgreSQL.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../shared/pretendard.css">
+<style>
+:root {
+  --accent: #0A8FA3;
+  --accent-dark: #0A6F80;
+  --ink: #12262D;
+  --muted: #3D5963;
+  --line: #D5E2E6;
+  --bg: #F1F5F6;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.page { max-width: 1000px; margin: 0 auto; background: var(--bg); }
+.pad { padding-left: clamp(22px, 8vw, 80px); padding-right: clamp(22px, 8vw, 80px); }
+
+/* ---------- cover ---------- */
+.cover {
+  position: relative;
+  padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
+  background: linear-gradient(150deg, #0D1B22 0%, #0F2E39 40%, #0A5566 78%, #0A6F80 100%);
+  overflow: hidden;
+}
+.cover::before {
+  content: ""; position: absolute; top: -180px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(120,225,240,.16), rgba(120,225,240,0) 70%);
+}
+.cover::after {
+  content: ""; position: absolute; bottom: -220px; left: -140px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%);
+}
+.badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+  color: #E6F5F8; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #A9E3EE; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #CFEAF0; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
+.tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tech-tag {
+  padding: 6px 13px; border-radius: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+  color: #DDF1F5; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #BFE3EA; font-size: 13.5px; }
+.meta b { margin-right: 8px; color: #fff; font-weight: 700; }
+
+/* ---------- sections ---------- */
+.section { padding: clamp(40px, 7vw, 64px) clamp(22px, 8vw, 80px) 0; }
+.section:last-of-type { padding-bottom: clamp(52px, 9vw, 88px); }
+.section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.section-lead a { color: var(--accent-dark); font-weight: 600; }
+
+/* feature cards */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.chip.off { background: #E3EAED; color: #5C7680; }
+
+/* task rows */
+.tasks { border-top: 1px solid var(--line); }
+.task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.task-title { width: 190px; flex-shrink: 0; margin: 0; color: var(--accent-dark); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.task-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+/* cases */
+.cases { display: grid; gap: 14px; }
+.case { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.case h3 { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.7; }
+.case dt { color: var(--accent-dark); font-weight: 700; }
+.case dd { margin: 0; color: var(--muted); }
+
+/* diagrams */
+.proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.proc-fig figcaption { margin: 0 0 12px; color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
+.proc-fig a { display: block; }
+.proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
+
+/* screen rows */
+.row { margin-bottom: clamp(48px, 8vw, 68px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
+.pair:last-child { margin-bottom: 0; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; width: min(340px, 100%); }
+.shot a { display: block; width: 100%; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #2A3A41; background: #1d1d1d; box-shadow: 0 18px 36px -18px rgba(8,30,38,.55); }
+.shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.notice { margin: 36px 0 0; padding: 14px 18px; background: #E3EDF0; border-radius: 10px; color: #3D5963; font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .task { flex-direction: column; gap: 8px; }
+  .task-title { width: auto; }
+  .case dl { grid-template-columns: 1fr; gap: 2px; }
+  .case dd { margin-bottom: 10px; }
+}
+@media print { body, .page { background: #fff; } .shot img { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3"/><path d="M11 10l-2 3h3l-2 3"/></svg>고객사 · LG에너지솔루션</span>
+    <p class="subtitle">주행정보 · 배터리케어 · 고객지원 담당</p>
+    <h1 class="title">B-Lifecare 개발</h1>
+    <p class="lead">신규 전기차 배터리 관리 서비스의 첫 버전(0→1)을 만드는 프로젝트에서, 회원의 주행·배터리 데이터를 점수·순위·그래프로 보여주는 영역을 맡았습니다.</p>
+    <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">Spring Boot</li><li class="tech-tag">JSP</li><li class="tech-tag">PostgreSQL</li></ul>
+    <ul class="meta"><li><b>기간</b>2021.08 ~ 2022.01</li><li><b>소속</b>써클엠</li><li><b>유형</b>신규 서비스 개발</li></ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2 class="section-head">서비스 소개</h2>
+      <p class="section-lead">B-Lifecare는 전기차 사용자의 운전 습관·충전 방식·주행 조건을 분석해 실시간 주행가능거리, 전비 변화, 스트레스 지수 같은 핵심 지표를 제공하는 배터리 관리 서비스입니다. 차량에 장치를 달아 데이터를 수집하고, 모바일 웹으로 결과를 보여줍니다. 자세한 내용은 <a href="https://www.lgensol.com/kr/business/blifecare" target="_blank" rel="noopener">공식 소개 페이지</a>에서 볼 수 있습니다.</p>
+      <div class="features">
+        <div class="feature mine"><span class="chip">담당</span><h3>주행정보</h3><p>최근 주행거리·주행시간·전비, 현재 배터리 잔량 기준 예상 주행가능거리</p></div>
+        <div class="feature mine"><span class="chip">담당</span><h3>배터리케어</h3><p>현재 용량·안전 상태·운전 습관을 분석해 배터리의 앞으로의 수명을 안내</p></div>
+        <div class="feature mine"><span class="chip">일부 담당</span><h3>충전습관</h3><p>충전 패턴을 분석해 효율적인 충전 시간과 습관 안내 (충전 통계 담당)</p></div>
+        <div class="feature"><span class="chip off">타 담당</span><h3>주변 충전소</h3><p>주변 충전소 위치와 급속·완속 정보</p></div>
+        <div class="feature"><span class="chip off">타 담당</span><h3>배터리 인증서</h3><p>중고차 거래용 배터리 평가 결과</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">핵심 업무</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3 class="task-title">주행정보</h3>
+          <p class="task-desc">최근 주행(주행거리·시간·전비)과 직전 주행 대비 증감, 누적 주행 기록, 현재 주행가능거리, 자주 가는 장소별 왕복·편도 가능 여부, 최근 7일 전비 변화 그래프, 사회공헌지수(탄소배출·연료비 절감) 화면과 API</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">배터리케어</h3>
+          <p class="task-desc">배터리 수명점수·스트레스 관리점수(운전습관·충전습관), 전체·동일 차종·동일 연식 안의 순위와 상위 %, 충전 통계, 동일 차종 대비 배터리 미래가치 그래프, 점수별 추천 메시지</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">산출 로직</h3>
+          <p class="task-desc">사용 기간이 비슷한 차량끼리 비교한 상위 % 계산, 배터리 수명 예측 시계열 데이터를 파싱해 미래가치 그래프 생성, 사회공헌지수 산출식을 고객사와 함께 검증·확정</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">외부 API 연동</h3>
+          <p class="task-desc">주행가능거리 계산이 고객사의 별도 클라우드 API로 분리되면서, 서버에서 해당 API를 호출하도록 변경</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">고객지원 · 관리자</h3>
+          <p class="task-desc">공지사항·FAQ·1:1문의(첨부·답변 알림) 화면과 API, 관리자 공지·FAQ 관리, 사회공헌지수 차종·연식별 기준값 관리</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">검수 · 인수인계</h3>
+          <p class="task-desc">고객사 API 명세 작성 규칙에 맞춘 명세 정비, 오픈 전 일 단위로 전달된 검출 이슈 수정, 오픈 후 담당 영역 코드·쿼리 문서화 및 인수인계</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">구현하면서 풀어낸 문제</h2>
+      <div class="cases">
+        <article class="case">
+          <h3>오래 탄 차와 새 차를 같은 기준으로 비교하지 않기</h3>
+          <dl>
+            <dt>문제</dt><dd>배터리 수명 관련 점수의 상위 %를 전체 차량 기준으로 계산하면, 사용 기간이 긴 차량이 구조적으로 불리해집니다.</dd>
+            <dt>해결</dt><dd>배터리 수명 관련 점수는 사용 기간이 비슷한 차량끼리만 모아 그 안에서 상위 %를 계산하고, 수명점수·스트레스 관리점수는 전체 차량 기준을 유지했습니다. 결과는 0~100으로 반올림해 표시합니다.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <h3>사회공헌지수 산출식 검증</h3>
+          <dl>
+            <dt>문제</dt><dd>고객사가 산출식 변경을 요청했는데, 변경식으로 계산한 값이 기존 값과 크게 어긋났습니다.</dd>
+            <dt>해결</dt><dd>결과값 차이를 추적해 차종 기준값 누락과 단위 환산 항목 누락, 두 가지 원인을 찾아냈습니다. 고객사와 산출식을 다시 검증해 최종식을 확정하고 반영했습니다.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <h3>점수별 추천 메시지 선택 규칙</h3>
+          <dl>
+            <dt>문제</dt><dd>점수·충전·주행 상태에 따라 해당하는 메시지와 팁이 여러 개일 수 있어, 화면에 무엇을 보여줄지 선택 기준이 필요했습니다.</dd>
+            <dt>해결</dt><dd>충전습관·운전습관마다 (메시지, 팁) 한 세트만 보여주도록 가장 나쁜 항목을 우선 선택하는 규칙을 정했습니다. 온도처럼 저온·고온이 모두 나쁜 항목은 같은 기준으로 변환해 같은 규칙을 적용했습니다.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <h3>주행가능거리 계산의 외부 API 전환</h3>
+          <dl>
+            <dt>문제</dt><dd>서버에서 계산하던 주행가능거리를 고객사가 별도 클라우드 API로 분리하면서, 계산 방식을 호출 방식으로 바꿔야 했습니다.</dd>
+            <dt>해결</dt><dd>서버가 차량별로 해당 API를 호출해 결과를 화면에 표시하도록 연동을 바꿨습니다.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">데이터 흐름 · 산출 로직</h2>
+      <p class="section-lead">화면에 보이는 값이 어디서 오는지와, 상위 %를 어떻게 계산하는지 정리했습니다.</p>
+      <figure class="proc-fig"><figcaption>화면 데이터 흐름</figcaption><a href="images/process/flow.webp" target="_blank" rel="noopener"><img src="images/process/flow.webp" style="--w:588px" alt="B-Lifecare 화면 데이터 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
+      <figure class="proc-fig"><figcaption>배터리 상위 % 계산</figcaption><a href="images/process/pct.webp" target="_blank" rel="noopener"><img src="images/process/pct.webp" style="--w:483px" alt="배터리 상위 퍼센트 계산 다이어그램" loading="lazy" decoding="async"></a></figure>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">개발 화면</h2>
+      <p class="section-lead">테스트 계정으로 확인한 화면입니다. 실제 고객 데이터가 아니며, 화면을 누르면 크게 볼 수 있습니다.</p>
+
+      <div class="row">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">주행정보</span></h3>
+        <ul class="points"><li>최근 주행의 주행거리·주행시간·전비와 직전 주행 대비 증감</li><li>누적 주행거리·시간, 평균 전비는 장치 장착 이후 기준으로 통일</li><li>현재 배터리 잔량 기준 총 주행가능거리</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/drive.webp" target="_blank" rel="noopener"><img src="images/drive.webp" alt="주행정보 화면: 최근 주행과 누적 기록" loading="lazy" decoding="async"></a><figcaption>최근 주행 · 누적 기록</figcaption></figure>
+          <figure class="shot"><a href="images/drive-range.webp" target="_blank" rel="noopener"><img src="images/drive-range.webp" alt="주행정보 화면: 현재 주행 가능거리" loading="lazy" decoding="async"></a><figcaption>현재 주행 가능거리</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">배터리케어</span></h3>
+        <ul class="points"><li>배터리 수명점수와 상위 %, 상세 화면에서 평균 대비 위치와 관리 팁 안내</li><li>내 배터리와 동일 차종 평균의 수명 곡선을 비교하는 미래가치 그래프</li><li>그래프 비교 결과에 따라 안내 문구를 다르게 표시</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/score.webp" target="_blank" rel="noopener"><img src="images/score.webp" alt="배터리케어 화면: 배터리 수명점수" loading="lazy" decoding="async"></a><figcaption>배터리 수명점수</figcaption></figure>
+          <figure class="shot"><a href="images/score-popup.webp" target="_blank" rel="noopener"><img src="images/score-popup.webp" alt="배터리 수명점수 상세 팝업" loading="lazy" decoding="async"></a><figcaption>점수 상세 · 평균 대비 위치</figcaption></figure>
+        </div>
+        <div class="pair">
+          <figure class="shot"><a href="images/future-97.webp" target="_blank" rel="noopener"><img src="images/future-97.webp" alt="배터리 미래가치 그래프: 동일 차종 대비 기대 수명이 높지 않은 경우" loading="lazy" decoding="async"></a><figcaption>미래가치 · 동일 차종보다 낮은 경우</figcaption></figure>
+          <figure class="shot"><a href="images/future-94.webp" target="_blank" rel="noopener"><img src="images/future-94.webp" alt="배터리 미래가치 그래프: 동일 차종 대비 더 오래 사용할 수 있는 경우" loading="lazy" decoding="async"></a><figcaption>미래가치 · 동일 차종보다 높은 경우</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">고객지원</span></h3>
+        <ul class="points"><li>FAQ: 키워드 검색, 카테고리 선택, 펼침형 목록</li><li>1:1문의: 문의 유형·제목·내용 필수 입력, 사진 첨부, 접수 후 답변 등록 시 이메일 알림</li><li>공지사항: 10일 이내 등록 글에 NEW 표시, 펼침형 목록</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/faq-list.webp" target="_blank" rel="noopener"><img src="images/faq-list.webp" alt="FAQ 목록 화면" loading="lazy" decoding="async"></a><figcaption>FAQ 목록</figcaption></figure>
+          <figure class="shot"><a href="images/faq-open.webp" target="_blank" rel="noopener"><img src="images/faq-open.webp" alt="FAQ 펼침 화면" loading="lazy" decoding="async"></a><figcaption>FAQ 펼침</figcaption></figure>
+        </div>
+        <div class="pair">
+          <figure class="shot"><a href="images/inquiry-form.webp" target="_blank" rel="noopener"><img src="images/inquiry-form.webp" alt="1:1문의 작성 화면" loading="lazy" decoding="async"></a><figcaption>1:1문의 작성</figcaption></figure>
+          <figure class="shot"><a href="images/notice.webp" target="_blank" rel="noopener"><img src="images/notice.webp" alt="공지사항 화면" loading="lazy" decoding="async"></a><figcaption>공지사항</figcaption></figure>
+        </div>
+        <p class="notice">관리자 화면(공지·FAQ 관리, 사회공헌지수 기준값 관리)도 함께 개발했으나, 운영 화면이라 캡처는 싣지 않았습니다.</p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
