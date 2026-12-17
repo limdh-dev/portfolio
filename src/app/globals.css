@@ -156,6 +156,11 @@ a { color: inherit; text-decoration: none; }
 .feature li::before { content: "✓"; color: var(--green); font-weight: 700; flex: none; }
 .feature .chips { margin-top: 18px; }
 .feature .foot { margin-top: 22px; }
+/* 설명 영역 어디를 눌러도 상세로 이동 (상세 보기 링크를 영역 전체로 확장) */
+.feature-body { position: relative; cursor: pointer; }
+.feature-body .btn::after { content: ""; position: absolute; inset: -12px; }
+.feature-body:hover .btn { background: var(--surface-2); border-color: var(--text-3); }
+.feature-body:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 @media (max-width: 900px) { .feature { grid-template-columns: 1fr; gap: 24px; padding: 18px; } }
 
 /* ---- 프로젝트 목록 ---- */

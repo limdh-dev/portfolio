@@ -138,7 +138,7 @@ export default function Home() {
               {featured.map((p) => (
                 <article key={p.title} className="feature">
                   <ProjectCarousel images={p.preview!} label={p.title} />
-                  <div>
+                  <div className="feature-body">
                     <div className="feature-top">
                       <span className="tag">{p.company}</span>
                       <span>{p.period}</span>
