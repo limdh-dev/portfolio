@@ -109,12 +109,6 @@ export default function Home() {
           </section>
 
             <aside className="profile-card band" aria-label="프로필 요약">
-              <div className="profile-head">
-                <div>
-                  <b>{profile.name}</b>
-                  <span>{profile.role}</span>
-                </div>
-              </div>
               <dl className="profile-rows">
                 <div><dt>현재 소속</dt><dd>{current.company}</dd></div>
                 <div><dt>주요 도메인</dt><dd>보험 · 커머스 · 기업 업무 시스템</dd></div>

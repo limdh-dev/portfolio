@@ -126,7 +126,7 @@ a { color: inherit; text-decoration: none; }
 .stats b.g { color: var(--green); }
 .stats span { font-size: 12px; color: var(--text-3); }
 /* 프로필 요약: 히어로 아래 가로 띠 */
-.profile-card.band { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 36px; padding: 22px 32px; margin-bottom: 88px; border-radius: 24px; }
+.profile-card.band { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 36px; padding: 22px 32px; margin-bottom: 88px; border-radius: 24px; }
 .band .profile-head { padding: 0; border: 0; }
 .band .profile-rows { padding: 0; border: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
 .band .profile-rows div { flex-direction: column; justify-content: flex-start; gap: 2px; }
@@ -134,7 +134,7 @@ a { color: inherit; text-decoration: none; }
 .band .stats { padding: 0; grid-template-columns: repeat(3, 84px); }
 @media (max-width: 1000px) {
   .profile-card.band { grid-template-columns: 1fr; gap: 20px; padding: 22px; margin-bottom: 64px; }
-  .band .profile-rows { grid-template-columns: 1fr; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .band .profile-rows { grid-template-columns: 1fr; padding: 0 0 16px; border-bottom: 1px solid var(--border); }
   .band .profile-rows div { flex-direction: row; justify-content: space-between; gap: 16px; }
   .band .profile-rows dd { text-align: right; }
   .band .stats { grid-template-columns: repeat(3, 1fr); }
