@@ -1,4 +1,5 @@
 import ProjectCarousel from "@/components/ProjectCarousel";
+import SkillChip from "@/components/SkillChip";
 import ThemeToggle from "@/components/ThemeToggle";
 import { careers, education, profile, projects, skills } from "@/data/projects";
 
@@ -122,7 +123,7 @@ export default function Home() {
                     </ul>
                     <div className="chips">
                       {p.stack.map((s) => (
-                        <span className="chip" key={s}>{s}</span>
+                        <SkillChip key={s} name={s} />
                       ))}
                     </div>
                     <div className="foot">
@@ -152,7 +153,7 @@ export default function Home() {
                   <p>{p.summary}</p>
                   <div className="chips">
                     {p.stack.slice(0, 6).map((s) => (
-                      <span className="chip" key={s}>{s}</span>
+                      <SkillChip key={s} name={s} />
                     ))}
                   </div>
                 </article>
@@ -170,7 +171,7 @@ export default function Home() {
                   <h3>{group}</h3>
                   <div className="chips">
                     {items.map((s) => (
-                      <span className="chip" key={s}>{s}</span>
+                      <SkillChip key={s} name={s} />
                     ))}
                   </div>
                 </div>
