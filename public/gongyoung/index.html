@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../shared/device.css">
 <style>
 :root {
-  --accent: #ED2A35;
+  --accent: #D6202B;
   --accent-dark: #B23A2E;
   --ink: #2A1B15;
   --muted: #6B4A3E;
@@ -51,19 +51,19 @@ body {
   position: relative; display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px 9px 12px; border-radius: 999px;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
-  color: #FFE9E3; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: .02em;
 }
 .badge svg { width: 16px; height: 16px; flex-shrink: 0; }
-.subtitle { position: relative; margin: 26px 0 10px; color: #FFB5A8; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #FFD8CF; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
 .title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
-.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #F6DAD3; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
+.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #FFF0EC; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
 .tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
 .tech-tag {
   padding: 6px 13px; border-radius: 8px;
   background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
-  color: #FFE9E3; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+  color: #FFFFFF; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
 }
-.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #F2C9C0; font-size: 13.5px; }
+.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #FFE9E3; font-size: 13.5px; }
 .meta b { margin-right: 8px; color: #fff; font-weight: 700; }
 
 /* ---------- sections ---------- */
@@ -108,7 +108,7 @@ body {
 .row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
 .row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
 .row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.points { margin: 0 0 28px; padding: 0; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
 .pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
 .pair:last-child { margin-bottom: 0; }
 .shot { margin: 0; display: flex; flex-direction: column; align-items: center; }
@@ -142,9 +142,6 @@ body {
     <section class="section">
       <h2 class="section-head">프로젝트 소개</h2>
       <p class="section-lead">공영쇼핑 PC·모바일 쇼핑몰과 하이브리드 앱을 새로 단장하는 프로젝트입니다. 그중 회원 가입과 로그인, 본인인증이 모이는 영역을 맡아 로그인 성능과 소셜 로그인, 인증 코드의 구조를 개선했습니다.</p>
-      <div class="features">
-        <div class="feature mine"><span class="chip">담당</span><h3>로그인 · 세션</h3><p>Redis 기반 토큰 처리로 로그인 세션 조회 부하를 줄임</p></div><div class="feature mine"><span class="chip">담당</span><h3>소셜 로그인 · 간편가입</h3><p>Facebook · Apple 로그인과 간편가입 신규 구축</p></div><div class="feature mine"><span class="chip">담당</span><h3>본인인증</h3><p>비회원 인증(PASS), 아이핀 인증, 생체인증 연동 확인 화면</p></div>
-      </div>
     </section>
 
     <section class="section">
@@ -175,7 +172,7 @@ body {
 
       <div class="row" id="row-01" data-toc="로그인 &amp; Apple 로그인 권한">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">로그인 &amp; Apple 로그인 권한</span></h3>
-        <ul class="points"><li>이메일 로그인과 Apple 소셜 로그인</li><li>Apple 로그인 시 권한 동의 화면</li></ul>
+        <p class="points">이메일 로그인과 Apple 소셜 로그인 · Apple 로그인 시 권한 동의 화면</p>
         <div class="pair">
           <figure class="shot"><a href="images/04.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/04.jpg" alt="공영쇼핑 로그인" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인</figcaption></figure>
           <figure class="shot"><a href="images/05.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/05.jpg" alt="공영쇼핑 Apple 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Apple 로그인 권한</figcaption></figure>
@@ -184,7 +181,7 @@ body {
 
       <div class="row" id="row-02" data-toc="Facebook 로그인 권한 &amp; 회원가입">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">Facebook 로그인 권한 &amp; 회원가입</span></h3>
-        <ul class="points"><li>Facebook 소셜 로그인 권한 화면</li><li>간편가입 흐름의 회원가입 화면</li></ul>
+        <p class="points">Facebook 소셜 로그인 권한 화면 · 간편가입 흐름의 회원가입 화면</p>
         <div class="pair">
           <figure class="shot"><a href="images/06.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/06.jpg" alt="공영쇼핑 Facebook 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Facebook 로그인 권한</figcaption></figure>
           <figure class="shot"><a href="images/07.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/07.jpg" alt="공영쇼핑 회원가입" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>회원가입</figcaption></figure>
@@ -193,7 +190,7 @@ body {
 
       <div class="row" id="row-03" data-toc="설정 &amp; 로그인 연동 관리">
         <h3 class="row-label"><span class="idx">03</span><span class="txt">설정 &amp; 로그인 연동 관리</span></h3>
-        <ul class="points"><li>설정 화면에서 로그인 연동 상태를 확인하고 관리</li></ul>
+        <p class="points">설정 화면에서 로그인 연동 상태를 확인하고 관리</p>
         <div class="pair">
           <figure class="shot"><a href="images/08.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/08.jpg" alt="공영쇼핑 설정" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>설정</figcaption></figure>
           <figure class="shot"><a href="images/09.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/09.jpg" alt="공영쇼핑 로그인 연동 관리" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인 연동 관리</figcaption></figure>
@@ -202,7 +199,7 @@ body {
 
       <div class="row" id="row-04" data-toc="생체인증 연동 &amp; 비회원 인증">
         <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 연동 &amp; 비회원 인증</span></h3>
-        <ul class="points"><li>생체인증 연동 확인</li><li>비회원 본인인증(PASS)</li></ul>
+        <p class="points">생체인증 연동 확인 · 비회원 본인인증(PASS)</p>
         <div class="pair">
           <figure class="shot"><a href="images/10.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/10.jpg" alt="공영쇼핑 생체인증 연동 확인" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>생체인증 연동 확인</figcaption></figure>
           <figure class="shot"><a href="images/11.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/11.jpg" alt="공영쇼핑 비회원 인증 (PASS)" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>비회원 인증 (PASS)</figcaption></figure>
@@ -211,7 +208,7 @@ body {
 
       <div class="row" id="row-05" data-toc="비회원 본인인증 (아이핀)">
         <h3 class="row-label"><span class="idx">05</span><span class="txt">비회원 본인인증 (아이핀)</span></h3>
-        <ul class="points"><li>아이핀을 통한 비회원 본인인증</li></ul>
+        <p class="points">아이핀을 통한 비회원 본인인증</p>
         <div class="pair">
           <figure class="shot"><a href="images/12.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/12.jpg" alt="공영쇼핑 아이핀 인증" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>아이핀 인증</figcaption></figure>
         </div>
