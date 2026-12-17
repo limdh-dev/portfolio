@@ -83,7 +83,7 @@ export default function Home() {
               </div>
               <dl className="profile-rows">
                 <div><dt>현재 소속</dt><dd>{current.company}</dd></div>
-                <div><dt>주요 도메인</dt><dd>보험 · 커머스 · 공공</dd></div>
+                <div><dt>주요 도메인</dt><dd>보험 · 커머스 · 기업 업무 시스템</dd></div>
                 <div><dt>주력 스택</dt><dd>{mainStack.join(" · ")}</dd></div>
                 <div><dt>학력</dt><dd>{education[0].school} {education[0].status}</dd></div>
               </dl>
