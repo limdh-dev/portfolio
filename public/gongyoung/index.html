@@ -4,135 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공영쇼핑 리뉴얼 | 포트폴리오</title>
-<meta name="description" content="공영쇼핑 리뉴얼 프로젝트 화면 포트폴리오. Java, JSP, jQuery, Oracle.">
+<meta name="description" content="공영쇼핑 리뉴얼 프로젝트: 회원·로그인·본인인증 도메인 개발. Java, JSP, eGovFramework, Redis, Oracle.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../shared/pretendard.css">
 <link rel="stylesheet" href="../shared/toc.css">
 <link rel="stylesheet" href="../shared/device.css">
 <style>
+:root {
+  --accent: #ED2A35;
+  --accent-dark: #B23A2E;
+  --ink: #2A1B15;
+  --muted: #6B4A3E;
+  --line: #EBDDD3;
+  --bg: #FAF7F3;
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
-.page { max-width: 1000px; margin: 0 auto; }
-.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
-.rows { padding: clamp(44px, 8vw, 76px) clamp(22px, 8vw, 80px) clamp(52px, 9vw, 88px); }
-.row { margin-bottom: clamp(48px, 8vw, 72px); }
-.row:last-child { margin-bottom: 0; }
-.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; }
-.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; }
-.row-label .txt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.pair { display: flex; flex-wrap: wrap; gap: 44px; justify-content: center; }
-.card { margin: 0; display: flex; flex-direction: column; align-items: center; }
-.card .device { --w: min(358px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
-@media (min-width: 761px) { .card .device { --w: 358px; } }
-.caption { margin-top: 20px; font-size: 14px; font-weight: 600; }
-@media (max-width: 760px) { .pair { gap: 36px; } }
-@media print { .device { box-shadow: none; } }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.page { max-width: 1000px; margin: 0 auto; background: var(--bg); }
+.pad { padding-left: clamp(22px, 8vw, 80px); padding-right: clamp(22px, 8vw, 80px); }
 
-body, .page { background: #FAF7F3; color: #2A1B15; }
-.cover { position: relative; padding: clamp(36px, 6vw, 60px) clamp(22px, 5vw, 40px) 0; text-align: center; overflow: hidden;
-  background: linear-gradient(180deg, #FFF6F1 0%, #FDEBE3 55%, #FBDFD3 100%); }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px;
-  background: #fff; border: 1px solid #F3D6C9; color: #B23A2E; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
-.title { margin: 24px 0 0; color: #2A1B15; font-size: clamp(30px, 5.6vw, 42px); font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
-.title .accent { color: #ED2A35; }
-.tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; justify-content: center; }
-.tech-tag { padding: 6px 13px; border-radius: 8px; background: #fff; border: 1px solid #F3D6C9; color: #8A4B3B; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
-.fan { container-type: inline-size; margin: clamp(26px, 5vw, 46px) calc(-1 * clamp(22px, 5vw, 40px)) 0; }
-.fan-stage { position: relative; height: 47cqw; clip-path: inset(-300px 0 0 0); }
-.fan .device { position: absolute; bottom: -6cqw; }
-.fan .side { --w: 23.2cqw; z-index: 1; }
-.fan .mid { --w: 24.8cqw; left: 50%; margin-left: calc(var(--w) / -2); z-index: 2; }
-.fan .left { left: 16.4%; transform: rotate(-11deg); }
-.fan .right { right: 16.4%; transform: rotate(11deg); }
-.row-label .idx { background: #ED2A35; }
-.row-label .txt { color: #2A1B15; }
-.caption { color: #6B4A3E; }
-.device { box-shadow: 0 calc(var(--w) * .07) calc(var(--w) * .14) calc(var(--w) * -.05) rgba(60,20,10,.34); }
+/* ---------- cover ---------- */
+.cover {
+  position: relative;
+  padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
+  background: linear-gradient(150deg, #1E0F0C 0%, #3A1612 40%, #7A211C 78%, #B23A2E 100%);
+  overflow: hidden;
+}
+.cover::before {
+  content: ""; position: absolute; top: -180px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,150,130,.18), rgba(255,150,130,0) 70%);
+}
+.cover::after {
+  content: ""; position: absolute; bottom: -220px; left: -140px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%);
+}
+.badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+  color: #FFE9E3; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #FFB5A8; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #F6DAD3; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
+.tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tech-tag {
+  padding: 6px 13px; border-radius: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+  color: #FFE9E3; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #F2C9C0; font-size: 13.5px; }
+.meta b { margin-right: 8px; color: #fff; font-weight: 700; }
+
+/* ---------- sections ---------- */
+.section { padding: clamp(40px, 7vw, 64px) clamp(22px, 8vw, 80px) 0; }
+.section:last-of-type { padding-bottom: clamp(52px, 9vw, 88px); }
+.section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.section-lead a { color: var(--accent-dark); font-weight: 600; }
+
+/* feature cards */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.chip.off { background: #EFE4DD; color: #8A6A5E; }
+
+/* task rows */
+.tasks { border-top: 1px solid var(--line); }
+.task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.task-title { width: 190px; flex-shrink: 0; margin: 0; color: var(--accent-dark); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.task-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+/* cases */
+.cases { display: grid; gap: 14px; }
+.case { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.case h3 { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.7; }
+.case dt { color: var(--accent-dark); font-weight: 700; }
+.case dd { margin: 0; color: var(--muted); }
+
+/* diagrams */
+.proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.proc-fig figcaption { margin: 0 0 12px; color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
+.proc-fig a { display: block; }
+.proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
+
+/* screen rows */
+.row { margin-bottom: clamp(48px, 8vw, 68px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
+.pair:last-child { margin-bottom: 0; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.shot .device { --w: min(340px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .shot .device { --w: 340px; } }
+.shot a { display: block; }
+.shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.notice { margin: 36px 0 0; padding: 14px 18px; background: #F1E6DF; border-radius: 10px; color: #6B4A3E; font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .task { flex-direction: column; gap: 8px; }
+  .task-title { width: auto; }
+  .case dl { grid-template-columns: 1fr; gap: 2px; }
+  .case dd { margin-bottom: 10px; }
+}
+@media print { body, .page { background: #fff; } .device { box-shadow: none; } }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="cover">
     <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · 공영쇼핑</span>
-    <h1 class="title">공영쇼핑 <span class="accent">리뉴얼</span></h1>
-    <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">JSP</li><li class="tech-tag">jQuery</li><li class="tech-tag">Oracle</li></ul>
-    <div class="fan">
-      <div class="fan-stage">
-        <div class="device side left"><div class="bezel"><img src="images/02.jpg" alt="공영쇼핑 BEST 랭킹 화면" decoding="async"><i class="island"></i></div></div>
-        <div class="device side right"><div class="bezel"><img src="images/03.jpg" alt="공영쇼핑 테마기획전 화면" decoding="async"><i class="island"></i></div></div>
-        <div class="device mid"><div class="bezel"><img src="images/01.jpg" alt="공영쇼핑 홈 화면" decoding="async"><i class="island"></i></div></div>
-      </div>
-    </div>
+    <p class="subtitle">회원 · 로그인 · 본인인증 담당</p>
+    <h1 class="title">공영쇼핑 리뉴얼</h1>
+    <p class="lead">PC·모바일 쇼핑몰과 하이브리드 앱의 UI/UX와 프레임워크를 개편하는 리뉴얼 프로젝트에서, 회원·로그인·본인인증 영역을 맡았습니다.</p>
+    <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">JSP</li><li class="tech-tag">eGovFramework</li><li class="tech-tag">Redis</li><li class="tech-tag">Oracle</li></ul>
+    <ul class="meta"><li><b>기간</b>2022.10 ~ 2023.05</li><li><b>소속</b>투비소프트</li><li><b>유형</b>리뉴얼 개발</li></ul>
   </header>
+
   <main>
-    <div class="rows">
-      <section class="row">
+    <section class="section">
+      <h2 class="section-head">프로젝트 소개</h2>
+      <p class="section-lead">공영쇼핑 PC·모바일 쇼핑몰과 하이브리드 앱을 새로 단장하는 프로젝트입니다. 그중 회원 가입과 로그인, 본인인증이 모이는 영역을 맡아 로그인 성능과 소셜 로그인, 인증 코드의 구조를 개선했습니다.</p>
+      <div class="features">
+        <div class="feature mine"><span class="chip">담당</span><h3>로그인 · 세션</h3><p>Redis 기반 토큰 처리로 로그인 세션 조회 부하를 줄임</p></div><div class="feature mine"><span class="chip">담당</span><h3>소셜 로그인 · 간편가입</h3><p>Facebook · Apple 로그인과 간편가입 신규 구축</p></div><div class="feature mine"><span class="chip">담당</span><h3>본인인증</h3><p>비회원 인증(PASS), 아이핀 인증, 생체인증 연동 확인 화면</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">핵심 업무</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3 class="task-title">로그인 세션 처리</h3>
+          <p class="task-desc">Redis 기반 토큰 처리를 도입해 로그인 세션을 조회할 때마다 DB를 읽던 부하를 줄이고 응답 속도를 개선</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">소셜 로그인 · 간편가입</h3>
+          <p class="task-desc">Facebook · Apple 소셜 로그인과 간편가입을 신규 구축하고, 설정 화면에서 연동된 로그인을 관리하는 화면 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">본인인증</h3>
+          <p class="task-desc">비회원 본인인증(PASS · 아이핀)과 생체인증 연동 화면 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">구조 개선</h3>
+          <p class="task-desc">Controller에 있던 인증 비즈니스 로직을 Service 계층으로 분리해 단위 테스트가 가능한 구조로 전환</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">개발 화면</h2>
+      <p class="section-lead">개발한 화면입니다. 화면을 누르면 크게 볼 수 있습니다.</p>
+
+      <div class="row" id="row-01" data-toc="로그인 &amp; Apple 로그인 권한">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">로그인 &amp; Apple 로그인 권한</span></h3>
+        <ul class="points"><li>이메일 로그인과 Apple 소셜 로그인</li><li>Apple 로그인 시 권한 동의 화면</li></ul>
         <div class="pair">
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/04.jpg" alt="공영쇼핑 로그인" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">로그인</figcaption>
-          </figure>
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/05.jpg" alt="공영쇼핑 Apple 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">Apple 로그인 권한</figcaption>
-          </figure>
+          <figure class="shot"><a href="images/04.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/04.jpg" alt="공영쇼핑 로그인" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인</figcaption></figure>
+          <figure class="shot"><a href="images/05.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/05.jpg" alt="공영쇼핑 Apple 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Apple 로그인 권한</figcaption></figure>
         </div>
-      </section>
-      <section class="row">
+      </div>
+
+      <div class="row" id="row-02" data-toc="Facebook 로그인 권한 &amp; 회원가입">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">Facebook 로그인 권한 &amp; 회원가입</span></h3>
+        <ul class="points"><li>Facebook 소셜 로그인 권한 화면</li><li>간편가입 흐름의 회원가입 화면</li></ul>
         <div class="pair">
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/06.jpg" alt="공영쇼핑 Facebook 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">Facebook 로그인 권한</figcaption>
-          </figure>
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/07.jpg" alt="공영쇼핑 회원가입" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">회원가입</figcaption>
-          </figure>
+          <figure class="shot"><a href="images/06.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/06.jpg" alt="공영쇼핑 Facebook 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Facebook 로그인 권한</figcaption></figure>
+          <figure class="shot"><a href="images/07.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/07.jpg" alt="공영쇼핑 회원가입" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>회원가입</figcaption></figure>
         </div>
-      </section>
-      <section class="row">
+      </div>
+
+      <div class="row" id="row-03" data-toc="설정 &amp; 로그인 연동 관리">
         <h3 class="row-label"><span class="idx">03</span><span class="txt">설정 &amp; 로그인 연동 관리</span></h3>
+        <ul class="points"><li>설정 화면에서 로그인 연동 상태를 확인하고 관리</li></ul>
         <div class="pair">
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/08.jpg" alt="공영쇼핑 설정" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">설정</figcaption>
-          </figure>
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/09.jpg" alt="공영쇼핑 로그인 연동 관리" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">로그인 연동 관리</figcaption>
-          </figure>
+          <figure class="shot"><a href="images/08.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/08.jpg" alt="공영쇼핑 설정" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>설정</figcaption></figure>
+          <figure class="shot"><a href="images/09.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/09.jpg" alt="공영쇼핑 로그인 연동 관리" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인 연동 관리</figcaption></figure>
         </div>
-      </section>
-      <section class="row">
+      </div>
+
+      <div class="row" id="row-04" data-toc="생체인증 연동 &amp; 비회원 인증">
         <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 연동 &amp; 비회원 인증</span></h3>
+        <ul class="points"><li>생체인증 연동 확인</li><li>비회원 본인인증(PASS)</li></ul>
         <div class="pair">
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/10.jpg" alt="공영쇼핑 생체인증 연동 확인" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">생체인증 연동 확인</figcaption>
-          </figure>
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/11.jpg" alt="공영쇼핑 비회원 인증 (PASS)" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">비회원 인증 (PASS)</figcaption>
-          </figure>
+          <figure class="shot"><a href="images/10.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/10.jpg" alt="공영쇼핑 생체인증 연동 확인" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>생체인증 연동 확인</figcaption></figure>
+          <figure class="shot"><a href="images/11.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/11.jpg" alt="공영쇼핑 비회원 인증 (PASS)" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>비회원 인증 (PASS)</figcaption></figure>
         </div>
-      </section>
-      <section class="row">
+      </div>
+
+      <div class="row" id="row-05" data-toc="비회원 본인인증 (아이핀)">
         <h3 class="row-label"><span class="idx">05</span><span class="txt">비회원 본인인증 (아이핀)</span></h3>
+        <ul class="points"><li>아이핀을 통한 비회원 본인인증</li></ul>
         <div class="pair">
-          <figure class="card">
-            <div class="device "><div class="bezel"><img src="images/12.jpg" alt="공영쇼핑 아이핀 인증" loading="lazy" decoding="async"><i class="island"></i></div></div>
-            <figcaption class="caption">아이핀 인증</figcaption>
-          </figure>
+          <figure class="shot"><a href="images/12.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img src="images/12.jpg" alt="공영쇼핑 아이핀 인증" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>아이핀 인증</figcaption></figure>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 </div>
-<script src="../shared/toc.js" data-sel=".row-label .txt" data-accent="#ED2A35" defer></script>
+<script src="../shared/toc.js" data-sel=".section-head" data-accent="#ED2A35" defer></script>
 </body>
 </html>

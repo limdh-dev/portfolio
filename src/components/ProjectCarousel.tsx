@@ -74,7 +74,7 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
                 onClick={() => setZoom(si * PER_SLIDE + gi)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" loading="lazy" decoding="async" />
+                <img src={src} alt="" loading="eager" decoding="async" />
               </button>
             ))}
           </div>
