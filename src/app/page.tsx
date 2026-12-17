@@ -239,7 +239,6 @@ export default function Home() {
             <a href="#all">그 밖의 프로젝트</a>
             <a href="#skills">기술</a>
             <a href="#contact">연락처</a>
-            <a href="#top">맨 위로 ↑</a>
           </nav>
         </div>
       </footer>
