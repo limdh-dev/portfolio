@@ -147,6 +147,13 @@ export const projects: Project[] = [
       "표준금액·보장그룹·담보코드·추천상품을 운영자가 관리하는 ADMIN 구축",
     ],
     stack: ["Java", "JSP", "eGovFramework 3.9", "Oracle"],
+    demo: `${base}/nhfire/`,
+    preview: [
+      `${base}/nhfire/showcase/01.webp`,
+      `${base}/nhfire/showcase/02.webp`,
+      `${base}/nhfire/showcase/03.webp`,
+      `${base}/nhfire/showcase/04.webp`,
+    ],
   },
   {
     title: "NH농협손해보험 보장분석 고도화 (프론트)",

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NH농협손해보험 셀프 보장분석 고도화 | 포트폴리오</title>
+<meta name="description" content="상담원용 보장분석을 고객이 직접 쓰는 셀프 보장분석 서비스로 고도화. 백엔드 API, PC/모바일 프론트, ADMIN 단독 개발.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../shared/pretendard.css">
+<link rel="stylesheet" href="../shared/toc.css">
+<link rel="stylesheet" href="../shared/device.css">
+<style>
+:root {
+  --accent: #0B4FC4;
+  --accent-dark: #083C99;
+  --ink: #111827;
+  --muted: #4B5563;
+  --line: #DCE3EE;
+  --bg: #F3F6FB;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.page { max-width: 1000px; margin: 0 auto; background: var(--bg); }
+
+/* ---------- cover ---------- */
+.cover {
+  position: relative;
+  padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
+  background: linear-gradient(150deg, #071431 0%, #0A2462 42%, #0B3E9E 78%, #0B4FC4 100%);
+  overflow: hidden;
+}
+.cover::before {
+  content: ""; position: absolute; top: -180px; right: -160px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(120,160,255,.20), rgba(120,160,255,0) 70%);
+}
+.cover::after {
+  content: ""; position: absolute; bottom: -220px; left: -140px; width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%);
+}
+.badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+  color: #E6EDFF; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+.subtitle { position: relative; margin: 26px 0 10px; color: #A9C4FF; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500; }
+.title { position: relative; margin: 0; color: #fff; font-size: clamp(30px, 6vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.lead { position: relative; max-width: 640px; margin: 22px 0 0; color: #D3DEF7; font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.75; }
+.tech-tags { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tech-tag {
+  padding: 6px 13px; border-radius: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22);
+  color: #E1E9FB; font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+}
+.meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #BFD0F2; font-size: 13.5px; }
+.meta b { margin-right: 8px; color: #fff; font-weight: 700; }
+
+/* ---------- sections ---------- */
+.section { padding: clamp(40px, 7vw, 64px) clamp(22px, 8vw, 80px) 0; }
+.section:last-of-type { padding-bottom: clamp(52px, 9vw, 88px); }
+.section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.section-lead a { color: var(--accent-dark); font-weight: 600; }
+
+/* feature cards */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.chip.off { background: #E3E8F0; color: #5B6577; }
+
+/* task rows */
+.tasks { border-top: 1px solid var(--line); }
+.task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.task-title { width: 190px; flex-shrink: 0; margin: 0; color: var(--accent-dark); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+.task-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+/* cases */
+.cases { display: grid; gap: 14px; }
+.case { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.case h3 { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.7; }
+.case dt { color: var(--accent-dark); font-weight: 700; }
+.case dd { margin: 0; color: var(--muted); }
+
+/* diagrams */
+.proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.proc-fig figcaption { margin: 0 0 12px; color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
+.proc-fig a { display: block; }
+.proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
+
+/* screen rows */
+.row { margin-bottom: clamp(48px, 8vw, 68px); }
+.row:last-child { margin-bottom: 0; }
+.row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
+.pair:last-child { margin-bottom: 0; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.shot .device { --w: min(300px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
+@media (min-width: 761px) { .shot .device { --w: 300px; } }
+.shot a { display: block; }
+.shot .bezel { padding-top: calc(var(--w) * .158); }
+.shot .device img { border-radius: 0 0 calc(var(--w) * .134) calc(var(--w) * .134); }
+.shot .statusbar { position: absolute; left: calc(var(--w) * .0165); right: calc(var(--w) * .0165); top: calc(var(--w) * .0165); height: calc(var(--w) * .1425); border-radius: calc(var(--w) * .134) calc(var(--w) * .134) 0 0; }
+.wide { margin: 0 0 30px; }
+.wide:last-child { margin-bottom: 0; }
+.wide a { display: block; }
+.wide img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 36px -22px rgba(17,24,39,.45); }
+.wide figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.features { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.notice { margin: 36px 0 0; padding: 14px 18px; background: #E4EAF4; border-radius: 10px; color: #4B5563; font-size: 13px; line-height: 1.7; }
+
+.pair.trio { gap: 36px 34px; }
+@media (min-width: 761px) { .pair.trio .shot .device { --w: 248px; } }
+@media (max-width: 760px) {
+  .task { flex-direction: column; gap: 8px; }
+  .task-title { width: auto; }
+  .case dl { grid-template-columns: 1fr; gap: 2px; }
+  .case dd { margin-bottom: 10px; }
+}
+@media print { body, .page { background: #fff; } .device, .wide img { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>고객사 · NH농협손해보험</span>
+    <p class="subtitle">백엔드 API · PC/모바일 프론트 · ADMIN 단독 개발</p>
+    <h1 class="title">NH농협손해보험 셀프 보장분석 고도화</h1>
+    <p class="lead">상담원이 쓰던 보장분석을 고객이 직접 쓰는 셀프 보장분석 서비스로 고도화했습니다. 보장 분석 API부터 PC · 모바일 화면, 운영자용 ADMIN까지 혼자 개발했습니다.</p>
+    <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">JSP</li><li class="tech-tag">eGovFramework 3.9</li><li class="tech-tag">Oracle</li></ul>
+    <ul class="meta"><li><b>기간</b>2024.10 ~ 2024.12</li><li><b>소속</b>아이지넷</li><li><b>유형</b>고도화 · 단독 개발</li></ul>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2 class="section-head">프로젝트 소개</h2>
+      <p class="section-lead">고객이 동의와 기본정보 입력만으로 자신의 보장 상태를 진단받고, 질병별 보장과 당사 · 타사 가입 현황을 한 곳에서 확인합니다.</p>
+      <div class="features">
+        <div class="feature mine"><span class="chip">담당</span><h3>셀프 보장분석</h3><p>고객이 직접 동의 · 기본정보를 입력하고 보장진단 · 보장상세 · 가입현황을 확인하는 서비스</p></div><div class="feature mine"><span class="chip">담당</span><h3>보장 분석 API</h3><p>종합점수 · 부족보장 3순위 산출, 당사 · 타사 가입현황 통합 조회</p></div><div class="feature mine"><span class="chip">담당</span><h3>분석 데이터 화면</h3><p>질병별(10종) 보장금액 등 분석 결과를 PC · 모바일 화면으로 제공</p></div><div class="feature mine"><span class="chip">담당</span><h3>ADMIN</h3><p>표준금액 · 보장그룹 · 담보코드 · 추천상품을 운영자가 직접 관리</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">핵심 업무</h2>
+      <div class="tasks">
+        <div class="task">
+          <h3 class="task-title">보장 분석 API</h3>
+          <p class="task-desc">종합점수와 부족보장 3순위를 산출하는 API 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">가입현황 통합 조회</h3>
+          <p class="task-desc">당사 · 타사 가입현황을 한 번에 보여 주는 통합 조회 API 개발</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">PC · 모바일 화면</h3>
+          <p class="task-desc">셀프 보장분석 PC · 모바일 화면과 질병별(10종) 보장금액 등 분석 데이터 화면 구현</p>
+        </div>
+        <div class="task">
+          <h3 class="task-title">ADMIN</h3>
+          <p class="task-desc">표준금액 · 보장그룹 · 담보코드 · 추천상품을 운영자가 관리하는 ADMIN 구축</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">서비스 화면</h2>
+      <p class="section-lead">실제 계정으로 조회한 화면이라 이름 · 보험료 · 날짜 · 가입금액 같은 개인 계약 정보는 가렸습니다. 화면을 누르면 크게 볼 수 있습니다.</p>
+
+      <div class="row" id="row-01" data-toc="상세동의 · 기본정보 입력">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">상세동의 · 기본정보 입력</span></h3>
+        <ul class="points"><li>셀프 보장분석에 필요한 상세동의를 전체 동의 또는 필수 · 선택 항목별로 받는 시트</li><li>이름 · 주민등록번호 · 직업과 이륜자동차 · 차량 운전 여부를 입력하고, 보장 분석 서비스 이용 안내 확인</li></ul>
+        <div class="pair trio">
+          <figure class="shot"><a href="images/consent.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#404040"></i><img src="images/consent.webp" alt="상세동의서 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>상세동의서</figcaption></figure>
+          <figure class="shot"><a href="images/info.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/info.webp" alt="기본정보 입력 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>기본정보 입력</figcaption></figure>
+          <figure class="shot"><a href="images/info-drive.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/info-drive.webp" alt="운전 여부 · 이용 안내 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>운전 여부 · 이용 안내</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-02" data-toc="보장진단">
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">보장진단</span></h3>
+        <ul class="points"><li>가입한 보험 계약 수와 보장점수로 현재 보장 상태를 한 문장과 일러스트로 안내</li><li>미가입 · 부족 · 보통 · 충분 보장 개수와 항목별 점수, 가장 부족한 보장 3순위를 권장 대비 비율로 표시</li></ul>
+        <div class="pair">
+          <figure class="shot"><a href="images/diag.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/diag.webp" alt="보장진단 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장진단</figcaption></figure>
+          <figure class="shot"><a href="images/diag-rank.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/diag-rank.webp" alt="부족 보장 3순위 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>부족 보장 3순위</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-03" data-toc="질병별 보장상세">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">질병별 보장상세</span></h3>
+        <ul class="points"><li>사망 · 후유장해 · 암 · 뇌 · 심장 등 질병별 탭으로 보장 상태와 관련 통계 안내</li><li>담보별 가입금액과 권장금액, 권장 대비 가입 비율 표시</li></ul>
+        <div class="pair trio">
+          <figure class="shot"><a href="images/detail-death.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/detail-death.webp" alt="보장상세 · 사망 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장상세 · 사망</figcaption></figure>
+          <figure class="shot"><a href="images/detail-death-cards.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/detail-death-cards.webp" alt="담보별 가입 · 권장금액 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>담보별 가입 · 권장금액</figcaption></figure>
+          <figure class="shot"><a href="images/detail-disability.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/detail-disability.webp" alt="보장상세 · 후유장해 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보장상세 · 후유장해</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="row" id="row-04" data-toc="가입현황 · 가입 상세">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">가입현황 · 가입 상세</span></h3>
+        <ul class="points"><li>당사 · 타사 계약을 한 목록으로 모아 정상계약 수와 월 납입보험료, 계약별 납입률 표시</li><li>계약을 누르면 가입 상세 내역과 담보별 보장 내용 확인</li></ul>
+        <div class="pair trio">
+          <figure class="shot"><a href="images/status.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/status.webp" alt="보험 가입 현황 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>보험 가입 현황</figcaption></figure>
+          <figure class="shot"><a href="images/status-more.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/status-more.webp" alt="타사 계약 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>타사 계약</figcaption></figure>
+          <figure class="shot"><a href="images/status-detail.webp" target="_blank" rel="noopener"><div class="device"><div class="bezel"><i class="statusbar" style="background:#ffffff"></i><img src="images/status-detail.webp" alt="가입 상세 내역 화면" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>가입 상세 내역</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../shared/toc.js" data-sel=".section-head" data-accent="#0B4FC4" defer></script>
+</body>
+</html>

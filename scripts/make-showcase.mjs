@@ -29,6 +29,9 @@ const projects = {
   landing: { ext: "webp",
     bgs: ["linear-gradient(135deg,#3B7BF6,#1D4ED8)", "linear-gradient(135deg,#F3F6FB,#DCE3EE)", "linear-gradient(135deg,#1F6B45,#0F3D27)", "linear-gradient(135deg,#0F1F3D,#2453B8)"],
     groups: [["보장분석 랜딩 · 본인인증", ["mg-main", "mg-apply", "mg-verify"], "fan"], ["보장분석 결과 · 상세", ["mg-result", "mg-analysis", "mg-contract"], "trio"], ["법률비용보험 상담 랜딩", ["mp-gate", "mp-filled", "mp-main"], "fan"], ["지역 무료보험 · 상담 신청", ["ap-region", "ap-result", "ap-form"], "trio"]] },
+  nhfire: { ext: "webp",
+    bgs: ["linear-gradient(135deg,#1F64E0,#0A3E9E)", "linear-gradient(135deg,#F2F6FD,#DAE4F5)", "linear-gradient(135deg,#0B4FC4,#072C70)", "linear-gradient(135deg,#071431,#0B3E9E)"],
+    groups: [["상세동의 · 기본정보 입력", ["consent", "info-drive", "info"], "fan"], ["보장진단 · 부족 보장 3순위", ["diag", "diag-rank"], "pair"], ["질병별 보장상세", ["detail-death", "detail-death-cards", "detail-disability"], "fan"], ["가입현황 · 가입 상세", ["status", "status-more", "status-detail"], "trio"]] },
 };
 // 배치: [순번, 중심 x, 중심 y, 회전°, 높이]
 const layouts = {
