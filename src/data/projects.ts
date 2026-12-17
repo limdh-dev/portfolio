@@ -39,7 +39,7 @@ export const education = [
 
 export const skills: Record<string, string[]> = {
   "Back-end": ["Java", "Spring Boot", "eGovFramework", "MyBatis", "Redis"],
-  "Front-end": ["React.js", "Vue.js", "Polymer", "JSP", "Thymeleaf", "JavaScript", "jQuery", "NEXACRO", "WebSquare"],
+  "Front-end": ["React.js", "Vue.js", "Polymer.js", "JSP", "Thymeleaf", "JavaScript", "jQuery", "NEXACRO", "WebSquare"],
   Database: ["Oracle", "PostgreSQL", "MSSQL", "DB2", "MariaDB"],
   "협업 / 환경": ["Git", "SVN", "Jira", "AWS", "Azure", "GitHub Actions", "Docker", "emro Framework", "IntelliJ", "Eclipse", "Claude Code"],
 };
