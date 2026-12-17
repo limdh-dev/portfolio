@@ -6,7 +6,7 @@ const PER_SLIDE = 1;
 const INTERVAL = 4000;
 
 /** 미리보기 이미지를 한 장씩 자동으로 넘기는 캐러셀. 마우스를 올리거나 포커스하면 멈추고, 모션 줄이기 설정이면 자동 전환하지 않습니다. */
-export default function ProjectCarousel({ images, label }: { images: string[]; label: string }) {
+export default function ProjectCarousel({ images, label, priority = false }: { images: string[]; label: string; priority?: boolean }) {
   const slides: string[][] = [];
   for (let i = 0; i < images.length; i += PER_SLIDE) slides.push(images.slice(i, i + PER_SLIDE));
 
@@ -75,7 +75,7 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
                 onClick={() => setZoom(si * PER_SLIDE + gi)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" loading="eager" decoding="async" />
+                <img src={src} alt="" loading={priority && si === 0 ? "eager" : "lazy"} decoding="async" />
               </button>
             ))}
           </div>

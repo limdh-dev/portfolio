@@ -1,4 +1,5 @@
 import BackToTop from "@/components/BackToTop";
+import NavAutoHide from "@/components/NavAutoHide";
 import NavLinks from "@/components/NavLinks";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import SkillChip from "@/components/SkillChip";
@@ -132,13 +133,10 @@ export default function Home() {
               title="대표 프로젝트"
             />
             <div className="features">
-              {featured.map((p) => {
-                const lead = p.demo?.includes("/starbucks/");
-                return (
-                <article key={p.title} className={`feature${lead ? " lead" : ""}`}>
-                  <ProjectCarousel images={p.preview!} label={p.title} />
+              {featured.map((p, fi) => (
+                <article key={p.title} className="feature">
+                  <ProjectCarousel images={p.preview!} label={p.title} priority={fi === 0} />
                   <div className="feature-body">
-                    {lead && <span className="lead-pill">핵심 프로젝트</span>}
                     <div className="feature-top">
                       <span className="tag">{p.company}</span>
                       <span>{fmtPeriod(p.period)}</span>
@@ -163,8 +161,7 @@ export default function Home() {
                     </div>
                   </div>
                 </article>
-                );
-              })}
+              ))}
             </div>
           </div>
         </section>
@@ -243,6 +240,7 @@ export default function Home() {
         </div>
       </footer>
       <BackToTop />
+      <NavAutoHide />
     </>
   );
 }
