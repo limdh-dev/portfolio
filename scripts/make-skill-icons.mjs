@@ -4,7 +4,7 @@
 //  - @iconify-json/logos, devicon, vscode-icons (MIT/CC0 계열) : 다색 로고
 //  - scripts/skill-logos/*         : 공식 사이트에서 받은 로고(정사각형으로 잘라 둔 것)
 //      mybatis.png: mybatis.github.io 로고의 새 심볼 / egovframework.png: 표준프레임워크 포털 아이콘
-//      websquare.svg: 제조사 인스웨이브 공식 로고의 W 심볼 / nexacro.png: 투비소프트 공식 사이트
+//      websquare.svg: 제조사 인스웨이브 공식 로고의 W 심볼 / nexacro.png: 투비소프트 공식 사이트 / ncloud.png: 네이버클라우드 공식 사이트 파비콘
 // 사용 (임시 폴더에서 패키지 준비 후):
 //   SI_FROM=<simple-icons가 설치된 폴더>/package.json ICONIFY_DIR=<@iconify-json 패키지를 푼 폴더> node scripts/make-skill-icons.mjs
 import { createRequire } from "node:module";
@@ -27,7 +27,7 @@ const map = {
   html: ["si", "html5"], freemarker: ["si", "apachefreemarker"], flyway: ["si", "flyway"],
   oracle: ["devicon", "oracle"], aws: ["logos", "aws", { bg: true }], azure: ["logos", "microsoft-azure"],
   mssql: ["devicon", "microsoftsqlserver"], db2: ["logos", "ibm", { wide: true, fill: "0F62FE" }], jsp: ["vscode", "file-type-jsp"],
-  mybatis: ["file", "mybatis.png", { bg: true }], egovframework: ["file", "egovframework.png"], nexacro: ["file", "nexacro.png", { bg: true }], websquare: ["file", "websquare.svg", { bg: true }],
+  mybatis: ["file", "mybatis.png", { bg: true }], egovframework: ["file", "egovframework.png"], nexacro: ["file", "nexacro.png", { bg: true }], websquare: ["file", "websquare.svg", { bg: true }], ncloud: ["file", "ncloud.png"],
 };
 
 const OUT = join("public", "skills");

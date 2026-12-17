@@ -108,5 +108,8 @@
  "websquare": {
   "file": "websquare.svg",
   "bg": true
+ },
+ "ncloud": {
+  "file": "ncloud.png"
  }
 }
