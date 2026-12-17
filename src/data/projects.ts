@@ -77,7 +77,7 @@ export const projects: Project[] = [
       "퍼널 이벤트 적재, 어드민 통계·로그인(자동로그인, 계정 잠금)·사이트별 권한 개발",
       "Flyway 마이그레이션, GitHub Actions 기반 dev · 운영 배포",
     ],
-    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions", "Docker", "NCloud"],
+    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions", "Docker", "NCloud", "Git"],
     demo: `${base}/landing/`,
     preview: [
       `${base}/landing/showcase/01.webp`,
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "WebView(JavaScript)에서 위치정보·푸시·카메라 등 Native 기능을 호출하는 AppBridge 공통 인터페이스 설계·모듈화",
       "App에서 호출하는 Spring Boot 기반 RESTful API 개발, JSON 스펙·인증·공통 예외 응답 포맷 표준화",
     ],
-    stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis"],
+    stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis", "Git"],
     demo: `${base}/kvillage/`,
     preview: [
       `${base}/kvillage/showcase/01.webp`,
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "질병별(10종) 보장금액 등 분석 데이터 화면 구현",
       "표준금액·보장그룹·담보코드·추천상품을 운영자가 관리하는 ADMIN 구축",
     ],
-    stack: ["Java", "JSP", "eGovFramework 3.9", "Oracle"],
+    stack: ["Java", "JSP", "eGovFramework 3.9", "Oracle", "SVN"],
     demo: `${base}/nhfire/`,
     preview: [
       `${base}/nhfire/showcase/01.webp`,
@@ -197,7 +197,7 @@ export const projects: Project[] = [
       "페이스북·애플 소셜 로그인/간편가입 신규 구축",
       "Controller의 인증 비즈니스 로직을 Service 계층으로 분리해 단위 테스트 가능한 구조로 전환",
     ],
-    stack: ["Java", "JSP", "eGovFramework", "Redis", "Oracle"],
+    stack: ["Java", "JSP", "eGovFramework", "Redis", "Oracle", "SVN"],
     demo: `${base}/gongyoung/`,
     preview: [
       `${base}/gongyoung/showcase/01.webp`,
@@ -243,7 +243,7 @@ export const projects: Project[] = [
       "사용 기간이 비슷한 차량 간 상위 % 산출, 배터리 미래가치 그래프, 사회공헌지수 산출식을 고객사와 검증·확정",
       "주행가능거리 계산을 고객사 외부 API 호출로 전환, 공지·FAQ·1:1문의 개발",
     ],
-    stack: ["Java", "Spring Boot", "JSP", "PostgreSQL"],
+    stack: ["Java", "Spring Boot", "JSP", "PostgreSQL", "Git"],
     demo: `${base}/blifecare/`,
     preview: [
       `${base}/blifecare/showcase/01.webp`,
