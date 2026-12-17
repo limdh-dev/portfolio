@@ -28,7 +28,10 @@ const half = Math.ceil(skillGroups.length / 2);
 const skillColumns = [skillGroups.slice(0, half), skillGroups.slice(half)];
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // 주력 기술(기술 섹션에서 강조)
-const coreSkills = new Set(["MyBatis", "Thymeleaf", "JavaScript", "jQuery", "JSP", "Git", "SVN", "IntelliJ", "Claude Code"]);
+const coreSkills = new Set([
+  "Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker",
+  "MyBatis", "Thymeleaf", "JavaScript", "jQuery", "JSP", "Git", "SVN", "IntelliJ", "Claude Code",
+]);
 // 진행 중인 기간은 "현재"로 통일해 표기
 const fmtPeriod = (s: string) => s.replace("진행중", "현재");
 

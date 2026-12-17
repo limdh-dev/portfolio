@@ -20,7 +20,7 @@ const sets = { logos: iconSet("logos"), devicon: iconSet("devicon"), vscode: ico
 const map = {
   java: ["devicon", "java", { boost: true }],
   springboot: ["si", "springboot"], spring: ["si", "spring"], redis: ["si", "redis"], thymeleaf: ["si", "thymeleaf"],
-  javascript: ["si", "javascript"], jquery: ["si", "jquery", { boost: true }], postgresql: ["si", "postgresql", { boost: true }], mariadb: ["si", "mariadb"],
+  javascript: ["si", "javascript"], jquery: ["si", "jquery", { boost: true }], postgresql: ["si", "postgresql", { boost: true }], mariadb: ["si", "mariadb"], mysql: ["logos", "mysql-icon", { bg: true }],
   git: ["si", "git"], svn: ["si", "subversion", { fill: "3F6EA6" }], jira: ["si", "jira"], githubactions: ["si", "githubactions", { boost: true }],
   docker: ["si", "docker"], intellij: ["file", "intellij.png"], emroframework: ["file", "emro.png"], eclipse: ["si", "eclipseide"], claudecode: ["si", "claude"],
   react: ["si", "react"], vue: ["si", "vuedotjs"], polymer: ["file", "polymer.png"],

@@ -31,6 +31,10 @@
   "file": "mariadb.svg",
   "dk": true
  },
+ "mysql": {
+  "file": "mysql.svg",
+  "bg": true
+ },
  "git": {
   "file": "git.svg"
  },
