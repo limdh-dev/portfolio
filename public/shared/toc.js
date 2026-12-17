@@ -40,13 +40,23 @@
     var ls = [].slice.call(links[i].parentNode.querySelectorAll("a.toc-sublink"));
     ls.forEach(function (a, j) { a.lastChild.textContent = it.subs[j].text; subLinks.push({ a: a, sub: it.subs[j], parent: i }); });
   });
-  document.body.appendChild(nav);
 
   var home = document.createElement("a");
   home.className = "home-pill";
   home.href = "../";
   home.textContent = "← 메인으로";
   document.body.insertBefore(home, document.body.firstChild);
+  // 목차는 화면에 고정(position: fixed)이라 DOM 위치가 화면에 영향이 없습니다.
+  // 키보드·스크린리더 순서가 본문보다 앞서도록 맨 앞에 두고, '본문으로 건너뛰기' 링크를 함께 둡니다.
+  document.body.insertBefore(nav, home.nextSibling);
+  var main = document.querySelector("main") || document.body;
+  if (!main.id) main.id = "main-content";
+  main.setAttribute("tabindex", "-1");
+  var skip = document.createElement("a");
+  skip.className = "skip-link";
+  skip.href = "#" + main.id;
+  skip.textContent = "본문으로 건너뛰기";
+  document.body.insertBefore(skip, document.body.firstChild);
 
   var btn = nav.querySelector(".toc-btn");
   function setOpen(v) { nav.classList.toggle("open", v); btn.setAttribute("aria-expanded", v); }
