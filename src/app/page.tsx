@@ -200,15 +200,10 @@ export default function Home() {
           <div className="wrap">
             <div className="contact-box">
               <div>
-                <h2>함께 일할 기회를 기다립니다</h2>
-                <p>{profile.email}</p>
+                <div className="eyebrow">05 · Contact</div>
+                <h2>{profile.email}</h2>
               </div>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <a className="btn primary" href={`mailto:${profile.email}`}>메일 보내기</a>
-                <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">
-                  GitHub <Arrow />
-                </a>
-              </div>
+              <a className="btn primary" href={`mailto:${profile.email}`}>메일 보내기</a>
             </div>
           </div>
         </section>
