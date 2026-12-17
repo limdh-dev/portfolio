@@ -223,7 +223,7 @@ body {
           <h3>결제 로직을 결제전·결제·결제후로 분리</h3>
           <dl>
             <dt>상황</dt><dd>스타벅스 카드·신용카드·모바일상품권·외부제휴사쿠폰 복합결제에 쿠폰 사용과 재고 차감이 한 주문에서 함께 일어나, 어느 단계에서 실패하느냐에 따라 되돌릴 대상이 달랐습니다.</dd>
-            <dt>처리</dt><dd>결제 전 처리(@Transactional)는 DB 작업만 하고, 외부 결제 호출은 그 뒤로 분리했습니다. 결제가 실패하면 쿠폰 복구 → 재고 원복 → 주문실패 보상 순서로 처리합니다.</dd>
+            <dt>처리</dt><dd>결제 전 처리(@Transactional)는 DB 작업만 하고, 외부 결제 호출은 그 뒤로 분리했습니다. 결제가 실패하면 쿠폰 복구 → 재고 원복 순서로 되돌리고, 주문 상태를 '주문실패'로 바꿉니다.</dd>
           </dl>
         </article>
         <article class="case">
@@ -254,7 +254,7 @@ body {
         <div class="tab-list"><label for="tab-pay">결제</label><label for="tab-cancel">취소</label><label for="tab-exchange">교환</label><label for="tab-return">반품</label></div>
         <div class="tab-panels">
           <div class="tab-panel" id="panel-pay">
-            <ul class="proc-summary"><li>주문서에서 결제 완료까지의 흐름과 금액 계산 규칙</li><li>결제 전 처리(@Transactional)는 DB 작업만 하고, 외부 결제 호출은 그 뒤에 분리</li><li>스타벅스 카드 · 신용카드 · 모바일상품권 · 외부제휴사쿠폰 복합결제</li><li>결제 실패 시 쿠폰 복구 → 재고 원복 → 주문실패 보상 처리</li></ul>
+            <ul class="proc-summary"><li>주문서에서 결제 완료까지의 흐름과 금액 계산 규칙</li><li>결제 전 처리(@Transactional)는 DB 작업만 하고, 외부 결제 호출은 그 뒤에 분리</li><li>스타벅스 카드 · 신용카드 · 모바일상품권 · 외부제휴사쿠폰 복합결제</li><li>결제 실패 시 쿠폰 복구 → 재고 원복, 주문 상태를 '주문실패'로 변경</li></ul>
             <figure class="proc-fig" id="fig-pay-flow" data-toc="결제 · 전체 흐름" data-tab="tab-pay"><figcaption>전체 흐름</figcaption><a href="images/process/pay-flow.webp" target="_blank" rel="noopener"><img src="images/process/pay-flow.webp" style="--w:749px" alt="결제 전체 흐름 다이어그램" loading="lazy" decoding="async"></a></figure>
             <figure class="proc-fig" id="fig-pay-shipping" data-toc="결제 · 배송비 계산" data-tab="tab-pay"><figcaption>배송비 계산</figcaption><a href="images/process/pay-shipping.webp" target="_blank" rel="noopener"><img src="images/process/pay-shipping.webp" style="--w:630px" alt="결제 배송비 계산 다이어그램" loading="lazy" decoding="async"></a></figure>
             <figure class="proc-fig" id="fig-pay-order" data-toc="결제 · 결제수단 적용 순서" data-tab="tab-pay"><figcaption>결제수단 적용 순서</figcaption><a href="images/process/pay-order.webp" target="_blank" rel="noopener"><img src="images/process/pay-order.webp" style="--w:1613px" alt="결제 결제수단 적용 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
