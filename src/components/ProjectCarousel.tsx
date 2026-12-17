@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const PER_SLIDE = 2;
+const PER_SLIDE = 1;
 const INTERVAL = 4000;
 
-/** 미리보기 이미지를 2장씩 묶어 자동으로 넘기는 캐러셀. 마우스를 올리거나 포커스하면 멈추고, 모션 줄이기 설정이면 자동 전환하지 않습니다. */
+/** 미리보기 이미지를 한 장씩 자동으로 넘기는 캐러셀. 마우스를 올리거나 포커스하면 멈추고, 모션 줄이기 설정이면 자동 전환하지 않습니다. */
 export default function ProjectCarousel({ images, label }: { images: string[]; label: string }) {
   const slides: string[][] = [];
   for (let i = 0; i < images.length; i += PER_SLIDE) slides.push(images.slice(i, i + PER_SLIDE));

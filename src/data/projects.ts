@@ -13,7 +13,7 @@ export type Project = {
   stack: string[];
   github?: string;
   demo?: string;
-  /** 메인 페이지 대표 프로젝트 슬라이드용 미리보기 이미지 (public 하위, 2장씩 한 장면) */
+  /** 메인 페이지 대표 프로젝트 슬라이드용 미리보기 이미지 (public/<프로젝트>/showcase, scripts/make-showcase.mjs로 생성한 합성 이미지) */
   preview?: string[];
 };
 
@@ -102,14 +102,10 @@ export const projects: Project[] = [
     stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis"],
     demo: `${base}/kvillage/`,
     preview: [
-      `${base}/kvillage/images/01.jpg`,
-      `${base}/kvillage/images/02.jpg`,
-      `${base}/kvillage/images/03.jpg`,
-      `${base}/kvillage/images/05.jpg`,
-      `${base}/kvillage/images/06.jpg`,
-      `${base}/kvillage/images/07.jpg`,
-      `${base}/kvillage/images/09.jpg`,
-      `${base}/kvillage/images/10.jpg`,
+      `${base}/kvillage/showcase/01.webp`,
+      `${base}/kvillage/showcase/02.webp`,
+      `${base}/kvillage/showcase/03.webp`,
+      `${base}/kvillage/showcase/04.webp`,
     ],
   },
   {
@@ -183,14 +179,10 @@ export const projects: Project[] = [
     stack: ["Java", "JSP", "eGovFramework", "Redis", "Oracle"],
     demo: `${base}/gongyoung/`,
     preview: [
-      `${base}/gongyoung/images/01.jpg`,
-      `${base}/gongyoung/images/02.jpg`,
-      `${base}/gongyoung/images/03.jpg`,
-      `${base}/gongyoung/images/04.jpg`,
-      `${base}/gongyoung/images/05.jpg`,
-      `${base}/gongyoung/images/06.jpg`,
-      `${base}/gongyoung/images/07.jpg`,
-      `${base}/gongyoung/images/08.jpg`,
+      `${base}/gongyoung/showcase/01.webp`,
+      `${base}/gongyoung/showcase/02.webp`,
+      `${base}/gongyoung/showcase/03.webp`,
+      `${base}/gongyoung/showcase/04.webp`,
     ],
   },
   {
@@ -210,14 +202,10 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "Thymeleaf", "Oracle"],
     demo: `${base}/starbucks/`,
     preview: [
-      `${base}/starbucks/images/01.jpg`,
-      `${base}/starbucks/images/02.jpg`,
-      `${base}/starbucks/images/03.jpg`,
-      `${base}/starbucks/images/04.jpg`,
-      `${base}/starbucks/images/05.jpg`,
-      `${base}/starbucks/images/06.jpg`,
-      `${base}/starbucks/images/07.jpg`,
-      `${base}/starbucks/images/08.jpg`,
+      `${base}/starbucks/showcase/01.webp`,
+      `${base}/starbucks/showcase/02.webp`,
+      `${base}/starbucks/showcase/03.webp`,
+      `${base}/starbucks/showcase/04.webp`,
     ],
   },
   {
@@ -236,14 +224,10 @@ export const projects: Project[] = [
     stack: ["Java", "Spring Boot", "JSP", "PostgreSQL"],
     demo: `${base}/blifecare/`,
     preview: [
-      `${base}/blifecare/images/drive.webp`,
-      `${base}/blifecare/images/drive-range.webp`,
-      `${base}/blifecare/images/score.webp`,
-      `${base}/blifecare/images/score-popup.webp`,
-      `${base}/blifecare/images/future-97.webp`,
-      `${base}/blifecare/images/future-94.webp`,
-      `${base}/blifecare/images/faq-list.webp`,
-      `${base}/blifecare/images/faq-open.webp`,
+      `${base}/blifecare/showcase/01.webp`,
+      `${base}/blifecare/showcase/02.webp`,
+      `${base}/blifecare/showcase/03.webp`,
+      `${base}/blifecare/showcase/04.webp`,
     ],
   },
   {
