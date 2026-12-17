@@ -74,6 +74,10 @@
   }
   // 페이지 끝 근처 항목은 맨 위까지 올라오지 못해, 직접 누른 항목을 사용자가 스크롤하기 전까지 선택 상태로 고정합니다.
   var pinned = null;
+  // 대분류 항목을 직접 누르면 부드럽게 스크롤되는 동안 지나가는 섹션을 따라 하위 메뉴가 닫혔다 열리지 않도록,
+  // 도착할 때까지 누른 항목을 현재 항목으로 고정합니다.
+  var pinnedMain = null, pinTimer = 0;
+  function releaseMain() { clearTimeout(pinTimer); window.removeEventListener("scrollend", releaseMain); if (pinnedMain !== null) { pinnedMain = null; update(); } }
   function goSub(sub, instant) {
     pinned = sub;
     loadImages(sub.el.parentNode).then(function () {
@@ -102,6 +106,16 @@
     if ("requestIdleCallback" in window) window.addEventListener("load", function () { requestIdleCallback(warm, { timeout: 4000 }); });
     else window.addEventListener("load", function () { setTimeout(warm, 1500); });
   }
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function () {
+      clearTimeout(pinTimer);
+      window.removeEventListener("scrollend", releaseMain);
+      pinnedMain = i;
+      update();
+      if ("onscrollend" in window) window.addEventListener("scrollend", releaseMain, { once: true });
+      pinTimer = setTimeout(releaseMain, 1800);
+    });
+  });
   subLinks.forEach(function (o) {
     o.a.addEventListener("click", function (e) { e.preventDefault(); goSub(o.sub); setOpen(false); });
   });
@@ -121,6 +135,7 @@
     var cur = 0;
     for (var i = 0; i < items.length; i++) { if (items[i].el.getBoundingClientRect().top <= 140) cur = i; }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items.length - 1;
+    if (pinnedMain !== null) cur = pinnedMain;
     if (pinned) { for (var j = 0; j < subLinks.length; j++) { if (subLinks[j].sub === pinned) cur = subLinks[j].parent; } }
     links.forEach(function (a, i) { a.classList.toggle("on", i === cur); a.parentNode.classList.toggle("open-sub", i === cur); });
     var curSub = null;
@@ -131,7 +146,7 @@
     subLinks.forEach(function (o) { o.a.classList.toggle("on", o === curSub); });
   }
   // 사용자가 직접 스크롤하면 고정을 풀고 위치에 맞춰 다시 표시합니다.
-  function unpin() { if (pinned) { pinned = null; update(); } }
+  function unpin() { releaseMain(); if (pinned) { pinned = null; update(); } }
   window.addEventListener("wheel", unpin, { passive: true });
   window.addEventListener("touchmove", unpin, { passive: true });
   window.addEventListener("keydown", function (e) { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) unpin(); });
