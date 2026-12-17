@@ -3,7 +3,13 @@ import SkillChip from "@/components/SkillChip";
 import ThemeToggle from "@/components/ThemeToggle";
 import { careers, education, profile, projects, skills } from "@/data/projects";
 
-const featured = projects.filter((p) => p.preview && p.demo);
+// 대표 프로젝트 노출 순서 (상세 페이지 폴더명 기준)
+const featuredOrder = ["starbucks", "gongyoung", "kvillage", "blifecare"];
+const rank = (p: { demo?: string }) => {
+  const i = featuredOrder.findIndex((k) => p.demo?.includes(`/${k}/`));
+  return i === -1 ? featuredOrder.length : i;
+};
+const featured = projects.filter((p) => p.preview && p.demo).sort((a, b) => rank(a) - rank(b));
 const others = projects.filter((p) => !(p.preview && p.demo));
 const current = careers[0];
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
