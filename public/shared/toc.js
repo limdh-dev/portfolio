@@ -67,13 +67,17 @@
   function goSub(sub, instant) {
     pinned = sub;
     loadImages(sub.el.parentNode).then(function () {
+      // 탭이 바뀌면 문서 높이가 달라져 현재 위치가 엉뚱한 곳(아래쪽 다른 섹션)이 될 수 있으므로,
+      // 탭을 바꾼 경우에는 부드럽게 스크롤하지 않고 곧바로 대상 위치로 이동합니다.
+      var switched = false;
       if (sub.tab) {
         var r = document.getElementById(sub.tab);
-        if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+        if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); switched = true; }
       }
       function scrollTo(behavior) { sub.el.scrollIntoView({ behavior: behavior, block: "start" }); }
+      if (switched) scrollTo("instant");
       requestAnimationFrame(function () {
-        scrollTo(instant ? "auto" : "smooth");
+        scrollTo(instant || switched ? "instant" : "smooth");
         if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
         setTimeout(function () {
           if (Math.abs(sub.el.getBoundingClientRect().top - 24) > 40) scrollTo("auto");
