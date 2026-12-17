@@ -12,6 +12,13 @@ const rank = (p: { demo?: string }) => {
 const featured = projects.filter((p) => p.preview && p.demo).sort((a, b) => rank(a) - rank(b));
 const others = projects.filter((p) => !(p.preview && p.demo));
 const current = careers[0];
+// 가장 오래된 경력의 시작 연월부터 빌드 시점까지의 햇수 (내림)
+const careerYears = (() => {
+  const [y, m] = careers[careers.length - 1].period.split(" ~ ")[0].split(".").map(Number);
+  const now = new Date();
+  return Math.floor((now.getFullYear() * 12 + now.getMonth() + 1 - (y * 12 + m)) / 12);
+})();
+const PREVIEW_COUNT = 4;
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const mainStack = ["Java", "Spring Boot", "React.js", "Vue.js", "Oracle", "AWS", "Docker"];
 
@@ -35,6 +42,24 @@ function Head({ no, label, title, desc }: { no: string; label: string; title: st
   );
 }
 
+function RepoCard({ p }: { p: (typeof projects)[number] }) {
+  return (
+    <article className="repo">
+      <div className="repo-top">
+        <span className="tag">{p.company}</span>
+        <span>{p.period}</span>
+      </div>
+      <h3>{p.title}</h3>
+      <p>{p.summary}</p>
+      <div className="chips">
+        {p.stack.slice(0, 6).map((s) => (
+          <SkillChip key={s} name={s} />
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -48,7 +73,6 @@ export default function Home() {
             <a href="#projects">대표 프로젝트</a>
             <a href="#all">전체 프로젝트</a>
             <a href="#skills">기술</a>
-            <a href="#career">경력</a>
           </nav>
           <div className="nav-right">
             <ThemeToggle />
@@ -94,7 +118,7 @@ export default function Home() {
               </dl>
               <div className="stats">
                 <div><b>{projects.length}</b><span>프로젝트</span></div>
-                <div><b>{careers.length}</b><span>경력 회사</span></div>
+                <div><b>{careerYears}년+</b><span>총 경력</span></div>
                 <div><b className="g">{featured.length}</b><span>상세 사례</span></div>
               </div>
             </aside>
@@ -147,24 +171,25 @@ export default function Home() {
         {/* 전체 프로젝트 */}
         <section id="all" className="section">
           <div className="wrap">
-            <Head no="02" label="Project index" title={`그 밖의 프로젝트 (${others.length})`} desc="보험·공공·커머스 도메인에서 수행한 프로젝트 목록입니다." />
+            <Head no="02" label="Project index" title={`그 밖의 프로젝트 (${others.length})`} desc="보험·커머스·기업 업무 시스템 도메인에서 수행한 프로젝트 목록입니다." />
             <div className="repo-grid">
-              {others.map((p) => (
-                <article key={p.title} className="repo">
-                  <div className="repo-top">
-                    <span className="tag">{p.company}</span>
-                    <span>{p.period}</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p>{p.summary}</p>
-                  <div className="chips">
-                    {p.stack.slice(0, 6).map((s) => (
-                      <SkillChip key={s} name={s} />
-                    ))}
-                  </div>
-                </article>
+              {others.slice(0, PREVIEW_COUNT).map((p) => (
+                <RepoCard key={p.title} p={p} />
               ))}
             </div>
+            {others.length > PREVIEW_COUNT && (
+              <details className="more">
+                <summary className="btn">
+                  <span className="when-closed">나머지 {others.length - PREVIEW_COUNT}개 프로젝트 전체 보기 ↓</span>
+                  <span className="when-open">접기 ↑</span>
+                </summary>
+                <div className="repo-grid">
+                  {others.slice(PREVIEW_COUNT).map((p) => (
+                    <RepoCard key={p.title} p={p} />
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
         </section>
 
@@ -186,28 +211,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="career" className="section">
-          <div className="wrap">
-            <Head no="04" label="Experience" title="경력" />
-            <ol className="timeline">
-              {careers.map((c, i) => (
-                <li key={c.company + c.period} className={`tl-item${i === 0 ? " now" : ""}`}>
-                  <time>{c.period}</time>
-                  <div>
-                    <b>{c.company}</b> <span>· {c.role}</span>
-                    <p>{c.work}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <section id="contact" className="section">
           <div className="wrap">
             <div className="contact-box">
               <div>
-                <div className="eyebrow">05 · Contact</div>
+                <div className="eyebrow">04 · Contact</div>
                 <dl className="contact-list">
                   <div><dt>E-mail</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
                   <div><dt>Phone</dt><dd><a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a></dd></div>
