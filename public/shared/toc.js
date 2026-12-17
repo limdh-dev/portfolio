@@ -11,7 +11,7 @@
     target.classList.add("toc-target");
     var subs = [].slice.call(target.querySelectorAll("[data-toc]")).map(function (e) {
       e.classList.add("toc-target");
-      return { el: e, id: e.id, tab: e.getAttribute("data-tab"), text: e.getAttribute("data-toc") };
+      return { el: e, id: e.id, tab: e.getAttribute("data-tab"), text: e.getAttribute("data-toc"), group: e.getAttribute("data-group") };
     });
     return { id: target.id, el: target, text: h.textContent.replace(/\s+/g, " ").trim(), subs: subs };
   });
@@ -28,7 +28,7 @@
       var n = i < 9 ? "0" + (i + 1) : String(i + 1);
       var t = it.text.replace(/^\d+\s*/, "");
       var sub = it.subs.length
-        ? '<ol class="toc-sub">' + it.subs.map(function (x) { return '<li><a href="#' + x.id + '" class="toc-sublink"><span></span></a></li>'; }).join("") + "</ol>"
+        ? '<ol class="toc-sub">' + it.subs.map(function (x, k) { var gl = x.group && (k === 0 || it.subs[k - 1].group !== x.group) ? '<li class="toc-group" aria-hidden="true">' + x.group + "</li>" : ""; return gl + '<li><a href="#' + x.id + '" class="toc-sublink"><span></span></a></li>'; }).join("") + "</ol>"
         : "";
       return "<li" + (sub ? ' class="has-sub"' : "") + '><a href="#' + it.id + '" class="toc-main"><i>' + n + "</i><span></span></a>" + sub + "</li>";
     }).join("") +
@@ -38,7 +38,7 @@
   var subLinks = [];
   items.forEach(function (it, i) {
     var ls = [].slice.call(links[i].parentNode.querySelectorAll("a.toc-sublink"));
-    ls.forEach(function (a, j) { a.lastChild.textContent = it.subs[j].text; subLinks.push({ a: a, sub: it.subs[j], parent: i }); });
+    ls.forEach(function (a, j) { a.lastChild.textContent = it.subs[j].text; if (it.subs[j].group) a.setAttribute("aria-label", it.subs[j].group + " " + it.subs[j].text); subLinks.push({ a: a, sub: it.subs[j], parent: i }); });
   });
 
   var home = document.createElement("a");
@@ -94,7 +94,7 @@
         scrollTo(instant || switched ? "instant" : "smooth");
         if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
         setTimeout(function () {
-          if (Math.abs(sub.el.getBoundingClientRect().top - 24) > 40) scrollTo("auto");
+          if (Math.abs(sub.el.getBoundingClientRect().top - (parseFloat(getComputedStyle(sub.el).scrollMarginTop) || 24)) > 40) scrollTo("auto");
           update();
         }, instant ? 400 : 900);
       });
