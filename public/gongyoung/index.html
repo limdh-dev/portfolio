@@ -201,21 +201,28 @@ body {
         <figure class="proc-fig" id="fig-apple"><figcaption>처리 순서</figcaption><a href="images/process/auth-apple.webp" target="_blank" rel="noopener"><img src="images/process/auth-apple.webp" width="1038" height="1299" style="--w:1038px" alt="Apple 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
+      <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID · 지문)">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
+        <p class="points">생체 정보는 서버로 보내지 않습니다. 앱이 기기에 저장해 둔 회원 식별값을 생체인증으로 꺼내 발급 시각과 함께 암호화해 보내고, 서버는 짧은 유효시간 안에서만 받아 비밀번호 검사만 생략한 채 일반 로그인과 같은 인증을 합니다.</p>
+        <figure class="proc-fig" id="fig-bio-register"><figcaption>등록 순서</figcaption><a href="images/process/auth-bio-register.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-register.webp" width="1028" height="1035" style="--w:1028px" alt="생체인증 로그인 등록 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-bio-login"><figcaption>로그인 순서</figcaption><a href="images/process/auth-bio-login.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-login.webp" width="1039" height="1001" style="--w:1039px" alt="생체인증 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
+      </div>
+
       <div class="row" id="proc-phone" data-toc="휴대폰 본인인증 (다날 · PASS)">
-        <h3 class="row-label"><span class="idx">04</span><span class="txt">휴대폰 본인인증 (다날 · PASS)</span></h3>
+        <h3 class="row-label"><span class="idx">05</span><span class="txt">휴대폰 본인인증 (다날 · PASS)</span></h3>
         <p class="points">다날 휴대폰 본인확인으로, PASS 인증도 여기에 포함됩니다. 성인인증 · e쿠폰 · 휴대폰 변경 · 비회원 구매 같은 요청 구분에 따라 결과 검증이 달라집니다.</p>
         <figure class="proc-fig" id="fig-phone"><figcaption>처리 순서</figcaption><a href="images/process/auth-phone.webp" target="_blank" rel="noopener"><img src="images/process/auth-phone.webp" width="1281" height="950" style="--w:1281px" alt="휴대폰 본인인증 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-verify"><figcaption>결과 검증</figcaption><a href="images/process/auth-verify.webp" target="_blank" rel="noopener"><img src="images/process/auth-verify.webp" width="1072" height="1279" style="--w:1072px" alt="본인인증 결과 검증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-ipin" data-toc="아이핀 본인인증 (서울신용평가)">
-        <h3 class="row-label"><span class="idx">05</span><span class="txt">아이핀 본인인증 (서울신용평가)</span></h3>
+        <h3 class="row-label"><span class="idx">06</span><span class="txt">아이핀 본인인증 (서울신용평가)</span></h3>
         <p class="points">1회용 요청키를 서버 세션에 저장해 두었다가 인증업체가 돌려준 결과와 대조합니다. 결과 검증은 휴대폰 인증과 같은 로직을 씁니다.</p>
         <figure class="proc-fig" id="fig-ipin"><figcaption>처리 순서</figcaption><a href="images/process/auth-ipin.webp" target="_blank" rel="noopener"><img src="images/process/auth-ipin.webp" width="1281" height="849" style="--w:1281px" alt="아이핀 본인인증 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-nonmember" data-toc="비회원 인증">
-        <h3 class="row-label"><span class="idx">06</span><span class="txt">비회원 인증</span></h3>
+        <h3 class="row-label"><span class="idx">07</span><span class="txt">비회원 인증</span></h3>
         <p class="points">비회원 구매 · 주문조회 때 휴대폰 또는 아이핀으로 인증하면 비회원 세션이 만들어지고, 그 세션으로 비회원 주문과 주문조회가 열립니다.</p>
         <figure class="proc-fig" id="fig-nonmember"><figcaption>처리 흐름</figcaption><a href="images/process/auth-nonmember.webp" target="_blank" rel="noopener"><img src="images/process/auth-nonmember.webp" width="857" height="1006" style="--w:857px" alt="비회원 인증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
