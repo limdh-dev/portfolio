@@ -29,7 +29,8 @@ export const profile = {
     "공통 설정·공통 함수·공통 팝업 등 재사용 가능한 공통 모듈을 다수 개발했습니다.",
     "Secure Coding 기준을 준수해 보안 취약점을 예방하고, 성능을 고려한 SQL을 작성합니다.",
   ],
-  email: "limdh7122@daum.net", // 공개하고 싶지 않다면 바꾸거나 지우세요
+  email: "limdh7122@daum.net",
+  phone: "010-7122-3048",
 };
 
 export const education = [

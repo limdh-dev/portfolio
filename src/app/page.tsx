@@ -203,7 +203,10 @@ export default function Home() {
             <div className="contact-box">
               <div>
                 <div className="eyebrow">05 · Contact</div>
-                <h2>{profile.email}</h2>
+                <dl className="contact-list">
+                  <div><dt>E-mail</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+                  <div><dt>Phone</dt><dd><a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a></dd></div>
+                </dl>
               </div>
               <a className="btn primary" href={`mailto:${profile.email}`}>메일 보내기</a>
             </div>
