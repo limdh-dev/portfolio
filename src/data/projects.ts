@@ -77,7 +77,7 @@ export const projects: Project[] = [
       "퍼널 이벤트 적재, Flyway 마이그레이션, 어드민 통계·로그인(자동로그인, 계정 잠금)·사이트별 권한 개발",
       "GitHub Actions 기반 dev·운영 배포 및 운영 절차 수행",
     ],
-    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions"],
+    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions", "Docker", "NCloud"],
     demo: `${base}/landing/`,
     preview: [
       `${base}/landing/showcase/01.webp`,

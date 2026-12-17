@@ -17,6 +17,7 @@ const badges: Record<string, [string, string]> = {
   nexacro: ["NX", "#0B5FA5"],
   websquare: ["WS", "#00897B"],
   emroframework: ["EM", "#1F4E8C"],
+  ncloud: ["NC", "#03A94D"],
 };
 const alias: Record<string, string> = { awsec2: "aws", reactjs: "react", vuejs: "vue" };
 
