@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const PER_SLIDE = 3;
+const PER_SLIDE = 2;
 const INTERVAL = 4000;
 
-/** 미리보기 이미지를 3장씩 묶어 자동으로 넘기는 캐러셀. 마우스를 올리거나 포커스하면 멈추고, 모션 줄이기 설정이면 자동 전환하지 않습니다. */
+/** 미리보기 이미지를 2장씩 묶어 자동으로 넘기는 캐러셀. 마우스를 올리거나 포커스하면 멈추고, 모션 줄이기 설정이면 자동 전환하지 않습니다. */
 export default function ProjectCarousel({ images, label }: { images: string[]; label: string }) {
   const slides: string[][] = [];
   for (let i = 0; i < images.length; i += PER_SLIDE) slides.push(images.slice(i, i + PER_SLIDE));
@@ -13,6 +13,7 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [zoom, setZoom] = useState<number | null>(null);
   const count = slides.length;
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
@@ -26,12 +27,30 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
   }, []);
 
   useEffect(() => {
-    if (paused || reduceMotion || count < 2) return;
+    if (paused || zoom !== null || reduceMotion || count < 2) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % count), INTERVAL);
     return () => clearInterval(t);
-  }, [paused, reduceMotion, count]);
+  }, [paused, zoom, reduceMotion, count]);
+
+  const total = images.length;
+  useEffect(() => {
+    if (zoom === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(null);
+      else if (e.key === "ArrowRight") setZoom((z) => (z === null ? z : (z + 1) % total));
+      else if (e.key === "ArrowLeft") setZoom((z) => (z === null ? z : (z - 1 + total) % total));
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [zoom, total]);
 
   return (
+    <>
     <div
       className="carousel"
       role="group"
@@ -45,9 +64,18 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
       <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {slides.map((group, si) => (
           <div className="carousel-slide" key={si} aria-hidden={si !== index}>
-            {group.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+            {group.map((src, gi) => (
+              <button
+                type="button"
+                key={src}
+                className="shot"
+                tabIndex={si === index ? 0 : -1}
+                aria-label="크게 보기"
+                onClick={() => setZoom(si * PER_SLIDE + gi)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" loading="lazy" decoding="async" />
+              </button>
             ))}
           </div>
         ))}
@@ -75,5 +103,44 @@ export default function ProjectCarousel({ images, label }: { images: string[]; l
         </>
       )}
     </div>
+    {zoom !== null && (
+      <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${label} 크게 보기`} onClick={() => setZoom(null)}>
+        <button type="button" className="lb-close" aria-label="닫기" onClick={() => setZoom(null)}>
+          ×
+        </button>
+        {total > 1 && (
+          <button
+            type="button"
+            className="lb-nav prev"
+            aria-label="이전 이미지"
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoom((zoom - 1 + total) % total);
+            }}
+          >
+            ‹
+          </button>
+        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={images[zoom]} alt="" onClick={(e) => e.stopPropagation()} />
+        {total > 1 && (
+          <button
+            type="button"
+            className="lb-nav next"
+            aria-label="다음 이미지"
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoom((zoom + 1) % total);
+            }}
+          >
+            ›
+          </button>
+        )}
+        <span className="lb-count mono">
+          {zoom + 1} / {total}
+        </span>
+      </div>
+    )}
+    </>
   );
 }

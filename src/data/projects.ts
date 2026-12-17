@@ -13,7 +13,7 @@ export type Project = {
   stack: string[];
   github?: string;
   demo?: string;
-  /** 메인 페이지 대표 프로젝트 슬라이드용 미리보기 이미지 (public 하위, 3장씩 한 장면) */
+  /** 메인 페이지 대표 프로젝트 슬라이드용 미리보기 이미지 (public 하위, 2장씩 한 장면) */
   preview?: string[];
 };
 
@@ -110,7 +110,6 @@ export const projects: Project[] = [
       `${base}/kvillage/images/07.jpg`,
       `${base}/kvillage/images/09.jpg`,
       `${base}/kvillage/images/10.jpg`,
-      `${base}/kvillage/images/11.jpg`,
     ],
   },
   {
@@ -192,7 +191,6 @@ export const projects: Project[] = [
       `${base}/gongyoung/images/06.jpg`,
       `${base}/gongyoung/images/07.jpg`,
       `${base}/gongyoung/images/08.jpg`,
-      `${base}/gongyoung/images/09.jpg`,
     ],
   },
   {
@@ -220,7 +218,6 @@ export const projects: Project[] = [
       `${base}/starbucks/images/06.jpg`,
       `${base}/starbucks/images/07.jpg`,
       `${base}/starbucks/images/08.jpg`,
-      `${base}/starbucks/images/09.jpg`,
     ],
   },
   {
@@ -247,7 +244,6 @@ export const projects: Project[] = [
       `${base}/blifecare/images/future-94.webp`,
       `${base}/blifecare/images/faq-list.webp`,
       `${base}/blifecare/images/faq-open.webp`,
-      `${base}/blifecare/images/notice.webp`,
     ],
   },
   {
