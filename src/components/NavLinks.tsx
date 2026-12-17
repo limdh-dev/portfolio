@@ -19,7 +19,10 @@ export default function NavLinks() {
     const visible = new Set<string>();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id));
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
         // 화면 위쪽에 있는 섹션부터 우선
         const first = els.find((el) => visible.has(el.id));
         setActive(first ? first.id : null);
