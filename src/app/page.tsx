@@ -63,6 +63,7 @@ function RepoCard({ p }: { p: (typeof projects)[number] }) {
         <span>{fmtPeriod(p.period)}</span>
       </div>
       <h3>{p.title}</h3>
+      <div className="client">고객사 · {p.client}</div>
       <p>{p.summary}</p>
       <div className="chips">
         {p.stack.slice(0, 6).map((s) => (
@@ -145,6 +146,7 @@ export default function Home() {
                       <span>{fmtPeriod(p.period)}</span>
                     </div>
                     <h3>{p.title}</h3>
+                    <div className="client">고객사 · {p.client}</div>
                     <p className="meta">{p.role}</p>
                     <p className="summary">{p.summary}</p>
                     <ul>
