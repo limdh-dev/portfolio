@@ -1,8 +1,8 @@
-// 메인 페이지 대표 프로젝트용 '쇼케이스' 합성 이미지 생성기 (브랜드 색 배경 + 기울어진 폰 프레임).
+// 메인 페이지 대표 프로젝트용 '쇼케이스' 합성 이미지 생성기 (브랜드 색 배경 + 기울어진 iPhone Pro Max 프레임).
 // 사용: node scripts/make-showcase.mjs   (playwright 필요: 전역 설치본 사용, sharp는 프로젝트 의존성)
 // 결과: public/<프로젝트>/showcase/01~04.webp (1600x1000)
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 const require = createRequire(import.meta.url);
@@ -11,6 +11,10 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 const sharp = require("sharp");
 
 const ROOT = resolve("public");
+// 폰 프레임은 상세 페이지와 같은 공용 프레임(public/shared/device.css, iPhone Pro Max 비율)을 그대로 씁니다.
+const DEVICE_CSS = readFileSync(join(ROOT, "shared", "device.css"), "utf8");
+// 상태바가 없는 캡처(랜딩·NH농협손해보험·B-Lifecare)는 상세 페이지처럼 아일랜드 자리에 화면 상단색 상태바를 깝니다.
+const STATUSBAR = new Set(["landing", "nhfire", "blifecare"]);
 
 // 같은 역할(기능)의 화면끼리 한 장에 묶습니다. [라벨, 화면 목록, 배치]
 const projects = {
@@ -42,25 +46,31 @@ const layouts = {
   trio: [[0, 520, 560, -5, 740], [1, 800, 470, 0, 740], [2, 1080, 560, 5, 740]],
 };
 
-const html = (pj, gi, sizes) => {
+const html = (pj, gi, sizes, tops) => {
   const { ext, bgs, groups } = projects[pj];
   const [label, names, layout] = groups[gi];
+  const sb = STATUSBAR.has(pj);
+  const extra = sb ? 0.1415 : 0; // 상태바 영역(폭 대비)
   const phones = layouts[layout].map(([ii, x, y, r, h0], z) => {
-    let h = h0;
-    const ar = Math.min(1.1, Math.max(0.44, sizes[ii]));
-    const w = Math.min(Math.round(h * ar), 470); // 가로로 넓은 화면(웹뷰)은 폭을 제한
-    h = Math.round(w / ar);
+    const ar = Math.min(1.1, Math.max(0.44, sizes[ii])); // 가로로 넓은 화면(웹뷰)은 비율을 제한
+    const k = 0.958 / ar + 0.042 + extra; // 프레임 전체 높이 / 폭
+    const w = Math.min(Math.round(h0 / k), 480);
+    const h = Math.round(w * k);
     const src = `file://${ROOT}/${pj}/images/${names[ii]}.${ext}`;
     const zi = layout === "fan" && ii === 2 ? 5 : z;
-    return `<div class="phone" style="left:${x - w / 2 - 10}px;top:${y - h / 2 - 10}px;width:${w + 20}px;height:${h + 20}px;transform:rotate(${r}deg);z-index:${zi}"><img src="${src}"></div>`;
+    const bar = sb ? `<i class="statusbar" style="background:${tops[ii]}"></i>` : "";
+    return `<div class="device" style="--w:${w}px;left:${x - w / 2}px;top:${y - h / 2}px;transform:rotate(${r}deg);z-index:${zi}"><div class="bezel${sb ? " sb" : ""}">${bar}<img src="${src}" style="aspect-ratio:${ar};object-fit:cover;object-position:top"><i class="island"></i></div></div>`;
   }).join("");
   const light = [1].includes(gi) || (pj === "blifecare" && gi === 1);
-  return `<!doctype html><meta charset="utf-8"><style>
+  return `<!doctype html><meta charset="utf-8"><style>${DEVICE_CSS}
 *{margin:0;box-sizing:border-box}body{width:1600px;height:1000px;overflow:hidden;position:relative;background:${bgs[gi]};font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
 body::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;left:-250px;top:-300px;background:rgba(255,255,255,.10)}
 body::after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-200px;bottom:-320px;background:rgba(255,255,255,.08)}
-.phone{position:absolute;border-radius:54px;background:#101114;padding:10px;box-shadow:0 50px 90px rgba(0,0,0,.38),0 0 0 2px #2a2c31 inset,0 0 0 1px rgba(255,255,255,.08)}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px;display:block;background:#fff}
+.device{position:absolute}
+.device img{height:auto}
+.bezel.sb{padding-top:calc(var(--w) * .158)}
+.bezel.sb img{border-radius:0 0 calc(var(--w) * .134) calc(var(--w) * .134)}
+.statusbar{position:absolute;left:calc(var(--w) * .0165);right:calc(var(--w) * .0165);top:calc(var(--w) * .0165);height:calc(var(--w) * .1425);border-radius:calc(var(--w) * .134) calc(var(--w) * .134) 0 0}
 .tag{position:absolute;left:56px;top:52px;z-index:9;padding:12px 26px;border-radius:999px;font-size:30px;font-weight:700;letter-spacing:-.01em;background:${light ? "rgba(0,0,0,.78)" : "rgba(255,255,255,.92)"};color:${light ? "#fff" : "#111"};box-shadow:0 6px 18px rgba(0,0,0,.18)}
 </style><div class="tag">${label}</div>${phones}`;
 };
@@ -75,13 +85,17 @@ for (const pj of Object.keys(projects).filter((k) => !only || only.includes(k)))
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   for (let gi = 0; gi < groups.length; gi++) {
-    const sizes = [];
+    const sizes = [], tops = [];
     for (const n of groups[gi][1]) {
-      const m = await sharp(join(ROOT, pj, "images", `${n}.${ext}`)).metadata();
+      const img = sharp(join(ROOT, pj, "images", `${n}.${ext}`));
+      const m = await img.metadata();
       sizes.push(m.width / m.height);
+      // 화면 맨 윗줄의 평균색 = 상태바 색
+      const { data } = await img.clone().extract({ left: 0, top: 0, width: m.width, height: 2 }).resize(1, 1).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      tops.push(`rgb(${data[0]},${data[1]},${data[2]})`);
     }
     const f = join(tmpdir(), `sc-${pj}-${gi}.html`);
-    writeFileSync(f, html(pj, gi, sizes));
+    writeFileSync(f, html(pj, gi, sizes, tops));
     await page.goto("file://" + f);
     await page.waitForLoadState("load");
     await page.waitForTimeout(250);
