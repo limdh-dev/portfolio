@@ -33,7 +33,7 @@ const projects = {
     groups: [["메인 · 상품 탐색", ["01", "02", "03"], "fan"], ["결제 · 주문", ["04", "05", "06"], "trio"], ["주문 취소", ["07", "08", "09"], "fan"], ["취소 완료 · 주문 내역", ["11", "12", "13"], "trio"]] },
   blifecare: { ext: "webp",
     bgs: ["linear-gradient(135deg,#17A5BB,#0A5F6E)", "linear-gradient(135deg,#EEF5F6,#D5E2E6)", "linear-gradient(135deg,#0A8FA3,#064652)", "linear-gradient(135deg,#12262D,#1F4450)"],
-    groups: [["주행정보", ["drive", "drive-range"], "pair"], ["배터리 수명점수", ["score", "score-popup"], "pair2"], ["배터리 미래가치", ["future-97", "future-94"], "stagger"], ["고객지원 · 공지 · FAQ · 1:1문의", ["faq-list", "inquiry-form", "notice"], "fan"]] },
+    groups: [["주행정보", ["drive"], "pair"], ["배터리 수명점수", ["score", "score-popup"], "pair2"], ["배터리 미래가치", ["future-97", "future-94"], "stagger"], ["고객지원 · 공지 · FAQ · 1:1문의", ["faq-list", "inquiry-form", "notice"], "fan"]] },
   landing: { ext: "webp",
     bgs: ["linear-gradient(135deg,#3B7BF6,#1D4ED8)", "linear-gradient(135deg,#F3F6FB,#DCE3EE)", "linear-gradient(135deg,#1F6B45,#0F3D27)", "linear-gradient(135deg,#0F1F3D,#2453B8)"],
     groups: [["보장분석 랜딩 · 본인인증", ["mg-main", "mg-apply", "mg-verify"], "fan"], ["보장분석 결과 · 상세", ["mg-result", "mg-analysis", "mg-contract"], "trio"], ["법률비용보험 상담 랜딩", ["mp-gate", "mp-filled", "mp-main"], "fan"], ["지역 무료보험 · 상담 신청", ["ap-region", "ap-result", "ap-form"], "trio"]] },
