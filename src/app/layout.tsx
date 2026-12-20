@@ -32,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src="https://gc.zgo.at/count.js"
           strategy="afterInteractive"
         />
+        <Script src={`${base}/shared/analytics.js`} strategy="afterInteractive" />
       </body>
     </html>
   );
