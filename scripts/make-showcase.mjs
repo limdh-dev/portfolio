@@ -15,6 +15,8 @@ const ROOT = resolve("public");
 const DEVICE_CSS = readFileSync(join(ROOT, "shared", "device.css"), "utf8");
 // 상태바가 없는 캡처(랜딩·NH농협손해보험·B-Lifecare)는 상세 페이지처럼 아일랜드 자리에 화면 상단색 상태바를 깝니다.
 const STATUSBAR = new Set(["landing", "nhfire", "blifecare"]);
+// 가로폭 대비 세로가 짧은 웹뷰 캡처(B-Lifecare)는 폰 비율(약 0.46)로 맞추고, 화면 폭에 맞춰 위에 붙인 뒤 아래는 앱 배경색(어두운 회색)으로 채웁니다.
+const PHONE_FIT = new Set(["blifecare"]);
 
 // 같은 역할(기능)의 화면끼리 한 장에 묶습니다. [라벨, 화면 목록, 배치]
 const projects = {
@@ -52,14 +54,15 @@ const html = (pj, gi, sizes, tops) => {
   const sb = STATUSBAR.has(pj);
   const extra = sb ? 0.1415 : 0; // 상태바 영역(폭 대비)
   const phones = layouts[layout].map(([ii, x, y, r, h0], z) => {
-    const ar = Math.min(1.1, Math.max(0.44, sizes[ii])); // 가로로 넓은 화면(웹뷰)은 비율을 제한
+    const fit = PHONE_FIT.has(pj);
+    const ar = fit ? 0.462 : Math.min(1.1, Math.max(0.44, sizes[ii])); // 가로로 넓은 화면(웹뷰)은 비율을 제한
     const k = 0.958 / ar + 0.042 + extra; // 프레임 전체 높이 / 폭
     const w = Math.min(Math.round(h0 / k), 480);
     const h = Math.round(w * k);
     const src = `file://${ROOT}/${pj}/images/${names[ii]}.${ext}`;
     const zi = layout === "fan" && ii === 2 ? 5 : z;
     const bar = sb ? `<i class="statusbar" style="background:${tops[ii]}"></i>` : "";
-    return `<div class="device" style="--w:${w}px;left:${x - w / 2}px;top:${y - h / 2}px;transform:rotate(${r}deg);z-index:${zi}"><div class="bezel${sb ? " sb" : ""}">${bar}<img src="${src}" style="aspect-ratio:${ar};object-fit:cover;object-position:top"><i class="island"></i></div></div>`;
+    return `<div class="device" style="--w:${w}px;left:${x - w / 2}px;top:${y - h / 2}px;transform:rotate(${r}deg);z-index:${zi}"><div class="bezel${sb ? " sb" : ""}">${bar}<img src="${src}" style="aspect-ratio:${ar};object-fit:${fit ? "contain" : "cover"};object-position:top;background:${fit ? "#202020" : "#fff"}"><i class="island"></i></div></div>`;
   }).join("");
   const light = [1].includes(gi) || (pj === "blifecare" && gi === 1);
   return `<!doctype html><meta charset="utf-8"><style>${DEVICE_CSS}
