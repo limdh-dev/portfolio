@@ -76,7 +76,7 @@
   var pinned = null;
   // 대분류 항목을 직접 누르면 부드럽게 스크롤되는 동안 지나가는 섹션을 따라 하위 메뉴가 닫혔다 열리지 않도록,
   // 도착할 때까지 누른 항목을 현재 항목으로 고정합니다.
-  var pinnedMain = null, pinTimer = 0;
+  var pinnedMain = null, pinTimer = 0, fixTimer = 0; // fixTimer: 도착 위치 보정(사용자가 스크롤하면 취소)
   function releaseMain() { clearTimeout(pinTimer); window.removeEventListener("scrollend", releaseMain); if (pinnedMain !== null) { pinnedMain = null; update(); } }
   function goSub(sub, instant) {
     pinned = sub;
@@ -93,7 +93,8 @@
       requestAnimationFrame(function () {
         scrollTo(instant || switched ? "instant" : "smooth");
         if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
-        setTimeout(function () {
+        clearTimeout(fixTimer);
+        fixTimer = setTimeout(function () {
           if (Math.abs(sub.el.getBoundingClientRect().top - (parseFloat(getComputedStyle(sub.el).scrollMarginTop) || 24)) > 40) scrollTo("auto");
           update();
         }, instant ? 400 : 900);
@@ -117,7 +118,8 @@
       if ("onscrollend" in window) window.addEventListener("scrollend", releaseMain, { once: true });
       pinTimer = setTimeout(releaseMain, 1800);
       // 지연 로딩 이미지 때문에 도착 위치가 어긋나면 한 번 바로잡습니다.
-      setTimeout(function () {
+      clearTimeout(fixTimer);
+      fixTimer = setTimeout(function () {
         var t = items[i].el;
         if (Math.abs(t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 24)) > 40) t.scrollIntoView({ behavior: "instant", block: "start" });
         update();
@@ -154,7 +156,7 @@
     subLinks.forEach(function (o) { o.a.classList.toggle("on", o === curSub); });
   }
   // 사용자가 직접 스크롤하면 고정을 풀고 위치에 맞춰 다시 표시합니다.
-  function unpin() { releaseMain(); if (pinned) { pinned = null; update(); } }
+  function unpin() { clearTimeout(fixTimer); releaseMain(); if (pinned) { pinned = null; update(); } }
   window.addEventListener("wheel", unpin, { passive: true });
   window.addEventListener("touchmove", unpin, { passive: true });
   window.addEventListener("keydown", function (e) { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) unpin(); });
