@@ -76,11 +76,30 @@
   var pinned = null;
   // 대분류 항목을 직접 누르면 부드럽게 스크롤되는 동안 지나가는 섹션을 따라 하위 메뉴가 닫혔다 열리지 않도록,
   // 도착할 때까지 누른 항목을 현재 항목으로 고정합니다.
-  var pinnedMain = null, pinTimer = 0, fixTimer = 0; // fixTimer: 도착 위치 보정(사용자가 스크롤하면 취소)
+  var pinnedMain = null, pinTimer = 0;
+  // 목차가 일으킨 스크롤인지 구분합니다. 그 밖의 스크롤(휠, 터치, 키보드, 스크롤바 끌기, 찾기 등)은 사용자 스크롤로 보고
+  // 고정을 풀고, 예정된 위치 보정도 취소합니다.
+  var prog = false, progTimer = 0, progEndTimer = 0, restY = 0, fixEl = null, fixForce = false;
+  function startProg() { prog = true; clearTimeout(progTimer); clearTimeout(progEndTimer); progTimer = setTimeout(function () { progEnd(true); }, 3000); }
+  // 스크롤이 끝나면(중간이 아니라 도착한 뒤에) 지연 로딩 등으로 어긋난 위치를 한 번 바로잡습니다.
+  function progEnd(arrived) {
+    clearTimeout(progTimer); clearTimeout(progEndTimer);
+    prog = false; restY = window.scrollY;
+    var el = fixEl; fixEl = null;
+    if (arrived && el) fixPos(el, fixForce); else update();
+  }
+  // 사용자가 이미 멀리 옮겼다면(주소로 바로 연 경우는 예외) 건드리지 않습니다.
+  function fixPos(el, force) {
+    var off = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 24);
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (Math.abs(off) > 8 && (force || Math.abs(off) < window.innerHeight) && !(atEnd && off > 0)) { startProg(); el.scrollIntoView({ behavior: "instant", block: "start" }); }
+    update();
+  }
   function releaseMain() { clearTimeout(pinTimer); window.removeEventListener("scrollend", releaseMain); if (pinnedMain !== null) { pinnedMain = null; update(); } }
   function goSub(sub, instant) {
     pinned = sub;
     loadImages(sub.el.parentNode).then(function () {
+      if (pinned !== sub) return; // 이미지를 기다리는 사이 사용자가 스크롤했거나 다른 항목을 눌렀으면 이동하지 않습니다.
       // 탭이 바뀌면 문서 높이가 달라져 현재 위치가 엉뚱한 곳(아래쪽 다른 섹션)이 될 수 있으므로,
       // 탭을 바꾼 경우에는 부드럽게 스크롤하지 않고 곧바로 대상 위치로 이동합니다.
       var switched = false;
@@ -88,16 +107,13 @@
         var r = document.getElementById(sub.tab);
         if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); switched = true; }
       }
-      function scrollTo(behavior) { sub.el.scrollIntoView({ behavior: behavior, block: "start" }); }
-      if (switched) scrollTo("instant");
+      startProg();
       requestAnimationFrame(function () {
-        scrollTo(instant || switched ? "instant" : "smooth");
+        if (pinned !== sub) return;
+        startProg();
+        fixEl = sub.el; fixForce = !!instant;
+        sub.el.scrollIntoView({ behavior: instant || switched ? "instant" : "smooth", block: "start" });
         if (history.replaceState) history.replaceState(null, "", "#" + sub.id);
-        clearTimeout(fixTimer);
-        fixTimer = setTimeout(function () {
-          if (Math.abs(sub.el.getBoundingClientRect().top - (parseFloat(getComputedStyle(sub.el).scrollMarginTop) || 24)) > 40) scrollTo("auto");
-          update();
-        }, instant ? 400 : 900);
       });
     });
   }
@@ -117,13 +133,9 @@
       update();
       if ("onscrollend" in window) window.addEventListener("scrollend", releaseMain, { once: true });
       pinTimer = setTimeout(releaseMain, 1800);
-      // 지연 로딩 이미지 때문에 도착 위치가 어긋나면 한 번 바로잡습니다.
-      clearTimeout(fixTimer);
-      fixTimer = setTimeout(function () {
-        var t = items[i].el;
-        if (Math.abs(t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 24)) > 40) t.scrollIntoView({ behavior: "instant", block: "start" });
-        update();
-      }, 1500);
+      // 도착한 뒤 위치가 어긋나 있으면 한 번 바로잡습니다.
+      startProg();
+      fixEl = items[i].el; fixForce = false;
     });
   });
   subLinks.forEach(function (o) {
@@ -133,7 +145,10 @@
   // 주소에 #fig-… 가 있으면 해당 탭을 열고 이동
   var hashSub = subLinks.filter(function (o) { return "#" + o.sub.id === location.hash; })[0];
   if (hashSub) {
-    var jump = function () { goSub(hashSub.sub, true); };
+    // 브라우저가 주소의 #위치로 직접 부드럽게 스크롤하며 이동을 덮어쓰지 않도록, 도착할 때까지 부드러운 스크롤을 끕니다.
+    var root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    var jump = function () { goSub(hashSub.sub, true); setTimeout(function () { root.style.scrollBehavior = ""; }, 1200); };
     if (document.readyState === "complete") jump(); else window.addEventListener("load", jump);
   }
   document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
@@ -156,11 +171,17 @@
     subLinks.forEach(function (o) { o.a.classList.toggle("on", o === curSub); });
   }
   // 사용자가 직접 스크롤하면 고정을 풀고 위치에 맞춰 다시 표시합니다.
-  function unpin() { clearTimeout(fixTimer); releaseMain(); if (pinned) { pinned = null; update(); } }
+  // 목차 이동이 아직 진행 중이면 그 자리에서 멈춰, 사용자가 스크롤한 방향이 바로 반영되게 합니다.
+  function unpin() { fixEl = null; if (prog) { window.scrollTo({ top: window.scrollY, behavior: "instant" }); progEnd(false); } releaseMain(); if (pinned) { pinned = null; update(); } }
   window.addEventListener("wheel", unpin, { passive: true });
   window.addEventListener("touchmove", unpin, { passive: true });
   window.addEventListener("keydown", function (e) { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) unpin(); });
-  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("scroll", function () {
+    if (prog) { if (!("onscrollend" in window)) { clearTimeout(progEndTimer); progEndTimer = setTimeout(function () { progEnd(true); }, 200); } }
+    else if (Math.abs(window.scrollY - restY) > 30 && (pinned || pinnedMain !== null)) unpin();
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("scrollend", function () { if (prog) progEnd(true); });
   window.addEventListener("resize", update);
   update();
 })();
