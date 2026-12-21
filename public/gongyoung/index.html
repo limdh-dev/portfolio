@@ -208,34 +208,28 @@ body {
       <h2 class="section-head">소셜 로그인 · 가입 프로세스</h2>
       <p class="section-lead">Facebook · Apple 로그인과 회원가입 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
-      <div class="row" id="proc-social" data-toc="소셜 로그인 · 간편가입 공통 흐름">
-        <h3 class="row-label"><span class="idx">01</span><span class="txt">소셜 로그인 · 간편가입 공통 흐름</span></h3>
-        <p class="points">Facebook · Apple 인증이 끝나면 같은 서버 흐름을 탑니다. 연동된 회원이면 비밀번호 검사만 생략하고 일반 로그인과 같은 인증을, 연동된 회원이 없으면 간편가입으로 이어집니다.</p>
-        <figure class="proc-fig" id="fig-social"><figcaption>공통 흐름</figcaption><a href="images/process/auth-social.webp" target="_blank" rel="noopener"><img src="images/process/auth-social.webp" width="1005" height="1402" style="--w:1005px" alt="소셜 로그인과 간편가입 공통 처리 흐름도" loading="lazy" decoding="async"></a></figure>
-      </div>
-
       <div class="row" id="proc-facebook" data-toc="Facebook 로그인">
-        <h3 class="row-label"><span class="idx">02</span><span class="txt">Facebook 로그인</span></h3>
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">Facebook 로그인</span></h3>
         <p class="points">앱은 네이티브 SDK, PC · 모바일 웹은 JS SDK로 로그인합니다. 화면마다 같은 이름의 콜백을 두고 공통 JS가 현재 화면의 콜백을 호출하도록 해서, 로그인 · 연동 추가 · 비밀번호 확인에 같은 모듈을 씁니다.</p>
         <figure class="proc-fig" id="fig-facebook"><figcaption>처리 순서</figcaption><a href="images/process/auth-facebook.webp" target="_blank" rel="noopener"><img src="images/process/auth-facebook.webp" width="1278" height="1247" style="--w:1278px" alt="Facebook 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-apple" data-toc="Apple 로그인">
-        <h3 class="row-label"><span class="idx">03</span><span class="txt">Apple 로그인</span></h3>
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">Apple 로그인</span></h3>
         <p class="points">서버에서 id_token의 서명을 검증하고, 인증 코드로 토큰을 발급받습니다. 발급받은 refresh_token은 서버 세션에 보관해 비밀번호 확인 같은 재인증에 씁니다.</p>
         <figure class="proc-fig" id="fig-apple"><figcaption>처리 순서</figcaption><a href="images/process/auth-apple.webp" target="_blank" rel="noopener"><img src="images/process/auth-apple.webp" width="1038" height="1299" style="--w:1038px" alt="Apple 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-apple-reauth"><figcaption>재인증 (refresh token)</figcaption><a href="images/process/auth-apple-reauth.webp" target="_blank" rel="noopener"><img src="images/process/auth-apple-reauth.webp" width="925" height="828" style="--w:925px" alt="Apple 재인증 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-link" data-toc="로그인 연동 관리">
-        <h3 class="row-label"><span class="idx">04</span><span class="txt">로그인 연동 관리</span></h3>
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">로그인 연동 관리</span></h3>
         <p class="points">설정 화면에서 Facebook · Apple 연동을 켜고 끕니다. 비밀번호 확인이 필요한 화면에서는 비밀번호 대신 소셜 재인증을 쓸 수 있습니다.</p>
         <figure class="proc-fig" id="fig-link-manage"><figcaption>연동 추가 · 해제</figcaption><a href="images/process/auth-link-manage.webp" target="_blank" rel="noopener"><img src="images/process/auth-link-manage.webp" width="1005" height="1052" style="--w:1005px" alt="로그인 연동 추가 · 해제 흐름도" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-link-pwcheck"><figcaption>비밀번호 확인을 소셜 재인증으로 대신하기</figcaption><a href="images/process/auth-link-pwcheck.webp" target="_blank" rel="noopener"><img src="images/process/auth-link-pwcheck.webp" width="612" height="770" style="--w:612px" alt="소셜 재인증으로 비밀번호 확인을 대신하는 흐름도" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-join" data-toc="회원가입 · 간편가입">
-        <h3 class="row-label"><span class="idx">05</span><span class="txt">회원가입 · 간편가입</span></h3>
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">회원가입 · 간편가입</span></h3>
         <p class="points">이메일 가입과 소셜 간편가입이 한 흐름으로 합쳐지고, 같은 이메일 · 휴대폰의 기존 회원이 있으면 기존 계정에 소셜을 연동합니다. 가입은 기간계 회원 API로 처리합니다.</p>
         <figure class="proc-fig" id="fig-join-flow"><figcaption>전체 흐름</figcaption><a href="images/process/auth-join-flow.webp" target="_blank" rel="noopener"><img src="images/process/auth-join-flow.webp" width="1051" height="1515" style="--w:1051px" alt="회원가입 · 간편가입 전체 흐름도" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-join-process"><figcaption>가입 처리</figcaption><a href="images/process/auth-join-process.webp" target="_blank" rel="noopener"><img src="images/process/auth-join-process.webp" width="739" height="1195" style="--w:739px" alt="회원가입 처리 흐름도" loading="lazy" decoding="async"></a></figure>
