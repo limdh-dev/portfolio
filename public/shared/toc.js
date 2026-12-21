@@ -108,12 +108,20 @@
   }
   links.forEach(function (a, i) {
     a.addEventListener("click", function () {
+      // 앞서 하위 항목을 눌러 고정돼 있던 선택을 풀어야 대분류 항목이 선택 상태로 바뀝니다.
+      pinned = null;
       clearTimeout(pinTimer);
       window.removeEventListener("scrollend", releaseMain);
       pinnedMain = i;
       update();
       if ("onscrollend" in window) window.addEventListener("scrollend", releaseMain, { once: true });
       pinTimer = setTimeout(releaseMain, 1800);
+      // 지연 로딩 이미지 때문에 도착 위치가 어긋나면 한 번 바로잡습니다.
+      setTimeout(function () {
+        var t = items[i].el;
+        if (Math.abs(t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 24)) > 40) t.scrollIntoView({ behavior: "instant", block: "start" });
+        update();
+      }, 1500);
     });
   });
   subLinks.forEach(function (o) {
