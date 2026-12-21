@@ -227,7 +227,7 @@ body {
       <div class="row" id="br-call" data-toc="함수 호출 규약">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">함수 호출 규약</span></h3>
         <ul class="points"><li>함수명 하나로 iOS · Android를 함께 호출합니다. iOS는 같은 이름의 메시지 핸들러, Android는 같은 이름의 인터페이스 메서드라서 화면 코드는 OS를 몰라도 됩니다.</li><li>페이로드는 항상 JSON 문자열로 넘기고, 호출마다 요청 ID를 붙여 네이티브가 중복 요청을 걸러낼 수 있게 했습니다.</li><li>콜백은 함수 참조 대신 전역 함수명 문자열로 넘깁니다. 응답은 result와 나머지 필드(extras)로 나눠 전달해, 네이티브가 응답 필드를 늘려도 웹 규약은 그대로입니다.</li><li>화면은 일회용 전역 콜백을 등록하고 finally에서 지워 전역 오염과 중복 실행을 막습니다. iOS · Android 응답 형식 차이(true / "true" / "Y" / 1)는 웹 공통 모듈이 흡수합니다.</li></ul>
-        <figure class="proc-fig" id="fig-br-callback"><figcaption>호출과 콜백 왕복</figcaption><a href="images/bridge/br-callback.webp" target="_blank" rel="noopener"><img src="images/bridge/br-callback.webp" width="778" height="551" style="--w:778px" alt="화면 JS, AppBridge, Native 사이의 호출과 앱 콜백 왕복 시퀀스 다이어그램" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-br-callback"><figcaption>호출과 콜백 왕복</figcaption><a href="images/bridge/br-callback.webp" target="_blank" rel="noopener"><img src="images/bridge/br-callback.webp" width="778" height="460" style="--w:778px" alt="화면 JS, AppBridge, Native 사이의 호출과 앱 콜백 왕복 시퀀스 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
       <div class="row" id="br-fn" data-toc="브릿지 함수 목록">
         <h3 class="row-label"><span class="idx">03</span><span class="txt">브릿지 함수 목록</span></h3>
