@@ -183,21 +183,15 @@ body {
       <h2 class="section-head">로그인 · 세션 프로세스</h2>
       <p class="section-lead">직접 정리한 로그인과 세션 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
-      <div class="row" id="proc-overview" data-toc="전체 구성">
-        <h3 class="row-label"><span class="idx">01</span><span class="txt">전체 구성</span></h3>
-        <p class="points">PC · 모바일 웹과 하이브리드 앱이 같은 서버 로직을 쓰고, 접근 제어 → Controller → Service 순서로 처리합니다. 세션은 Redis, 회원 데이터는 Oracle, 가입과 휴면 조회는 기간계 회원 API, 소셜 · 본인인증은 외부 업체와 연동합니다.</p>
-        <figure class="proc-fig" id="fig-overview"><figcaption>구성도</figcaption><a href="images/process/auth-overview.webp" target="_blank" rel="noopener"><img src="images/process/auth-overview.webp" width="1180" height="575" style="--w:1180px" alt="로그인 · 인증 영역 전체 구성도" loading="lazy" decoding="async"></a></figure>
-      </div>
-
       <div class="row" id="proc-session" data-toc="Redis 토큰 로그인 세션">
-        <h3 class="row-label"><span class="idx">02</span><span class="txt">Redis 토큰 로그인 세션</span></h3>
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">Redis 토큰 로그인 세션</span></h3>
         <p class="points">로그인 세션을 DB가 아니라 Redis에 토큰 단위로 저장하고, 요청마다 쿠키의 암호화된 토큰으로 조회합니다. 짧은 시간 안의 반복 요청은 WAS 로컬 보관값을 써서 Redis 조회도 줄이고, 30분 동안 요청이 없으면 자동 로그아웃됩니다.</p>
         <figure class="proc-fig" id="fig-session-check"><figcaption>요청마다 세션 확인</figcaption><a href="images/process/auth-session-check.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-check.webp" width="1278" height="1110" style="--w:1278px" alt="요청마다 로그인 세션을 확인하는 처리 순서" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-session-save"><figcaption>로그인 저장 · 로그아웃</figcaption><a href="images/process/auth-session-save.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-save.webp" width="1028" height="801" style="--w:1028px" alt="로그인 성공 시 세션 저장과 로그아웃 처리 순서" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-login" data-toc="로그인 인증 처리">
-        <h3 class="row-label"><span class="idx">03</span><span class="txt">로그인 인증 처리</span></h3>
+        <h3 class="row-label"><span class="idx">02</span><span class="txt">로그인 인증 처리</span></h3>
         <p class="points">일반 · 자동 · 생체 · 소셜 로그인이 모두 같은 인증 로직을 탑니다. 입력값에 따라 비밀번호 검사를 생략할지만 달라지고, 활성 회원이 없으면 기간계 휴면 조회로 이어집니다.</p>
         <figure class="proc-fig" id="fig-login-core"><figcaption>처리 순서</figcaption><a href="images/process/auth-login-core.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-core.webp" width="1024" height="2027" style="--w:1024px" alt="로그인 인증 처리 흐름도" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-login-active"><figcaption>활성회원 로그인</figcaption><a href="images/process/auth-login-active.webp" target="_blank" rel="noopener"><img src="images/process/auth-login-active.webp" width="981" height="1110" style="--w:981px" alt="활성회원 로그인 처리 흐름도" loading="lazy" decoding="async"></a></figure>
@@ -206,13 +200,13 @@ body {
       </div>
 
       <div class="row" id="proc-autologin" data-toc="자동로그인 (앱)">
-        <h3 class="row-label"><span class="idx">04</span><span class="txt">자동로그인 (앱)</span></h3>
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">자동로그인 (앱)</span></h3>
         <p class="points">앱에 저장한 값을 서버가 2중 복호화해 회원과 일치하는지 확인한 뒤 비밀번호 검사 없이 로그인합니다.</p>
         <figure class="proc-fig" id="fig-autologin"><figcaption>설정과 검증</figcaption><a href="images/process/auth-autologin.webp" target="_blank" rel="noopener"><img src="images/process/auth-autologin.webp" width="1278" height="1398" style="--w:1278px" alt="자동로그인 설정과 검증 순서" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID · 지문)">
-        <h3 class="row-label"><span class="idx">05</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
         <p class="points">생체 정보는 서버로 보내지 않습니다. 앱이 기기에 저장해 둔 회원 식별값을 생체인증으로 꺼내 발급 시각과 함께 암호화해 보내고, 서버는 짧은 유효시간 안에서만 받아 비밀번호 검사만 생략한 채 일반 로그인과 같은 인증을 합니다.</p>
         <figure class="proc-fig" id="fig-bio-register"><figcaption>등록 순서</figcaption><a href="images/process/auth-bio-register.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-register.webp" width="1028" height="1035" style="--w:1028px" alt="생체인증 로그인 등록 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-bio-login"><figcaption>로그인 순서</figcaption><a href="images/process/auth-bio-login.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-login.webp" width="1039" height="1001" style="--w:1039px" alt="생체인증 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
