@@ -38,6 +38,8 @@
 }
 
 html { scroll-behavior: smooth; }
+/* 로고·맨 위로(#top)는 고정 헤더 높이만큼 덜 올라가지 않도록 페이지 맨 위(0)까지 올립니다. */
+#top { scroll-margin-top: 200px; }
 body {
   background: var(--bg);
   color: var(--text);

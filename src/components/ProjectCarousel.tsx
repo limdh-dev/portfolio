@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const PER_SLIDE = 1;
 const INTERVAL = 4000;
@@ -16,6 +16,10 @@ export default function ProjectCarousel({ images, label, priority = false }: { i
   const [reduceMotion, setReduceMotion] = useState(false);
   const [zoom, setZoom] = useState<number | null>(null);
   const count = slides.length;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const isOpen = zoom !== null;
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
 
@@ -34,10 +38,26 @@ export default function ProjectCarousel({ images, label, priority = false }: { i
   }, [paused, stopped, zoom, reduceMotion, count]);
 
   const total = images.length;
+  // 확대 보기를 열면 포커스를 창 안(닫기 버튼)으로 옮기고, 닫으면 연 버튼으로 돌려 줍니다.
+  useEffect(() => {
+    if (!isOpen) return;
+    openerRef.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => {
+      openerRef.current?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
   useEffect(() => {
     if (zoom === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoom(null);
+      if (e.key === "Tab") {
+        // Tab 키가 창 밖(뒤쪽 페이지)으로 나가지 않도록 창 안의 버튼끼리만 돌게 합니다.
+        const btns = [...(dialogRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
+        if (!btns.length) return;
+        const i = btns.indexOf(document.activeElement as HTMLButtonElement);
+        e.preventDefault();
+        btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+      } else if (e.key === "Escape") setZoom(null);
       else if (e.key === "ArrowRight") setZoom((z) => (z === null ? z : (z + 1) % total));
       else if (e.key === "ArrowLeft") setZoom((z) => (z === null ? z : (z - 1 + total) % total));
     };
@@ -116,8 +136,8 @@ export default function ProjectCarousel({ images, label, priority = false }: { i
       )}
     </div>
     {zoom !== null && (
-      <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${label} 크게 보기`} onClick={() => setZoom(null)}>
-        <button type="button" className="lb-close" aria-label="닫기" onClick={() => setZoom(null)}>
+      <div ref={dialogRef} className="lightbox" role="dialog" aria-modal="true" aria-label={`${label} 크게 보기`} onClick={() => setZoom(null)}>
+        <button ref={closeRef} type="button" className="lb-close" aria-label="닫기" onClick={() => setZoom(null)}>
           ×
         </button>
         {total > 1 && (
