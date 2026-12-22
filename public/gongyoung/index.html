@@ -101,9 +101,10 @@ body {
 .proc-fig:last-child { margin-bottom: 0; }
 .proc-fig figcaption { margin: 0 0 12px; color: var(--accent-dark); font-size: 14.5px; font-weight: 700; }
 .proc-fig .zoom-hint { display: inline-block; margin-left: 10px; color: #7A5A4E; font-size: 12.5px; font-weight: 600; }
+.proc-fig .scroll-hint { display: none; margin-left: 10px; color: #7A5A4E; font-size: 12.5px; font-weight: 600; }
 .proc-fig a { display: block; cursor: zoom-in; }
 .proc-fig img { display: block; margin: 0 auto; height: auto; width: min(100%, var(--w)); }
-@media (max-width: 760px) { .proc-fig img { width: max(100%, min(var(--w), 720px)); } }
+@media (max-width: 760px) { .proc-fig img { width: max(100%, min(var(--w), 720px)); } .proc-fig .scroll-hint { display: inline-block; } }
 .process-section .points { margin-bottom: 18px; }
 .viewer { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: rgba(30, 15, 12, .92); }
 .viewer.on { display: flex; }
@@ -284,7 +285,7 @@ body {
 </div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="다이어그램 크게 보기">
   <div class="viewer-bar"><b id="viewer-title"></b><button type="button" id="viewer-size">원본 크기</button><button type="button" id="viewer-close">닫기 (Esc)</button></div>
-  <div class="viewer-scroll" id="viewer-scroll"><img id="viewer-img" alt=""></div>
+  <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="다이어그램 (방향키로 이동)"><img id="viewer-img" alt=""></div>
 </div>
 <script>
 (function () {
@@ -298,16 +299,21 @@ body {
     img.alt = thumb ? thumb.alt : "";
     img.style.setProperty("--nat", (thumb ? thumb.getAttribute("width") : 1600) + "px");
     title.textContent = cap;
-    v.classList.remove("full"); sizeBtn.textContent = "원본 크기";
+    // 좁은 화면은 너비에 맞추면 글자를 읽을 수 없으므로 원본 크기로 열고 밀어서 봅니다.
+    var full = window.matchMedia("(max-width: 760px)").matches;
+    v.classList.toggle("full", full); sizeBtn.textContent = full ? "화면 너비에 맞춤" : "원본 크기";
     v.classList.add("on"); document.body.style.overflow = "hidden";
-    scroller.scrollTop = 0;
+    scroller.scrollTop = 0; scroller.scrollLeft = 0;
     document.getElementById("viewer-close").focus();
   }
   function close() { v.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
   document.querySelectorAll(".proc-fig a").forEach(function (a) {
     var cap = a.parentNode.querySelector("figcaption");
     var row = a.closest(".row"), rowTitle = row ? row.querySelector(".txt").textContent : "";
-    if (cap) { var h = document.createElement("span"); h.className = "zoom-hint"; h.textContent = "눌러서 크게 보기"; cap.appendChild(h); }
+    if (cap) {
+      var h = document.createElement("span"); h.className = "zoom-hint"; h.textContent = "눌러서 크게 보기"; cap.appendChild(h);
+      var s = document.createElement("span"); s.className = "scroll-hint"; s.textContent = "좌우로 밀어서 보기"; cap.appendChild(s);
+    }
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -317,7 +323,16 @@ body {
   sizeBtn.addEventListener("click", function () { var f = v.classList.toggle("full"); sizeBtn.textContent = f ? "화면 너비에 맞춤" : "원본 크기"; });
   document.getElementById("viewer-close").addEventListener("click", close);
   v.addEventListener("click", function (e) { if (e.target === v || e.target === scroller) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && v.classList.contains("on")) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!v.classList.contains("on")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // Tab 키가 뒤쪽 페이지로 나가지 않도록 확대 보기 안에서만 돌게 합니다.
+    var items = [sizeBtn, document.getElementById("viewer-close"), scroller];
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
 })();
 </script>
 <script src="../shared/toc.js" data-sel=".section-head" data-accent="#ED2A35" defer></script>
