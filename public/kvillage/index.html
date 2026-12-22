@@ -12,7 +12,7 @@
 <style>
 :root {
   --accent: #FF6B1A;
-  --accent-dark: #C4520E;
+  --accent-dark: #A94408;
   --ink: #1B1C1F;
   --muted: #4A4B4E;
   --line: #E0DED9;
@@ -73,15 +73,6 @@ body {
 .section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 .section-lead a { color: var(--accent-dark); font-weight: 600; }
 
-/* feature cards */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
-.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
-.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
-.chip.off { background: #E6E4E0; color: #77787C; }
-
 /* task rows */
 .tasks { border-top: 1px solid var(--line); }
 .task { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -106,7 +97,7 @@ body {
 .row { margin-bottom: clamp(48px, 8vw, 68px); }
 .row:last-child { margin-bottom: 0; }
 .row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
-.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-dark); color: #fff; font-size: 13px; font-weight: 700; }
 .row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
 .pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
@@ -115,6 +106,8 @@ body {
 .shot .device { --w: min(340px, calc(100vw - 2 * clamp(22px, 8vw, 80px) - 2px)); }
 @media (min-width: 761px) { .shot .device { --w: 340px; } }
 .shot a { display: block; }
+.row-label + .pair { margin-top: 24px; }
+.proc-fig .scroll-hint { display: none; margin-left: 10px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
 .shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
 .notice { margin: 36px 0 0; padding: 14px 18px; background: #E9E7E3; border-radius: 10px; color: #4A4B4E; font-size: 13px; line-height: 1.7; }
 
@@ -176,6 +169,14 @@ body {
 @media (max-width: 760px) and (orientation: portrait) { .viewer-tip { display: block; } }
 @media (max-width: 760px) { .fnmap, .fn-group.wide ul { grid-template-columns: 1fr; } .fn-group.wide li:nth-child(2) { border-top: 1px solid #EFEDE9; } .viewer-bar { flex-wrap: wrap; } .viewer-bar b { flex-basis: 100%; order: -1; } }
 @media print { .viewer { display: none !important; } }
+/* 좁은 화면: 다이어그램은 읽을 수 있는 크기로 두고 옆으로 밀어 보며, 화면 캡처가 둘 이상인 줄은 2열로 놓습니다. */
+@media (max-width: 760px) {
+  .proc-fig img { width: max(100%, min(var(--w), 720px)); }
+  .proc-fig .scroll-hint { display: inline-block; }
+  .pair { gap: 24px 14px; }
+  .pair:has(.shot + .shot) .shot .device { --w: calc((100vw - 2 * clamp(22px, 8vw, 80px) - 16px) / 2); }
+  .shot figcaption { font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -193,9 +194,6 @@ body {
     <section class="section">
       <h2 class="section-head">프로젝트 소개</h2>
       <p class="section-lead">K2코리아 공식몰 K·VILLAGE의 PC·모바일 웹 쇼핑몰을 WKWebView 기반 하이브리드 앱으로 새로 구축했습니다. 웹 화면 안에서 위치정보·푸시 같은 Native 기능을 부르는 공통 인터페이스(AppBridge)와, 앱이 호출하는 REST API를 개발했습니다.</p>
-      <div class="features">
-        <div class="feature mine"><span class="chip">담당</span><h3>AppBridge 인터페이스</h3><p>WebView(JavaScript)에서 위치정보 · 푸시 등 Native 기능을 호출하는 공통 인터페이스</p></div><div class="feature mine"><span class="chip">담당</span><h3>REST API</h3><p>앱에서 호출하는 Spring Boot 기반 RESTful API</p></div><div class="feature mine"><span class="chip">담당</span><h3>API 표준화</h3><p>JSON 스펙 · 인증 · 공통 예외 응답 포맷</p></div>
-      </div>
     </section>
 
     <section class="section">
@@ -221,12 +219,12 @@ body {
       <p class="section-lead">WebView 안의 웹 화면이 Native 기능을 부르고 결과를 돌려받는 구조입니다.</p>
       <div class="row" id="br-overview" data-toc="전체 구조">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">전체 구조</span></h3>
-        <ul class="points"><li>웹과 앱은 세 갈래로 통신합니다. ① JS 브릿지(같은 기기 안에서 호출과 콜백) ② User-Agent(모든 요청에 앱 여부 · 버전 · 기기 정보를 실어 전달) ③ REST API(네이티브가 서버를 직접 호출, 웹 화면은 AJAX로 호출)</li></ul>
+        <ul class="points"><li>웹과 앱은 세 갈래로 통신합니다. ① JS 브릿지(같은 기기 안에서 호출과 콜백) ② User-Agent(모든 요청에 앱 여부 · 버전 · 기기 정보를 실어 전달) ③ REST API(3-1 네이티브가 서버를 직접 호출, 3-2 웹 화면이 AJAX로 호출)</li></ul>
         <figure class="proc-fig" id="fig-br-overview"><figcaption>통신 채널 세 가지</figcaption><a href="images/bridge/br-overview.webp" target="_blank" rel="noopener"><img src="images/bridge/br-overview.webp" width="1200" height="796" style="--w:1200px" alt="Native 앱, WebView 웹 화면, 서버 세 영역과 JS 브릿지 · User-Agent · REST API 세 통신 채널 구성도" loading="lazy" decoding="async"></a></figure>
       </div>
       <div class="row" id="br-call" data-toc="함수 호출 규약">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">함수 호출 규약</span></h3>
-        <ul class="points"><li>함수명 하나로 iOS · Android를 함께 호출합니다. iOS는 같은 이름의 메시지 핸들러, Android는 같은 이름의 인터페이스 메서드라서 화면 코드는 OS를 몰라도 됩니다.</li><li>페이로드는 항상 JSON 문자열로 넘기고, 호출마다 요청 ID를 붙여 네이티브가 중복 요청을 걸러낼 수 있게 했습니다.</li><li>콜백은 함수 참조 대신 전역 함수명 문자열로 넘깁니다. 응답은 result와 나머지 필드(extras)로 나눠 전달해, 네이티브가 응답 필드를 늘려도 웹 규약은 그대로입니다.</li><li>화면은 일회용 전역 콜백을 등록하고 finally에서 지워 전역 오염과 중복 실행을 막습니다. iOS · Android 응답 형식 차이(true / "true" / "Y" / 1)는 웹 공통 모듈이 흡수합니다.</li></ul>
+        <ul class="points"><li>함수명 하나로 iOS · Android를 함께 호출합니다. iOS는 같은 이름의 메시지 핸들러, Android는 같은 이름의 인터페이스 메서드라서 화면 코드는 OS를 몰라도 됩니다.</li><li>페이로드는 항상 JSON 문자열로 넘기고, 호출마다 요청 ID를 붙여 네이티브가 중복 요청을 걸러낼 수 있게 했습니다.</li><li>콜백은 함수 참조 대신 전역 함수명 문자열로 넘깁니다. 응답은 result와 나머지 필드(extras)로 나눠 전달해, 네이티브가 응답 필드를 늘려도 웹 규약은 그대로입니다.</li><li>iOS · Android 응답 형식 차이(true / "true" / "Y" / 1)는 웹 공통 모듈이 흡수합니다.</li></ul>
         <figure class="proc-fig" id="fig-br-callback"><figcaption>호출과 콜백 왕복</figcaption><a href="images/bridge/br-callback.webp" target="_blank" rel="noopener"><img src="images/bridge/br-callback.webp" width="778" height="460" style="--w:778px" alt="화면 JS, AppBridge, Native 사이의 호출과 앱 콜백 왕복 시퀀스 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
       <div class="row" id="br-fn" data-toc="브릿지 함수 목록">
@@ -255,11 +253,10 @@ body {
 
     <section class="section">
       <h2 class="section-head">개발 화면</h2>
-      <p class="section-lead">앱 화면입니다. 설정·권한 화면(05~08)은 AppBridge로 Native 기능을 호출한 결과입니다. 화면을 누르면 크게 볼 수 있습니다.</p>
+      <p class="section-lead">앱 화면입니다. 01~05 화면은 App-Web RESTful API 호출로 데이터를 연동하며, 설정·권한 화면(05~08)은 AppBridge로 Native 기능을 호출한 결과입니다. 화면을 누르면 크게 볼 수 있습니다.</p>
 
       <div class="row" id="row-01" data-toc="앱 인트로">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">앱 인트로</span></h3>
-        <ul class="points"><li>App-Web RESTful API 호출로 데이터 연동 처리</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/07.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/07.jpg" alt="K.VILLAGE 앱 인트로 배너" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>인트로 배너</figcaption></figure>
         </div>
@@ -267,7 +264,6 @@ body {
 
       <div class="row" id="row-02" data-toc="온보딩 — 레저 소개 &amp; 카테고리">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">온보딩 — 레저 소개 &amp; 카테고리</span></h3>
-        <ul class="points"><li>App-Web RESTful API 호출로 데이터 연동 처리</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/02.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="440" height="955" src="images/02.jpg" alt="K.VILLAGE 앱 온보딩 인트로" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>온보딩 인트로</figcaption></figure>
           <figure class="shot"><a href="images/03.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/03.jpg" alt="K.VILLAGE 앱 카테고리 소개" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>카테고리 소개</figcaption></figure>
@@ -276,7 +272,6 @@ body {
 
       <div class="row" id="row-03" data-toc="온보딩 — 콘텐츠 탐색 &amp; 이벤트 혜택">
         <h3 class="row-label"><span class="idx">03</span><span class="txt">온보딩 — 콘텐츠 탐색 &amp; 이벤트 혜택</span></h3>
-        <ul class="points"><li>App-Web RESTful API 호출로 데이터 연동 처리</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/04.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/04.jpg" alt="K.VILLAGE 앱 콘텐츠 탐색" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>콘텐츠 탐색</figcaption></figure>
           <figure class="shot"><a href="images/05.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/05.jpg" alt="K.VILLAGE 앱 이벤트 혜택" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>이벤트 혜택</figcaption></figure>
@@ -285,7 +280,6 @@ body {
 
       <div class="row" id="row-04" data-toc="온보딩 완료 &amp; 메인 홈">
         <h3 class="row-label"><span class="idx">04</span><span class="txt">온보딩 완료 &amp; 메인 홈</span></h3>
-        <ul class="points"><li>App-Web RESTful API 호출로 데이터 연동 처리</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/06.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="440" height="955" src="images/06.jpg" alt="K.VILLAGE 앱 온보딩 완료" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>온보딩 완료</figcaption></figure>
           <figure class="shot"><a href="images/01.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/01.jpg" alt="K.VILLAGE 앱 메인 홈" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>메인 홈</figcaption></figure>
@@ -294,7 +288,7 @@ body {
 
       <div class="row" id="row-05" data-toc="설정 인트로 &amp; PUSH 알림 설정">
         <h3 class="row-label"><span class="idx">05</span><span class="txt">설정 인트로 &amp; PUSH 알림 설정</span></h3>
-        <ul class="points"><li>App-Web RESTful API 호출로 데이터 연동 처리</li><li>푸시 알림 수신 설정</li></ul>
+        <ul class="points"><li>푸시 알림 수신 설정</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/08.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/08.jpg" alt="K.VILLAGE 앱 설정 인트로" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>설정 인트로</figcaption></figure>
           <figure class="shot"><a href="images/09.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="520" height="1129" src="images/09.jpg" alt="K.VILLAGE 앱 PUSH 알림 설정" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>PUSH 알림 설정</figcaption></figure>
@@ -332,7 +326,7 @@ body {
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="다이어그램 크게 보기">
   <div class="viewer-bar"><b id="viewer-title"></b><div class="viewer-zoom" role="group" aria-label="보기 크기"><button type="button" data-z="fit">맞춤</button><button type="button" data-z="mid" class="only-m">크게</button><button type="button" data-z="full">원본</button></div><button type="button" id="viewer-close">닫기 (Esc)</button></div>
   <p class="viewer-tip">가로로 돌리거나 두 손가락으로 벌리면 더 크게 볼 수 있어요.</p>
-  <div class="viewer-scroll" id="viewer-scroll"><img id="viewer-img" alt=""></div>
+  <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="다이어그램 (방향키로 이동)"><img id="viewer-img" alt=""></div>
 </div>
 <script>
 (function () {
@@ -355,16 +349,27 @@ body {
   }
   function close() { v.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
   document.querySelectorAll(".proc-fig a").forEach(function (a) {
-    var cap = a.parentNode.querySelector("figcaption");
-    a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a, cap ? cap.textContent.trim() : ""); });
+    var cap = a.parentNode.querySelector("figcaption"), name = cap ? cap.textContent.trim() : "";
+    if (cap) { var h = document.createElement("span"); h.className = "scroll-hint"; h.textContent = "좌우로 밀어서 보기"; cap.appendChild(h); }
+    a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a, name); });
   });
   zoomBtns.forEach(function (b) { b.addEventListener("click", function () { setZoom(b.getAttribute("data-z")); }); });
   document.getElementById("viewer-close").addEventListener("click", close);
   v.addEventListener("click", function (e) { if (e.target === v || e.target === scroller) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && v.classList.contains("on")) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!v.classList.contains("on")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // Tab 키가 뒤쪽 페이지로 나가지 않도록 확대 보기 안에서만 돌게 합니다.
+    var items = [].slice.call(v.querySelectorAll("button, #viewer-scroll")).filter(function (el) { return el.offsetParent !== null; });
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    if (i < 0) i = e.shiftKey ? 0 : -1;
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
 })();
 </script>
-<script src="../shared/toc.js" data-sel=".section-head" data-accent="#FF6B1A" defer></script>
+<script src="../shared/toc.js" data-sel=".section-head" data-accent="#A94408" defer></script>
 <script data-goatcounter="https://limdohyun.goatcounter.com/count" src="https://gc.zgo.at/count.js" async></script>
 <script src="../shared/analytics.js" defer></script>
 </body>
