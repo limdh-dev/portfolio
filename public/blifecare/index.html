@@ -89,12 +89,6 @@ body {
 .task-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 
 /* cases */
-.cases { display: grid; gap: 14px; }
-.case { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
-.case h3 { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
-.case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 8px 14px; font-size: 14.5px; line-height: 1.7; }
-.case dt { color: var(--accent-dark); font-weight: 700; }
-.case dd { margin: 0; color: var(--muted); }
 
 /* diagrams */
 .proc-fig { margin: 0 0 20px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
@@ -120,8 +114,6 @@ body {
 @media (max-width: 760px) {
   .task { flex-direction: column; gap: 8px; }
   .task-title { width: auto; }
-  .case dl { grid-template-columns: 1fr; gap: 2px; }
-  .case dd { margin-bottom: 10px; }
 }
 .viewer { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: rgba(9, 24, 30, .93); }
 .viewer.on { display: flex; }
@@ -199,39 +191,6 @@ body {
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-head">구현하면서 풀어낸 문제</h2>
-      <div class="cases">
-        <article class="case">
-          <h3>오래 탄 차와 새 차를 같은 기준으로 비교하지 않기</h3>
-          <dl>
-            <dt>문제</dt><dd>배터리 수명 관련 점수의 상위 %를 전체 차량 기준으로 계산하면, 사용 기간이 긴 차량이 구조적으로 불리해집니다.</dd>
-            <dt>해결</dt><dd>배터리 수명 관련 점수는 사용 기간이 비슷한 차량끼리만 모아 그 안에서 상위 %를 계산하고, 수명점수·스트레스 관리점수는 전체 차량 기준을 유지했습니다. 결과는 0~100으로 반올림해 표시합니다.</dd>
-          </dl>
-        </article>
-        <article class="case">
-          <h3>사회공헌지수 산출식 검증</h3>
-          <dl>
-            <dt>문제</dt><dd>고객사가 산출식 변경을 요청했는데, 변경식으로 계산한 값이 기존 값과 크게 어긋났습니다.</dd>
-            <dt>해결</dt><dd>결과값 차이를 추적해 차종 기준값 누락과 단위 환산 항목 누락, 두 가지 원인을 찾아냈습니다. 고객사와 산출식을 다시 검증해 최종식을 확정하고 반영했습니다.</dd>
-          </dl>
-        </article>
-        <article class="case">
-          <h3>점수별 추천 메시지 선택 규칙</h3>
-          <dl>
-            <dt>문제</dt><dd>점수·충전·주행 상태에 따라 해당하는 메시지와 팁이 여러 개일 수 있어, 화면에 무엇을 보여줄지 선택 기준이 필요했습니다.</dd>
-            <dt>해결</dt><dd>충전습관·운전습관마다 (메시지, 팁) 한 세트만 보여주도록 가장 나쁜 항목을 우선 선택하는 규칙을 정했습니다. 온도처럼 저온·고온이 모두 나쁜 항목은 같은 기준으로 변환해 같은 규칙을 적용했습니다.</dd>
-          </dl>
-        </article>
-        <article class="case">
-          <h3>주행가능거리 계산의 외부 API 전환</h3>
-          <dl>
-            <dt>문제</dt><dd>서버에서 계산하던 주행가능거리를 고객사가 별도 클라우드 API로 분리하면서, 계산 방식을 호출 방식으로 바꿔야 했습니다.</dd>
-            <dt>해결</dt><dd>서버가 차량별로 해당 API를 호출해 결과를 화면에 표시하도록 연동을 바꿨습니다.</dd>
-          </dl>
-        </article>
-      </div>
-    </section>
 
     <section class="section">
       <h2 class="section-head">데이터 흐름 · 산출 로직</h2>
