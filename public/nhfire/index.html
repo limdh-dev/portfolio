@@ -35,7 +35,7 @@ body {
 .cover {
   position: relative;
   padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
-  background: linear-gradient(150deg, #071431 0%, #0A2462 42%, #0B3E9E 78%, #0B4FC4 100%);
+  background: linear-gradient(150deg, #071431 0%, #0A2462 42%, #0B3E9E 78%, #0A45AB 100%);
   overflow: hidden;
 }
 .cover::before {
@@ -71,15 +71,6 @@ body {
 .section-head { margin: 0 0 22px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
 .section-lead { margin: -8px 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 .section-lead a { color: var(--accent-dark); font-weight: 600; }
-
-/* feature cards */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-.feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
-.feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
-.feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
-.chip.off { background: #E3E8F0; color: #5B6577; }
 
 /* task rows */
 .tasks { border-top: 1px solid var(--line); }
@@ -122,7 +113,6 @@ body {
 .wide a { display: block; }
 .wide img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 36px -22px rgba(17,24,39,.45); }
 .wide figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
-.features { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .shot figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
 .notice { margin: 36px 0 0; padding: 14px 18px; background: #E4EAF4; border-radius: 10px; color: #4B5563; font-size: 13px; line-height: 1.7; }
 
@@ -134,7 +124,23 @@ body {
   .case dl { grid-template-columns: 1fr; gap: 2px; }
   .case dd { margin-bottom: 10px; }
 }
-@media print { body, .page { background: #fff; } .device, .wide img { box-shadow: none; } }
+.viewer { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: rgba(6, 14, 34, .93); }
+.viewer.on { display: flex; }
+.viewer-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #fff; font-size: 14px; font-weight: 700; }
+.viewer-bar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-bar button { padding: 8px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-size: 13.5px; cursor: pointer; }
+.viewer-bar button:hover { background: rgba(255,255,255,.22); }
+.viewer-scroll { flex: 1; overflow: auto; padding: 0 16px 24px; text-align: center; -webkit-overflow-scrolling: touch; }
+.viewer-scroll img { display: block; margin: 0 auto; max-width: none; width: min(100%, var(--nat)); height: auto; background: #fff; border-radius: 8px; }
+.viewer.full .viewer-scroll img { width: var(--nat); }
+.shot a, .wide a { cursor: zoom-in; }
+/* 좁은 화면: 화면 캡처가 둘 이상인 줄은 2열로 놓습니다. */
+@media (max-width: 760px) {
+  .pair, .pair.trio { gap: 24px 14px; }
+  .pair:has(.shot + .shot) .shot .device, .pair.trio .shot .device { --w: calc((100vw - 2 * clamp(22px, 8vw, 80px) - 16px) / 2); }
+  .shot figcaption { font-size: 13px; }
+}
+@media print { body, .page { background: #fff; } .device, .wide img { box-shadow: none; } .viewer { display: none !important; } }
 </style>
 </head>
 <body>
@@ -152,9 +158,6 @@ body {
     <section class="section">
       <h2 class="section-head">프로젝트 소개</h2>
       <p class="section-lead">고객이 동의와 기본정보 입력만으로 자신의 보장 상태를 진단받고, 질병별 보장과 당사 · 타사 가입 현황을 한 곳에서 확인합니다.</p>
-      <div class="features">
-        <div class="feature mine"><span class="chip">담당</span><h3>셀프 보장분석</h3><p>고객이 직접 동의 · 기본정보를 입력하고 보장진단 · 보장상세 · 가입현황을 확인하는 서비스</p></div><div class="feature mine"><span class="chip">담당</span><h3>보장 분석 API</h3><p>종합점수 · 부족보장 3순위 산출, 당사 · 타사 가입현황 통합 조회</p></div><div class="feature mine"><span class="chip">담당</span><h3>분석 데이터 화면</h3><p>질병별(10종) 보장금액 등 분석 결과를 PC · 모바일 화면으로 제공</p></div><div class="feature mine"><span class="chip">담당</span><h3>ADMIN</h3><p>표준금액 · 보장그룹 · 담보코드 · 추천상품을 운영자가 직접 관리</p></div>
-      </div>
     </section>
 
     <section class="section">
@@ -224,6 +227,54 @@ body {
     </section>
   </main>
 </div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="viewer-bar"><b id="viewer-title"></b><button type="button" id="viewer-size">원본 크기</button><button type="button" id="viewer-close">닫기 (Esc)</button></div>
+  <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="이미지 (방향키로 이동)"><img id="viewer-img" alt=""></div>
+</div>
+<script>
+(function () {
+  var v = document.getElementById("viewer"), img = document.getElementById("viewer-img"),
+      scroller = document.getElementById("viewer-scroll"), title = document.getElementById("viewer-title"),
+      sizeBtn = document.getElementById("viewer-size"), last = null;
+  function open(a, cap, diagram) {
+    last = document.activeElement;
+    img.src = a.getAttribute("href");
+    var thumb = a.querySelector("img");
+    img.alt = thumb ? thumb.alt : "";
+    img.style.setProperty("--nat", (thumb ? Math.round(thumb.getAttribute("width") / 2) : 800) + "px");
+    title.textContent = cap;
+    // 좁은 화면은 너비에 맞추면 글자를 읽을 수 없으므로 원본 크기로 열고 밀어서 봅니다.
+    var full = diagram && window.matchMedia("(max-width: 760px)").matches;
+    v.classList.toggle("full", full); sizeBtn.textContent = full ? "화면 너비에 맞춤" : "원본 크기";
+    v.classList.add("on"); document.body.style.overflow = "hidden";
+    scroller.scrollTop = 0; scroller.scrollLeft = 0;
+    document.getElementById("viewer-close").focus();
+  }
+  function close() { v.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+  document.querySelectorAll(".shot a, .wide a").forEach(function (a) {
+    var fig = a.parentNode, cap = fig.querySelector("figcaption"), name = cap ? cap.textContent.trim() : "";
+    var diagram = fig.classList.contains("wide");
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      open(a, name, diagram);
+    });
+  });
+  sizeBtn.addEventListener("click", function () { var f = v.classList.toggle("full"); sizeBtn.textContent = f ? "화면 너비에 맞춤" : "원본 크기"; });
+  document.getElementById("viewer-close").addEventListener("click", close);
+  v.addEventListener("click", function (e) { if (e.target === v || e.target === scroller) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!v.classList.contains("on")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // Tab 키가 뒤쪽 페이지로 나가지 않도록 확대 보기 안에서만 돌게 합니다.
+    var items = [sizeBtn, document.getElementById("viewer-close"), scroller];
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
+})();
+</script>
 <script src="../shared/toc.js" data-sel=".section-head" data-accent="#0B4FC4" defer></script>
 <script data-goatcounter="https://limdohyun.goatcounter.com/count" src="https://gc.zgo.at/count.js" async></script>
 <script src="../shared/analytics.js" defer></script>
