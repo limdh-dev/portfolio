@@ -1,4 +1,5 @@
 import BackToTop from "@/components/BackToTop";
+import CopyButton from "@/components/CopyButton";
 import NavAutoHide from "@/components/NavAutoHide";
 import NavLinks from "@/components/NavLinks";
 import ProjectCarousel from "@/components/ProjectCarousel";
@@ -228,7 +229,10 @@ export default function Home() {
                   <div><dt>Phone</dt><dd><a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a></dd></div>
                 </dl>
               </div>
-              <a className="btn primary" href={`mailto:${profile.email}`}>메일 보내기</a>
+              <div className="contact-actions">
+                <CopyButton text={profile.email} label="주소 복사" />
+                <a className="btn primary" href={`mailto:${profile.email}`}>메일 보내기</a>
+              </div>
             </div>
           </div>
         </section>
