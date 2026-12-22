@@ -110,7 +110,7 @@ export const projects: Project[] = [
     role: "AppBridge 인터페이스, REST API 개발",
     summary: "PC/모바일 웹 쇼핑몰을 WKWebView 기반 하이브리드 앱으로 신규 구축했습니다.",
     highlights: [
-      "WebView(JavaScript)에서 위치정보·푸시·카메라 등 Native 기능을 호출하는 AppBridge 공통 인터페이스 설계·모듈화",
+      "WebView(JavaScript)에서 위치정보·푸시 등 Native 기능을 호출하는 AppBridge 공통 인터페이스 설계·모듈화",
       "App에서 호출하는 Spring Boot 기반 RESTful API 개발, JSON 스펙·인증·공통 예외 응답 포맷 표준화",
     ],
     stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis", "Git"],
