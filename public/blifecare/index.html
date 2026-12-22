@@ -35,7 +35,7 @@ body {
 .cover {
   position: relative;
   padding: clamp(36px, 7vw, 68px) clamp(22px, 8vw, 80px) clamp(44px, 8vw, 76px);
-  background: linear-gradient(150deg, #0D1B22 0%, #0F2E39 40%, #0A5566 78%, #0A6F80 100%);
+  background: linear-gradient(150deg, #0D1B22 0%, #0F2E39 40%, #0A4A59 78%, #0A5A68 100%);
   overflow: hidden;
 }
 .cover::before {
@@ -74,11 +74,12 @@ body {
 
 /* feature cards */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+@media (min-width: 761px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .feature { position: relative; padding: 20px 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .feature.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .feature h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
 .feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.chip { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--accent-dark); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
 .chip.off { background: #E3EAED; color: #5C7680; }
 
 /* task rows */
@@ -105,7 +106,7 @@ body {
 .row { margin-bottom: clamp(48px, 8vw, 68px); }
 .row:last-child { margin-bottom: 0; }
 .row-label { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
-.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+.row-label .idx { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-dark); color: #fff; font-size: 13px; font-weight: 700; }
 .row-label .txt { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .points { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
 .pair { display: flex; flex-wrap: wrap; gap: 36px 40px; justify-content: center; margin-bottom: 36px; }
@@ -122,7 +123,27 @@ body {
   .case dl { grid-template-columns: 1fr; gap: 2px; }
   .case dd { margin-bottom: 10px; }
 }
-@media print { body, .page { background: #fff; } .shot img { box-shadow: none; } }
+.viewer { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: rgba(9, 24, 30, .93); }
+.viewer.on { display: flex; }
+.viewer-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #fff; font-size: 14px; font-weight: 700; }
+.viewer-bar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-bar button { padding: 8px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-size: 13.5px; cursor: pointer; }
+.viewer-bar button:hover { background: rgba(255,255,255,.22); }
+.viewer-scroll { flex: 1; overflow: auto; padding: 0 16px 24px; text-align: center; -webkit-overflow-scrolling: touch; }
+.viewer-scroll img { display: block; margin: 0 auto; max-width: none; width: min(100%, var(--nat)); height: auto; background: #fff; border-radius: 8px; }
+.viewer.full .viewer-scroll img { width: var(--nat); }
+.proc-fig a, .shot a { cursor: zoom-in; }
+.proc-fig .scroll-hint { display: none; margin-left: 10px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+/* 좁은 화면: 다이어그램은 읽을 수 있는 크기로 두고 옆으로 밀어 보며, 화면 캡처가 둘 이상인 줄은 2열로 놓습니다. */
+@media (max-width: 760px) {
+  .proc-fig img { width: max(100%, var(--w)); }
+  .proc-fig .scroll-hint { display: inline-block; }
+  .pair { gap: 24px 14px; }
+  .pair:has(.shot + .shot) .shot { width: calc(50% - 7px); }
+  .shot img { border-radius: 12px; }
+  .shot figcaption { font-size: 13px; }
+}
+@media print { body, .page { background: #fff; } .shot img { box-shadow: none; } .viewer { display: none !important; } }
 </style>
 </head>
 <body>
@@ -145,8 +166,6 @@ body {
         <div class="feature mine"><span class="chip">담당</span><h3>배터리케어</h3><p>현재 용량·안전 상태·운전 습관을 분석해 배터리의 앞으로의 수명을 안내</p></div>
         <div class="feature mine"><span class="chip">일부 담당</span><h3>충전습관</h3><p>충전 패턴을 분석해 효율적인 충전 시간과 습관 안내</p></div>
         <div class="feature mine"><span class="chip">담당</span><h3>공지사항 · FAQ · 1:1문의</h3><p>공지 목록, 키워드 검색 FAQ, 첨부와 답변 알림이 있는 1:1문의</p></div>
-        <div class="feature"><span class="chip off">타 담당</span><h3>주변 충전소</h3><p>주변 충전소 위치와 급속·완속 정보</p></div>
-        <div class="feature"><span class="chip off">타 담당</span><h3>배터리 인증서</h3><p>중고차 거래용 배터리 평가 결과</p></div>
       </div>
     </section>
 
@@ -155,7 +174,7 @@ body {
       <div class="tasks">
         <div class="task">
           <h3 class="task-title">주행정보</h3>
-          <p class="task-desc">최근 주행(주행거리·시간·전비)과 직전 주행 대비 증감, 누적 주행 기록, 현재 주행가능거리, 자주 가는 장소별 왕복·편도 가능 여부, 최근 7일 전비 변화 그래프, 사회공헌지수(탄소배출·연료비 절감) 화면과 API</p>
+          <p class="task-desc">최근 주행(주행거리·시간·전비)과 직전 주행 대비 증감, 누적 주행 기록, 예상 주행가능거리, 자주 가는 장소별 왕복·편도 가능 여부, 최근 7일 전비 변화 그래프, 사회공헌지수(탄소배출·연료비 절감) 화면과 API</p>
         </div>
         <div class="task">
           <h3 class="task-title">배터리케어</h3>
@@ -227,7 +246,7 @@ body {
 
       <div class="row">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">주행정보</span></h3>
-        <ul class="points"><li>최근 주행의 주행거리·주행시간·전비와 직전 주행 대비 증감</li><li>누적 주행거리·시간, 평균 전비는 장치 장착 이후 기준으로 통일</li><li>현재 배터리 잔량 기준 총 주행가능거리</li></ul>
+        <ul class="points"><li>최근 주행의 주행거리·주행시간·전비와 직전 주행 대비 증감</li><li>누적 주행거리·시간, 평균 전비는 장치 장착 이후 기준으로 통일</li><li>현재 배터리 잔량 기준 예상 주행가능거리</li></ul>
         <div class="pair">
           <figure class="shot"><a href="images/drive.webp" target="_blank" rel="noopener"><img width="760" height="1068" src="images/drive.webp" alt="주행정보 화면: 최근 주행과 누적 기록" loading="lazy" decoding="async"></a><figcaption>최근 주행 · 누적 기록</figcaption></figure>
         </div>
@@ -261,7 +280,56 @@ body {
     </section>
   </main>
 </div>
-<script src="../shared/toc.js" data-sel=".section-head" data-accent="#0A8FA3" defer></script>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="viewer-bar"><b id="viewer-title"></b><button type="button" id="viewer-size">원본 크기</button><button type="button" id="viewer-close">닫기 (Esc)</button></div>
+  <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="이미지 (방향키로 이동)"><img id="viewer-img" alt=""></div>
+</div>
+<script>
+(function () {
+  var v = document.getElementById("viewer"), img = document.getElementById("viewer-img"),
+      scroller = document.getElementById("viewer-scroll"), title = document.getElementById("viewer-title"),
+      sizeBtn = document.getElementById("viewer-size"), last = null;
+  function open(a, cap, diagram) {
+    last = document.activeElement;
+    img.src = a.getAttribute("href");
+    var thumb = a.querySelector("img");
+    img.alt = thumb ? thumb.alt : "";
+    img.style.setProperty("--nat", (thumb ? Math.round(thumb.getAttribute("width") / 2) : 800) + "px");
+    title.textContent = cap;
+    // 좁은 화면은 너비에 맞추면 글자를 읽을 수 없으므로 원본 크기로 열고 밀어서 봅니다.
+    var full = diagram && window.matchMedia("(max-width: 760px)").matches;
+    v.classList.toggle("full", full); sizeBtn.textContent = full ? "화면 너비에 맞춤" : "원본 크기";
+    v.classList.add("on"); document.body.style.overflow = "hidden";
+    scroller.scrollTop = 0; scroller.scrollLeft = 0;
+    document.getElementById("viewer-close").focus();
+  }
+  function close() { v.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+  document.querySelectorAll(".proc-fig a, .shot a").forEach(function (a) {
+    var fig = a.parentNode, cap = fig.querySelector("figcaption"), name = cap ? cap.textContent.trim() : "";
+    var diagram = fig.classList.contains("proc-fig");
+    if (diagram && cap) { var h = document.createElement("span"); h.className = "scroll-hint"; h.textContent = "좌우로 밀어서 보기"; cap.appendChild(h); }
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      open(a, name, diagram);
+    });
+  });
+  sizeBtn.addEventListener("click", function () { var f = v.classList.toggle("full"); sizeBtn.textContent = f ? "화면 너비에 맞춤" : "원본 크기"; });
+  document.getElementById("viewer-close").addEventListener("click", close);
+  v.addEventListener("click", function (e) { if (e.target === v || e.target === scroller) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!v.classList.contains("on")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // Tab 키가 뒤쪽 페이지로 나가지 않도록 확대 보기 안에서만 돌게 합니다.
+    var items = [sizeBtn, document.getElementById("viewer-close"), scroller];
+    var i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  });
+})();
+</script>
+<script src="../shared/toc.js" data-sel=".section-head" data-accent="#0A6F80" defer></script>
 <script data-goatcounter="https://limdohyun.goatcounter.com/count" src="https://gc.zgo.at/count.js" async></script>
 <script src="../shared/analytics.js" defer></script>
 </body>
