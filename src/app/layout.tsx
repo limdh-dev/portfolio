@@ -12,7 +12,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: "임도현 | Java / Spring 백엔드 개발자",
-  description: "보험·커머스·공공 도메인의 웹·앱 서비스를 개발하고 운영해 온 백엔드 개발자 임도현의 포트폴리오",
+  description: "보험, 커머스, 공공 도메인의 웹과 앱 서비스를 개발하고 운영해 온 백엔드 개발자 임도현의 포트폴리오",
 };
 
 // 저장된 테마를 첫 렌더 전에 적용해 깜빡임을 막습니다.

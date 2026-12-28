@@ -48,7 +48,7 @@ function Head({ no, label, title, desc }: { no: string; label: string; title: st
   return (
     <div className="section-head">
       <div>
-        <div className="eyebrow">{no} · {label}</div>
+        <div className="eyebrow">{no} {label}</div>
         <h2>{title}</h2>
       </div>
       {desc && <p>{desc}</p>}
@@ -64,7 +64,7 @@ function RepoCard({ p }: { p: (typeof projects)[number] }) {
         <span>{fmtPeriod(p.period)}</span>
       </div>
       <h3>{p.title}</h3>
-      <div className="client">고객사 · {p.client}</div>
+      <div className="client">고객사: {p.client}</div>
       <p>{p.summary}</p>
       <div className="chips">
         {p.stack.slice(0, 6).map((s) => (
@@ -102,7 +102,7 @@ export default function Home() {
             </figure>
             <div className="hero-text">
               <div className="hero-id"><h1>{profile.name}</h1><span>{profile.role}</span></div>
-              <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ 현재 · {current.company} 재직 중</span>
+              <span className="badge">{current.period.replace(" ~ 진행중", "")} ~ 현재, {current.company} 재직 중</span>
               <ul className="strengths">
                 {profile.strengths.map((s) => (
                   <li key={s}>{s}</li>
@@ -117,7 +117,7 @@ export default function Home() {
 
             <aside className="profile-card band" aria-label="프로필 요약">
               <dl className="profile-rows">
-                <div><dt>주요 도메인</dt><dd>보험 · 커머스 · 기업 업무 시스템</dd></div>
+                <div><dt>주요 도메인</dt><dd>보험, 커머스, 기업 업무 시스템</dd></div>
                 <div><dt>학력</dt><dd>{education[0].school} {education[0].status}</dd></div>
               </dl>
               <div className="stats">
@@ -147,7 +147,7 @@ export default function Home() {
                       <span>{fmtPeriod(p.period)}</span>
                     </div>
                     <h3>{p.title}</h3>
-                    <div className="client">고객사 · {p.client}</div>
+                    <div className="client">고객사: {p.client}</div>
                     <p className="meta">{p.role}</p>
                     <p className="summary">{p.summary}</p>
                     <ul>
@@ -239,7 +239,7 @@ export default function Home() {
       </main>
       <footer className="footer">
         <div className="wrap footer-row">
-          <span>© {profile.name} · Portfolio</span>
+          <span>© {profile.name} Portfolio</span>
           <nav className="footer-links" aria-label="바로가기">
             <a href="#projects">대표 프로젝트</a>
             <a href="#all">그 밖의 프로젝트</a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공영쇼핑 리뉴얼 | 포트폴리오</title>
-<meta name="description" content="공영쇼핑 리뉴얼 프로젝트: 회원·로그인·본인인증 도메인 개발. Java, JSP, eGovFramework, Redis, Oracle.">
+<meta name="description" content="공영쇼핑 리뉴얼 프로젝트: 회원, 로그인, 본인인증 도메인 개발. Java, JSP, eGovFramework, Redis, Oracle.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../shared/pretendard.css">
 <link rel="stylesheet" href="../shared/toc.css">
@@ -144,10 +144,10 @@ body {
 <body>
 <div class="page">
   <header class="cover">
-    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사 · 공영쇼핑</span>
-    <p class="subtitle">회원 · 로그인 · 본인인증 담당</p>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>고객사: 공영쇼핑</span>
+    <p class="subtitle">회원, 로그인, 본인인증 담당</p>
     <h1 class="title">공영쇼핑 리뉴얼</h1>
-    <p class="lead">PC·모바일 쇼핑몰과 하이브리드 앱의 UI/UX와 프레임워크를 개편하는 리뉴얼 프로젝트에서, 회원·로그인·본인인증 영역을 맡았습니다.</p>
+    <p class="lead">PC와 모바일 쇼핑몰, 하이브리드 앱의 UI/UX와 프레임워크를 개편하는 리뉴얼 프로젝트에서, 회원, 로그인, 본인인증 영역을 맡았습니다.</p>
     <ul class="tech-tags"><li class="tech-tag">Java</li><li class="tech-tag">JSP</li><li class="tech-tag">eGovFramework</li><li class="tech-tag">Redis</li><li class="tech-tag">Oracle</li><li class="tech-tag">SVN</li></ul>
     <ul class="meta"><li><b>기간</b>2022.10 ~ 2023.05</li><li><b>소속</b>투비소프트</li><li><b>유형</b>리뉴얼 개발</li></ul>
   </header>
@@ -155,7 +155,7 @@ body {
   <main>
     <section class="section">
       <h2 class="section-head">프로젝트 소개</h2>
-      <p class="section-lead">공영쇼핑 PC·모바일 쇼핑몰과 하이브리드 앱을 새로 단장하는 프로젝트입니다. 그중 회원 가입과 로그인, 본인인증이 모이는 영역을 맡아 로그인 성능과 소셜 로그인, 인증 코드의 구조를 개선했습니다.</p>
+      <p class="section-lead">공영쇼핑 PC, 모바일 쇼핑몰과 하이브리드 앱을 새로 단장하는 프로젝트입니다. 그중 회원 가입과 로그인, 본인인증이 모이는 영역을 맡아 로그인 성능과 소셜 로그인, 인증 코드의 구조를 개선했습니다.</p>
     </section>
 
     <section class="section">
@@ -166,12 +166,12 @@ body {
           <p class="task-desc">Redis 기반 토큰 처리를 도입해 로그인 세션을 조회할 때마다 DB를 읽던 부하를 줄이고 응답 속도를 개선</p>
         </div>
         <div class="task">
-          <h3 class="task-title">소셜 로그인 · 간편가입</h3>
-          <p class="task-desc">Facebook · Apple 소셜 로그인과 간편가입을 신규 구축하고, 설정 화면에서 연동된 로그인을 관리하는 화면 개발</p>
+          <h3 class="task-title">소셜 로그인과 간편가입</h3>
+          <p class="task-desc">Facebook, Apple 소셜 로그인과 간편가입을 신규 구축하고, 설정 화면에서 연동된 로그인을 관리하는 화면 개발</p>
         </div>
         <div class="task">
           <h3 class="task-title">본인인증</h3>
-          <p class="task-desc">비회원 본인인증(PASS · 아이핀)을 공통 팝업으로 모듈화해 개선</p>
+          <p class="task-desc">비회원 본인인증(PASS, 아이핀)을 공통 팝업으로 모듈화해 개선</p>
         </div>
         <div class="task">
           <h3 class="task-title">구조 개선</h3>
@@ -181,14 +181,14 @@ body {
     </section>
 
     <section class="section process-section">
-      <h2 class="section-head">로그인 · 세션 프로세스</h2>
+      <h2 class="section-head">로그인과 세션 프로세스</h2>
       <p class="section-lead">직접 정리한 로그인과 세션 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
       <div class="row" id="proc-session" data-toc="Redis 토큰 로그인 세션">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">Redis 토큰 로그인 세션</span></h3>
         <p class="points">로그인 세션을 DB가 아니라 Redis에 토큰 단위로 저장하고, 요청마다 쿠키의 암호화된 토큰으로 조회합니다. 짧은 시간 안의 반복 요청은 WAS 로컬 보관값을 써서 Redis 조회도 줄이고, 30분 동안 요청이 없으면 자동 로그아웃됩니다.</p>
         <figure class="proc-fig" id="fig-session-check"><figcaption>요청마다 세션 확인</figcaption><a href="images/process/auth-session-check.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-check.webp" width="1278" height="1110" style="--w:1278px" alt="요청마다 로그인 세션을 확인하는 처리 순서" loading="lazy" decoding="async"></a></figure>
-        <figure class="proc-fig" id="fig-session-save"><figcaption>로그인 저장 · 로그아웃</figcaption><a href="images/process/auth-session-save.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-save.webp" width="1028" height="801" style="--w:1028px" alt="로그인 성공 시 세션 저장과 로그아웃 처리 순서" loading="lazy" decoding="async"></a></figure>
+        <figure class="proc-fig" id="fig-session-save"><figcaption>로그인 저장과 로그아웃</figcaption><a href="images/process/auth-session-save.webp" target="_blank" rel="noopener"><img src="images/process/auth-session-save.webp" width="1028" height="801" style="--w:1028px" alt="로그인 성공 시 세션 저장과 로그아웃 처리 순서" loading="lazy" decoding="async"></a></figure>
       </div>
 
       <div class="row" id="proc-autologin" data-toc="자동로그인 (앱)">
@@ -197,8 +197,8 @@ body {
         <figure class="proc-fig" id="fig-autologin"><figcaption>설정과 검증</figcaption><a href="images/process/auth-autologin.webp" target="_blank" rel="noopener"><img src="images/process/auth-autologin.webp" width="1278" height="1326" style="--w:1278px" alt="자동로그인 설정과 검증 순서" loading="lazy" decoding="async"></a></figure>
       </div>
 
-      <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID · 지문)">
-        <h3 class="row-label"><span class="idx">03</span><span class="txt">생체인증 로그인 (Face ID · 지문)</span></h3>
+      <div class="row" id="proc-bio" data-toc="생체인증 로그인 (Face ID, 지문)">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">생체인증 로그인 (Face ID, 지문)</span></h3>
         <p class="points">생체 정보는 서버로 보내지 않습니다. 앱이 기기에 저장해 둔 회원 식별값을 생체인증으로 꺼내 발급 시각과 함께 암호화해 보내고, 서버는 짧은 유효시간 안에서만 받아 비밀번호 검사만 생략한 채 일반 로그인과 같은 인증을 합니다.</p>
         <figure class="proc-fig" id="fig-bio-register"><figcaption>등록 순서</figcaption><a href="images/process/auth-bio-register.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-register.webp" width="1028" height="1035" style="--w:1028px" alt="생체인증 로그인 등록 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
         <figure class="proc-fig" id="fig-bio-login"><figcaption>로그인 순서</figcaption><a href="images/process/auth-bio-login.webp" target="_blank" rel="noopener"><img src="images/process/auth-bio-login.webp" width="1039" height="982" style="--w:1039px" alt="생체인증 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
@@ -207,11 +207,11 @@ body {
 
     <section class="section process-section">
       <h2 class="section-head">소셜 로그인 프로세스</h2>
-      <p class="section-lead">Facebook · Apple 로그인 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
+      <p class="section-lead">Facebook, Apple 로그인 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
       <div class="row" id="proc-facebook" data-toc="Facebook 로그인">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">Facebook 로그인</span></h3>
-        <p class="points">앱은 네이티브 SDK, PC · 모바일 웹은 JS SDK로 로그인합니다. 화면마다 같은 이름의 콜백을 두고 공통 JS가 현재 화면의 콜백을 호출하도록 해서, 로그인 · 연동 추가 · 비밀번호 확인에 같은 모듈을 씁니다.</p>
+        <p class="points">앱은 네이티브 SDK, PC와 모바일 웹은 JS SDK로 로그인합니다. 화면마다 같은 이름의 콜백을 두고 공통 JS가 현재 화면의 콜백을 호출하도록 해서, 로그인, 연동 추가, 비밀번호 확인에 같은 모듈을 씁니다.</p>
         <figure class="proc-fig" id="fig-facebook"><figcaption>처리 순서</figcaption><a href="images/process/auth-facebook.webp" target="_blank" rel="noopener"><img src="images/process/auth-facebook.webp" width="1278" height="757" style="--w:1278px" alt="Facebook 로그인 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
@@ -225,10 +225,10 @@ body {
 
     <section class="section process-section">
       <h2 class="section-head">본인인증 프로세스</h2>
-      <p class="section-lead">휴대폰 · 아이핀 본인인증 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
+      <p class="section-lead">휴대폰과 아이핀 본인인증 처리 흐름입니다. 이미지를 누르면 화면 안에서 크게 볼 수 있습니다.</p>
 
-      <div class="row" id="proc-phone" data-toc="휴대폰 본인인증 (다날 · PASS)">
-        <h3 class="row-label"><span class="idx">01</span><span class="txt">휴대폰 본인인증 (다날 · PASS)</span></h3>
+      <div class="row" id="proc-phone" data-toc="휴대폰 본인인증 (다날 PASS)">
+        <h3 class="row-label"><span class="idx">01</span><span class="txt">휴대폰 본인인증 (다날 PASS)</span></h3>
         <figure class="proc-fig" id="fig-phone"><figcaption>처리 순서</figcaption><a href="images/process/auth-phone.webp" target="_blank" rel="noopener"><img src="images/process/auth-phone.webp" width="1281" height="931" style="--w:1281px" alt="휴대폰 본인인증 처리 순서 다이어그램" loading="lazy" decoding="async"></a></figure>
       </div>
 
@@ -246,7 +246,7 @@ body {
 
       <div class="row" id="row-01" data-toc="로그인 &amp; Apple 로그인 권한">
         <h3 class="row-label"><span class="idx">01</span><span class="txt">로그인 &amp; Apple 로그인 권한</span></h3>
-        <p class="points">이메일 로그인과 Apple 소셜 로그인 · Apple 로그인 시 권한 동의 화면</p>
+        <p class="points">이메일 로그인, Apple 소셜 로그인, Apple 로그인 시 권한 동의 화면</p>
         <div class="pair">
           <figure class="shot"><a href="images/04.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/04.jpg" alt="공영쇼핑 로그인" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인</figcaption></figure>
           <figure class="shot"><a href="images/05.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/05.jpg" alt="공영쇼핑 Apple 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Apple 로그인 권한</figcaption></figure>
@@ -255,16 +255,16 @@ body {
 
       <div class="row" id="row-02" data-toc="Facebook 로그인 권한 &amp; 회원가입">
         <h3 class="row-label"><span class="idx">02</span><span class="txt">Facebook 로그인 권한 &amp; 회원가입</span></h3>
-        <p class="points">Facebook 소셜 로그인 권한 화면 · 간편가입 흐름의 회원가입 화면</p>
+        <p class="points">Facebook 소셜 로그인 권한 화면과 간편가입 흐름의 회원가입 화면</p>
         <div class="pair">
           <figure class="shot"><a href="images/06.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/06.jpg" alt="공영쇼핑 Facebook 로그인 권한" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>Facebook 로그인 권한</figcaption></figure>
           <figure class="shot"><a href="images/07.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/07.jpg" alt="공영쇼핑 회원가입" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>회원가입</figcaption></figure>
         </div>
       </div>
 
-      <div class="row" id="row-03" data-toc="설정 &amp; 로그인 연동 관리 · 생체인증 연동">
-        <h3 class="row-label"><span class="idx">03</span><span class="txt">설정 &amp; 로그인 연동 관리 · 생체인증 연동</span></h3>
-        <p class="points">설정 화면에서 로그인 연동 상태를 확인하고 관리 · 생체인증 연동 확인</p>
+      <div class="row" id="row-03" data-toc="설정 &amp; 로그인 연동 관리, 생체인증 연동">
+        <h3 class="row-label"><span class="idx">03</span><span class="txt">설정 &amp; 로그인 연동 관리, 생체인증 연동</span></h3>
+        <p class="points">설정 화면에서 로그인 연동 상태를 확인, 관리하고 생체인증 연동 확인</p>
         <div class="pair">
           <figure class="shot"><a href="images/08.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/08.jpg" alt="공영쇼핑 설정" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>설정</figcaption></figure>
           <figure class="shot"><a href="images/09.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/09.jpg" alt="공영쇼핑 로그인 연동 관리" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>로그인 연동 관리</figcaption></figure>
@@ -272,9 +272,9 @@ body {
         </div>
       </div>
 
-      <div class="row" id="row-04" data-toc="비회원 본인인증 (PASS · 아이핀)">
-        <h3 class="row-label"><span class="idx">04</span><span class="txt">비회원 본인인증 (PASS · 아이핀)</span></h3>
-        <p class="points">PASS · 아이핀을 통한 비회원 본인인증</p>
+      <div class="row" id="row-04" data-toc="비회원 본인인증 (PASS, 아이핀)">
+        <h3 class="row-label"><span class="idx">04</span><span class="txt">비회원 본인인증 (PASS, 아이핀)</span></h3>
+        <p class="points">PASS와 아이핀을 통한 비회원 본인인증</p>
         <div class="pair">
           <figure class="shot"><a href="images/11.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/11.jpg" alt="공영쇼핑 비회원 인증 (PASS)" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>비회원 인증 (PASS)</figcaption></figure>
           <figure class="shot"><a href="images/12.jpg" target="_blank" rel="noopener"><div class="device"><div class="bezel"><img width="460" height="998" src="images/12.jpg" alt="공영쇼핑 아이핀 인증" loading="lazy" decoding="async"><i class="island"></i></div></div></a><figcaption>아이핀 인증</figcaption></figure>
@@ -317,7 +317,7 @@ body {
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      open(a, rowTitle + (cap ? " · " + cap.firstChild.textContent.trim() : ""));
+      open(a, rowTitle + (cap ? ": " + cap.firstChild.textContent.trim() : ""));
     });
   });
   sizeBtn.addEventListener("click", function () { var f = v.classList.toggle("full"); sizeBtn.textContent = f ? "화면 너비에 맞춤" : "원본 크기"; });
