@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { join } from "node:path";
+import { versionOf } from "../../scripts/asset-version.mjs";
 import "./globals.css";
 
 const mono = JetBrains_Mono({
@@ -9,6 +11,9 @@ const mono = JetBrains_Mono({
 });
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const publicDir = join(process.cwd(), "public");
+// public/ 파일 주소에 `?v=<내용 해시>`를 붙입니다. 빌드 후에 HTML만 고치면 hydration이 어긋나므로 렌더할 때 붙입니다.
+const asset = (path: string) => `${base}${path}?v=${versionOf(join(publicDir, path), publicDir)}`;
 
 export const metadata: Metadata = {
   title: "임도현 | Java / Spring 백엔드 개발자",
@@ -22,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${mono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <link rel="stylesheet" href={`${base}/shared/pretendard.css`} />
+        <link rel="stylesheet" href={asset("/shared/pretendard.css")} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="min-h-full flex flex-col">
@@ -32,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src="https://gc.zgo.at/count.js"
           strategy="afterInteractive"
         />
-        <Script src={`${base}/shared/analytics.js`} strategy="afterInteractive" />
+        <Script src={asset("/shared/analytics.js")} strategy="afterInteractive" />
       </body>
     </html>
   );
