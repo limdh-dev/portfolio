@@ -197,7 +197,7 @@ export const projects: Project[] = [
       "페이스북, 애플 소셜 로그인/간편가입 신규 구축",
       "Controller의 인증 비즈니스 로직을 Service 계층으로 분리해 단위 테스트 가능한 구조로 전환",
     ],
-    stack: ["Java", "JSP", "eGovFramework", "Redis", "Oracle", "SVN"],
+    stack: ["Java 8", "JSP", "eGovFramework 4.0", "Redis", "Oracle", "SVN"],
     demo: `${base}/gongyoung/`,
     preview: [
       `${base}/gongyoung/showcase/01.webp`,
