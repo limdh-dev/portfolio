@@ -171,7 +171,6 @@ body {
 .proc-fig.wide { overflow-x: auto; }
 .proc-fig.wide img { width: var(--w); max-width: none; margin: 0; }
 .proc-fig.wide a { width: max-content; }
-.proc-fig .scroll-hint { display: inline-block; margin-left: 10px; color: #456050; font-size: 12.5px; font-weight: 600; }
 .proc-fig.wide:focus-visible { outline: 3px solid #8CC7AE; outline-offset: 2px; }
 .proc-next { display: flex; justify-content: flex-end; margin: 4px 0 0; }
 .proc-next button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--green); border-radius: 999px; background: #E6F2EB; color: var(--green-dark); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
@@ -290,7 +289,7 @@ body {
             <ul class="proc-summary"><li>스타벅스 카드, 신용카드, 모바일상품권, 외부제휴사쿠폰을 함께 쓰는 복합결제를 하나의 흐름으로 처리</li><li>결제 전 처리는 DB 작업만 한 묶음(트랜잭션)으로 처리하고, 외부 결제 호출은 그 뒤로 분리</li><li>결제가 실패하면 쿠폰 복구 → 재고 원복을 거쳐 주문 상태를 '주문실패'로 변경</li><li>주문서의 금액, 배송비 계산 규칙과 결제수단 적용 순서까지 정리</li></ul>
             <figure class="proc-fig" id="fig-pay-flow" data-toc="전체 흐름" data-group="결제" data-tab="tab-pay"><figcaption>전체 흐름</figcaption><a href="images/process/pay-flow.webp" target="_blank" rel="noopener"><img src="images/process/pay-flow.webp" width="1498" height="4398" style="--w:749px" alt="결제 전체 흐름도: 주문서에서 결제 완료 또는 실패까지의 단계와 분기" loading="lazy" decoding="async"></a></figure>
             <figure class="proc-fig" id="fig-pay-shipping" data-toc="배송비 계산" data-group="결제" data-tab="tab-pay"><figcaption>배송비 계산</figcaption><a href="images/process/pay-shipping.webp" target="_blank" rel="noopener"><img src="images/process/pay-shipping.webp" width="1260" height="1718" style="--w:630px" alt="배송비 계산 규칙 흐름도" loading="lazy" decoding="async"></a></figure>
-            <figure class="proc-fig wide" id="fig-pay-order" tabindex="0" data-toc="수단 적용 순서" data-group="결제" data-tab="tab-pay"><figcaption>결제수단 적용 순서<span class="scroll-hint">좌우로 밀어서 보기</span></figcaption><a href="images/process/pay-order.webp" target="_blank" rel="noopener"><img src="images/process/pay-order.webp" width="3226" height="456" style="--w:1613px" alt="결제수단을 적용하는 순서를 가로로 나열한 흐름도" loading="lazy" decoding="async"></a></figure>
+            <figure class="proc-fig wide" id="fig-pay-order" tabindex="0" data-toc="수단 적용 순서" data-group="결제" data-tab="tab-pay"><figcaption>결제수단 적용 순서</figcaption><a href="images/process/pay-order.webp" target="_blank" rel="noopener"><img src="images/process/pay-order.webp" width="3226" height="456" style="--w:1613px" alt="결제수단을 적용하는 순서를 가로로 나열한 흐름도" loading="lazy" decoding="async"></a></figure>
             <figure class="proc-fig" id="fig-pay-seq" data-toc="처리 순서" data-group="결제" data-tab="tab-pay"><figcaption>결제 처리 순서</figcaption><a href="images/process/pay-seq.webp" target="_blank" rel="noopener"><img src="images/process/pay-seq.webp" width="2038" height="3958" style="--w:1019px" alt="결제 처리 시퀀스 다이어그램: 단계별 호출 순서" loading="lazy" decoding="async"></a></figure>
           </div>
           <div class="tab-panel" id="panel-cancel">
