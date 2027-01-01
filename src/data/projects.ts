@@ -77,7 +77,7 @@ export const projects: Project[] = [
       "퍼널 이벤트 적재, 어드민 통계, 로그인(자동로그인, 계정 잠금), 사이트별 권한 개발",
       "Flyway 마이그레이션, GitHub Actions 기반 dev와 운영 환경 배포",
     ],
-    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "GitHub Actions", "Docker", "NCloud", "Git"],
+    stack: ["Java 17", "Spring Boot 4.1", "Thymeleaf", "MariaDB 11.4", "Flyway", "Git", "GitHub Actions", "Docker", "NCloud"],
     demo: `${base}/landing/`,
     preview: [
       `${base}/landing/showcase/01.webp`,
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "WebView(JavaScript)에서 위치정보, 푸시 등 Native 기능을 호출하는 AppBridge 공통 인터페이스 설계 및 모듈화",
       "App에서 호출하는 Spring Boot 기반 RESTful API 개발, JSON 스펙, 인증, 공통 예외 응답 포맷 표준화",
     ],
-    stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "AWS", "Redis", "Git"],
+    stack: ["Java 11", "Spring Boot 2.5", "FreeMarker", "Oracle", "Redis", "Git", "AWS"],
     demo: `${base}/kvillage/`,
     preview: [
       `${base}/kvillage/showcase/01.webp`,
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     role: "SR 수정, 테스트, 배포, 서버 이전, 방화벽 설정",
     summary: "카카오페이, 네이버, 뱅크샐러드 등 제휴사에서 이동하는 자동차, 해외여행, 펫 보험 페이지를 운영했습니다.",
     highlights: ["현업 SR 처리 후 테스트, 운영 배포", "운영서버 이전 및 신규 방화벽 설정"],
-    stack: ["Java", "JSP", "Nexus Framework", "Oracle"],
+    stack: ["Java", "Nexus Framework", "JSP", "Oracle"],
   },
   {
     title: "NH농협손해보험 셀프 보장분석 고도화",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "질병별(10종) 보장금액 등 분석 데이터 화면 구현",
       "표준금액, 보장그룹, 담보코드, 추천상품을 운영자가 관리하는 ADMIN 구축",
     ],
-    stack: ["Java", "JSP", "eGovFramework 3.9", "Oracle", "SVN"],
+    stack: ["Java", "eGovFramework 3.9", "JSP", "Oracle", "SVN"],
     demo: `${base}/nhfire/`,
     preview: [
       `${base}/nhfire/showcase/01.webp`,
@@ -167,7 +167,7 @@ export const projects: Project[] = [
       "한국신용정보원 데이터 기반 당사와 타사 가입금액 비교 및 REPORT 출력",
       "권장금액 대비 가입금액 rMateChart 시각화, 리모델링(추가가입, 증액) 산출 로직",
     ],
-    stack: ["Java", "NEXACRO", "eGovFramework 3.9", "Oracle"],
+    stack: ["Java", "eGovFramework 3.9", "NEXACRO", "Oracle"],
   },
   {
     title: "ICAS 보장분석 프로그램",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
       "페이스북, 애플 소셜 로그인/간편가입 신규 구축",
       "Controller의 인증 비즈니스 로직을 Service 계층으로 분리해 단위 테스트 가능한 구조로 전환",
     ],
-    stack: ["Java 8", "JSP", "eGovFramework 4.0", "Redis", "Oracle", "SVN"],
+    stack: ["Java 8", "eGovFramework 4.0", "JSP", "Redis", "Oracle", "SVN"],
     demo: `${base}/gongyoung/`,
     preview: [
       `${base}/gongyoung/showcase/01.webp`,
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     role: "JSP → Nexacro 마이그레이션",
     summary: "JSP 기반 화면을 Nexacro 컴포넌트와 Dataset 구조로 전면 마이그레이션했습니다.",
     highlights: ["모바일콘텐츠관리, 사이트관리, 제휴사관리 화면 담당"],
-    stack: ["Java", "NEXACRO", "eGovFramework", "Oracle"],
+    stack: ["Java", "eGovFramework", "NEXACRO", "Oracle"],
   },
   {
     title: "차세대 주민등록시스템 구축 2차사업",
@@ -283,7 +283,7 @@ export const projects: Project[] = [
     role: "조회 화면 개발과 유지보수",
     summary: "선납프로모션, 월별 재고처리현황, PL처리현황 기능을 Gauce Grid 기반으로 개발하고 유지보수했습니다.",
     highlights: [],
-    stack: ["Java", "JSP", "EJB", "Oracle", "Gauce Grid"],
+    stack: ["Java", "EJB", "JSP", "Gauce Grid", "Oracle"],
   },
   {
     title: "세금계산서 발행 및 채권관리 개발",
@@ -294,7 +294,7 @@ export const projects: Project[] = [
     role: "전표 처리와 정산마감",
     summary: "세금계산서 발행, 채권관리 업무를 고도화했습니다.",
     highlights: ["IBSheet 기반 수기전표, 매입매출전표, 고객사증빙전표, E쿠폰전표 화면 및 정산마감관리"],
-    stack: ["Java", "JSP", "StructureFramework", "Oracle", "IBSheet"],
+    stack: ["Java", "StructureFramework", "JSP", "IBSheet", "Oracle"],
   },
   {
     title: "무장애 정보 시스템",
@@ -305,7 +305,7 @@ export const projects: Project[] = [
     role: "마케팅관리, 가맹점입금내역관리",
     summary: "마케팅관리와 가맹점 입금내역 관리 기능을 개발했습니다.",
     highlights: [],
-    stack: ["Java", "JSP", "jQuery", "eGovFramework", "DB2"],
+    stack: ["Java", "eGovFramework", "JSP", "jQuery", "DB2"],
   },
   {
     title: "차세대 이민행정시스템 구축 2차사업",
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     role: "수사송치 화면, DB 설계 참여",
     summary: "WebSquare 기반 수사송치 업무 화면을 개발했습니다.",
     highlights: ["MDD(Model Driven Development) 방법론 적용 프로젝트에서 DB 설계 참여"],
-    stack: ["Java", "WebSquare", "eGovFramework", "Oracle"],
+    stack: ["Java", "eGovFramework", "WebSquare", "Oracle"],
   },
   {
     title: "렌탈 시스템 개발",
@@ -327,6 +327,6 @@ export const projects: Project[] = [
     role: "A/S, 교환, 반환, 모바일 공통",
     summary: "A/S, 교환, 반환 프로세스와 모바일 공통 기능을 개발했습니다.",
     highlights: ["다날 API 연동 등 외부 인터페이스 처리"],
-    stack: ["Java", "NEXACRO", "eGovFramework", "Oracle"],
+    stack: ["Java", "eGovFramework", "NEXACRO", "Oracle"],
   },
 ];
