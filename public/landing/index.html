@@ -64,6 +64,15 @@ body {
 }
 .meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #BFD0F2; font-size: 13.5px; }
 .meta b { margin-right: 8px; color: #fff; font-weight: 700; }
+.sites { position: relative; margin: 20px 0 0; color: #BFD0F2; font-size: 13.5px; }
+.sites p { margin: 0 0 10px; color: #fff; font-weight: 700; }
+.sites small { margin-left: 8px; color: #BFD0F2; font-size: 12.5px; font-weight: 400; }
+.sites ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sites a { display: block; height: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; text-decoration: none; overflow-wrap: anywhere; }
+.sites a:hover { border-color: #A9C4FF; background: rgba(255,255,255,.07); }
+.sites a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sites b { display: block; color: #fff; font-weight: 700; }
+.sites span { color: #A9C4FF; font-size: 12.5px; }
 
 /* ---------- sections ---------- */
 .section { padding: clamp(40px, 7vw, 64px) clamp(22px, 8vw, 80px) 0; }
@@ -153,6 +162,19 @@ body {
     <p class="lead">보험 보장분석과 법률비용보험 상담을 받는 랜딩 웹사이트 8개와, 이를 운영하는 어드민을 새로 만들었습니다. 고객이 보험을 조회하고 상담을 신청하기까지의 흐름과, 그 데이터를 안전하게 보관하고 전송하며 통계로 보는 부분을 맡았습니다.</p>
     <ul class="tech-tags"><li class="tech-tag">Java 17</li><li class="tech-tag">Spring Boot 4.1</li><li class="tech-tag">Thymeleaf</li><li class="tech-tag">MariaDB 11.4</li><li class="tech-tag">Flyway</li><li class="tech-tag">GitHub Actions</li><li class="tech-tag">Docker</li><li class="tech-tag">NCloud</li><li class="tech-tag">Git</li></ul>
     <ul class="meta"><li><b>기간</b>2026.11 ~ 진행중</li><li><b>소속</b>광화문데이터</li><li><b>유형</b>신규 구축</li></ul>
+    <nav class="sites" aria-label="운영 사이트 접속 주소">
+      <p>운영 사이트 <small>누르면 새 창에서 열립니다</small></p>
+      <ul>
+        <li><a href="https://mg-score-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>보험 점수</b><span>mg-score-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://mg-save-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>보험료 절감</b><span>mg-save-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://mg-report-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>분석 리포트</b><span>mg-report-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://mg-term-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>보장 기간 점검</b><span>mg-term-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://mg-scope-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>보장 범위 점검</b><span>mg-scope-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://milipass-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>밀리패스</b><span>milipass-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://thecamp-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>더캠프</b><span>thecamp-lp.peach-on.co.kr</span></a></li>
+        <li><a href="https://apti-lp.peach-on.co.kr" target="_blank" rel="noopener noreferrer"><b>아파트아이</b><span>apti-lp.peach-on.co.kr</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
